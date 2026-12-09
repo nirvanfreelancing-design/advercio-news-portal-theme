@@ -111,6 +111,7 @@ front-page.php ─ reads sections.items ─▶ section-{type}.php ─▶ data pr
 | `advercio_np_sidebar_enhanced` | Turn the v1.2.0 sidebar design off (or on) regardless of the Customizer |
 | `advercio_np_popular_post_ids` ($ids, $count) | Supply popular post IDs from a real analytics source (null = not available) |
 | `advercio_np_youtube_thumbnail` ($src, $id) | YouTube thumbnail URL |
+| `advercio_np_video_special_pairs` ($pairs, $sections) | Homepage Video/Vishesh sections treated as a balanced pair (section index => type; empty array = none) |
 | `advercio_np_shortcut_items`, `advercio_np_bottom_nav_items`, `advercio_np_related_count`, `advercio_np_content_width` | Misc |
 
 ## Social feeds (v1.1.0)
@@ -187,6 +188,10 @@ Gallery rows are sized from the column width (`container-type: inline-size` on `
 
 - Consecutive `category`, `latest`, `video`, `special` and `banner` sections whose width is not `full` share one `.anp-home-grid` (24 columns on desktop; spans: quarter 6, narrow-third 7, third 8, wide-third 9, half 12, two-thirds 16). `front-page.php` tracks the running column count and passes `divider` to every block after the first in a row (`.anp-has-divider` draws the thin column rule). Tablet: two columns; mobile: one.
 - Partial-width video renders one overlay card; partial special renders thumbnail rows (section *limit*); partial banner renders the campaign box. Full width keeps the band layouts.
+- **Video & Vishesh pair (v1.2.0):** `advercio_np_video_special_pairs()` finds rows whose only members are one `video` and one `special` section and that use fewer than 24 columns. `front-page.php` passes `pair` to both templates. Their sections get `.anp-pair` and span `var(--anp-pair-video, 12)` / `var(--anp-pair-special, 12)` columns (Customizer → Video & Vishesh row sets the variables; “Use the widths set in Homepage Sections” returns no pairs).
+  - The paired video card shows its title below the frame (`advercio_np_ap_video_overlay( true )`, unless Video card layout says otherwise).
+  - In a pair (or always, with *Latest Facebook post* = featured), the Facebook post renders with `card-social-post.php` variant `feature`: a complete 16:9 image box, then the title, excerpt and a `.anp-card__foot` holding the meta and the “Facebook पर देखें” link. Text-only posts get `.anp-card--fb-textonly`. Without a Facebook post, the first Vishesh article renders as `card-grid.php` with `anp-card--feature anp-card--post-feature`.
+  - Rows with a third section keep the 1.1.1 layout.
 - Header menus (`primary`, `mobile`): an item linking to the home URL (or with class `anp-menu-home`) renders as the home icon box; `anp-icon-{name}` prepends a library icon; `anp-highlight` gives a saffron background; `anp-menu-end` pushes the item (and those after it) to the right.
 - Text wordmark (`advercio_np_wordmark()`) is used in header and footer only when no custom logo image is set.
 

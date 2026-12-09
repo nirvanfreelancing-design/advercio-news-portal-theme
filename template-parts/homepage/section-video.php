@@ -38,12 +38,13 @@ $advercio_np_more  = '' !== $advercio_np_s['more_label'] ? $advercio_np_s['more_
 
 if ( ! empty( $args['partial'] ) ) :
 	?>
-	<section class="anp-block anp-block--video anp-col--<?php echo esc_attr( $advercio_np_s['width'] ); ?><?php echo ! empty( $args['divider'] ) ? ' anp-has-divider' : ''; ?> anp-video" aria-labelledby="<?php echo esc_attr( $advercio_np_id ); ?>">
+	<?php $advercio_np_overlay = advercio_np_ap_video_overlay( ! empty( $args['pair'] ) ); ?>
+	<section class="anp-block anp-block--video anp-col--<?php echo esc_attr( $advercio_np_s['width'] ); ?><?php echo ! empty( $args['divider'] ) ? ' anp-has-divider' : ''; ?><?php echo ! empty( $args['pair'] ) ? ' anp-pair anp-pair--video' : ''; ?> anp-video" aria-labelledby="<?php echo esc_attr( $advercio_np_id ); ?>">
 		<?php advercio_np_section_heading( $advercio_np_title, $advercio_np_icon, advercio_np_media_archive_url( 'video' ), $advercio_np_more, $advercio_np_id ); ?>
 		<?php if ( $advercio_np_yt ) : ?>
-			<?php get_template_part( 'template-parts/cards/card-social-video', null, array( 'item' => $advercio_np_yt, 'lead' => true, 'overlay' => advercio_np_ap_video_overlay() ) ); ?>
+			<?php get_template_part( 'template-parts/cards/card-social-video', null, array( 'item' => $advercio_np_yt, 'lead' => true, 'overlay' => $advercio_np_overlay ) ); ?>
 		<?php elseif ( $advercio_np_posts ) : ?>
-			<?php advercio_np_card( $advercio_np_posts[0], 'video', array( 'size' => 'anp-card', 'lead' => true, 'overlay' => advercio_np_ap_video_overlay() ) ); ?>
+			<?php advercio_np_card( $advercio_np_posts[0], 'video', array( 'size' => 'anp-card', 'lead' => true, 'overlay' => $advercio_np_overlay ) ); ?>
 		<?php else : ?>
 			<p class="anp-empty"><?php esc_html_e( 'अभी कोई वीडियो उपलब्ध नहीं है।', 'advercio-news-portal-theme' ); ?></p>
 		<?php endif; ?>

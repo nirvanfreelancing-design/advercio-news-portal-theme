@@ -10,7 +10,15 @@
  * otherwise, or until the first successful sync, the section behaves
  * exactly as in v1.0.0.
  *
- * Args: section, index, partial.
+ * v1.2.0: when Video and Vishesh share a homepage row on their own (the
+ * `pair` arg), the Facebook post is a featured card (the complete image
+ * across the column, headline, date, source and a “Facebook पर देखें”
+ * link). Without a Facebook post the first Vishesh article takes that
+ * place as a stacked card. Customizer → Vishesh section → Latest Facebook
+ * post can force the featured card or the v1.1.1 small row everywhere.
+ * Further Vishesh posts follow as rows.
+ *
+ * Args: section, index, partial, divider, pair.
  *
  * @package Advercio_News_Portal_Theme
  */
@@ -27,13 +35,31 @@ $advercio_np_icon  = $advercio_np_s['icon'] ? $advercio_np_s['icon'] : 'image-so
 if ( ! empty( $args['partial'] ) ) :
 	$advercio_np_posts = array_slice( $advercio_np_posts, 0, max( 1, (int) $advercio_np_s['limit'] ) - ( $advercio_np_fb ? 1 : 0 ) );
 	?>
-	<section class="anp-block anp-block--special anp-col--<?php echo esc_attr( $advercio_np_s['width'] ); ?><?php echo ! empty( $args['divider'] ) ? ' anp-has-divider' : ''; ?> anp-special" aria-labelledby="<?php echo esc_attr( $advercio_np_id ); ?>">
+	<?php
+	$advercio_np_feature = 'feature' === advercio_np_ap( 'special_fb_layout' ) || ( ! empty( $args['pair'] ) && 'row' !== advercio_np_ap( 'special_fb_layout' ) );
+	// Without a Facebook post, the first Vishesh article takes the featured place.
+	$advercio_np_lead = $advercio_np_feature && ! $advercio_np_fb && $advercio_np_posts ? array_shift( $advercio_np_posts ) : null;
+	$advercio_np_feature = $advercio_np_feature && ( $advercio_np_fb || $advercio_np_lead );
+	?>
+	<section class="anp-block anp-block--special anp-col--<?php echo esc_attr( $advercio_np_s['width'] ); ?><?php echo ! empty( $args['divider'] ) ? ' anp-has-divider' : ''; ?><?php echo ! empty( $args['pair'] ) ? ' anp-pair anp-pair--special' : ''; ?><?php echo $advercio_np_feature ? ' anp-block--has-feature' : ''; ?> anp-special" aria-labelledby="<?php echo esc_attr( $advercio_np_id ); ?>">
 		<?php advercio_np_section_heading( $advercio_np_title, $advercio_np_icon, advercio_np_media_archive_url( 'special' ), $advercio_np_s['more_label'], $advercio_np_id ); ?>
-		<?php if ( $advercio_np_posts || $advercio_np_fb ) : ?>
+		<?php if ( $advercio_np_posts || $advercio_np_fb || $advercio_np_lead ) : ?>
 			<div class="anp-block__list anp-block__list--row">
 				<?php
 				if ( $advercio_np_fb ) {
-					get_template_part( 'template-parts/cards/card-social-post', null, array( 'item' => $advercio_np_fb, 'variant' => 'row', 'heading' => 'h3' ) );
+					get_template_part( 'template-parts/cards/card-social-post', null, array( 'item' => $advercio_np_fb, 'variant' => $advercio_np_feature ? 'feature' : 'row', 'heading' => 'h3' ) );
+				}
+				if ( $advercio_np_lead ) {
+					advercio_np_card(
+						$advercio_np_lead,
+						'grid',
+						array(
+							'heading' => 'h3',
+							'excerpt' => true,
+							'class'   => 'anp-card--feature anp-card--post-feature',
+							'sizes'   => '(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 600px',
+						)
+					);
 				}
 				foreach ( $advercio_np_posts as $advercio_np_post ) {
 					advercio_np_card( $advercio_np_post, 'row', array( 'heading' => 'h3' ) );

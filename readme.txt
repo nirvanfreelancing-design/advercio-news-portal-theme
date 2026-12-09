@@ -26,7 +26,8 @@ Icons: original to this theme, GPLv2 or later.
 * Component presets for header, navigation, cards, section headings and buttons; accessibility warnings for low contrast and very small text.
 * Homepage sections gain subtitle, device visibility, spacing, background, heading style, columns and thumbnail options.
 * Redesigned article sidebar: editorial widget cards, matching headings, search with a Hindi placeholder, YouTube videos as a thumbnail with a play button, link lists with arrows, and new Video, News list and Social links widgets. Customizer → Sidebar → Classic keeps the previous look.
-* Apart from the sidebar, the original VSK Awadh design remains the default: nothing changes until a setting is customised.
+* Balanced homepage Video & Vishesh row: when the two share a row on their own, they fill it as two equal columns. The latest Facebook post becomes a featured card (complete image, headline, date, source, “Facebook पर देखें” link); text-only posts get a text card. New Customizer → News Sections → Video & Vishesh row settings.
+* Apart from the sidebar and that row, the original VSK Awadh design remains the default: nothing changes until a setting is customised.
 
 = 1.1.1 =
 * Video section shows the complete 16:9 video frame (YouTube thumbnails, Shorts and the inline player) on desktop and mobile.

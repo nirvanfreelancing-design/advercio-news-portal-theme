@@ -1,6 +1,6 @@
 <?php
 /**
- * Grid card: image on top, headline + meta below. Args: post, badge, excerpt, heading.
+ * Grid card: image on top, headline + meta below. Args: post, badge, excerpt, heading, sizes, class.
  *
  * @package Advercio_News_Portal_Theme
  */
@@ -10,9 +10,9 @@ defined( 'ABSPATH' ) || exit;
 $advercio_np_post = $args['post'];
 $advercio_np_h    = isset( $args['heading'] ) && in_array( $args['heading'], array( 'h2', 'h3', 'h4' ), true ) ? $args['heading'] : 'h3';
 ?>
-<article class="anp-card anp-card--grid">
+<article class="anp-card anp-card--grid<?php echo ! empty( $args['class'] ) ? ' ' . esc_attr( $args['class'] ) : ''; ?>">
 	<a class="anp-card__media" href="<?php the_permalink( $advercio_np_post ); ?>" tabindex="-1" aria-hidden="true">
-		<?php advercio_np_post_image( $advercio_np_post, 'anp-card', array( 'sizes' => '(max-width: 767px) 50vw, 300px' ) ); ?>
+		<?php advercio_np_post_image( $advercio_np_post, 'anp-card', array( 'sizes' => ! empty( $args['sizes'] ) ? $args['sizes'] : '(max-width: 767px) 50vw, 300px' ) ); ?>
 	</a>
 	<div class="anp-card__body">
 		<?php if ( ! empty( $args['badge'] ) ) : ?>

@@ -41,6 +41,7 @@ $advercio_np_types    = array( 'category', 'latest', 'video', 'special', 'banner
 $advercio_np_open     = false;
 $advercio_np_used     = 0; // Columns used in the current desktop grid row (of 24).
 $advercio_np_spans    = array( 'quarter' => 6, 'narrow-third' => 7, 'third' => 8, 'wide-third' => 9, 'half' => 12, 'two-thirds' => 16, 'full' => 24 );
+$advercio_np_pairs    = advercio_np_video_special_pairs( $advercio_np_sections, $advercio_np_defaults, $advercio_np_types, $advercio_np_spans );
 ?>
 <div class="anp-home">
 	<h2 class="screen-reader-text"><?php esc_html_e( 'मुख्य समाचार', 'advercio-news-portal-theme' ); ?></h2>
@@ -81,6 +82,7 @@ $advercio_np_spans    = array( 'quarter' => 6, 'narrow-third' => 7, 'third' => 8
 				'index'   => $advercio_np_index,
 				'partial' => $advercio_np_partial,
 				'divider' => $advercio_np_partial && ! $advercio_np_row_start,
+				'pair'    => isset( $advercio_np_pairs[ $advercio_np_index ] ),
 			)
 		);
 		advercio_np_hook( 'after_home_section', $advercio_np_section, $advercio_np_index );

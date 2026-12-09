@@ -121,6 +121,13 @@ wp eval-file tests/seed/seed-sidebar.php full   # every widget type (or no argum
 ANP_BASE_URL=http://localhost:8890 node --test tests/e2e/sidebar.test.js
 wp eval-file tests/seed/seed-sidebar.php off    # restore the previous widgets
 
+# Homepage Video & Vishesh row (v1.2.0). Needs the social fixtures.
+wp eval-file tests/seed/seed-social.php
+ANP_BASE_URL=http://localhost:8890 wp eval-file tests/integration/homepage-pair.php   # sets and restores its own layout
+wp eval-file tests/seed/seed-pair.php            # Video and Vishesh alone in one row
+ANP_BASE_URL=http://localhost:8890 node --test tests/e2e/homepage-pair.test.js
+wp eval-file tests/seed/seed-pair.php off        # restore the homepage settings
+
 # Static analysis
 phpcs            # uses phpcs.xml.dist
 
@@ -129,6 +136,40 @@ bin/package.sh
 ```
 
 Admin tests use `admin` / `admin` (override with `ANP_ADMIN_USER` / `ANP_ADMIN_PASS`). **Never run the seeder or tests against production** — they create and delete content.
+
+## Results — 2026-12-09 (1.2.0: homepage Video & Vishesh row)
+
+Runs in this session on the staging site (Apache 2.4 + mod_php, MariaDB, headless Chromium).
+
+| Suite | Result |
+|---|---|
+| `tests/integration/homepage-pair.php` | 30/30 |
+| `tests/e2e/homepage-pair.test.js` | 10/10 |
+| `tests/integration/run.php` / `appearance.php` / `social.php` / `sidebar.php` | 94/94, 94/94, 118/118, 43/43 |
+| browser + admin + visual + devices | 48/48 |
+| appearance e2e | 11/11 |
+| social + media | 28/28 |
+| PHPCS | 0 errors, 0 warnings |
+
+`run.php` is run with the social feeds off: with the seeded YouTube item, its test 09 (WordPress video duration) finds the YouTube card in the Video section instead. `sidebar.test.js` was not re-run; the change does not touch article pages, and `sidebar.php` passes.
+
+The Video & Vishesh tests cover:
+
+- **Pair detection:** only rows holding just Video and Vishesh, in either order, and not rows that are already full or have a full-width video.
+- **Layout:** at 1440, 1199 and 820px:
+  - headings aligned;
+  - equal columns filling the row;
+  - content heights within 20% of each other;
+  - a 16:9 video frame and a 16:9 Facebook image box across the column.
+  At 390px the sections are stacked at full width. No horizontal overflow at any width.
+- **Facebook card:**
+  - landscape, square, portrait and tall images are shown complete and undistorted;
+  - one post only;
+  - date and source shown;
+  - the “Facebook पर देखें” link points at the post and opens in a new tab;
+  - the text-only card has no image and fills the column;
+  - without Facebook, the first article is featured.
+- **Customizer:** small row, title over the video, configured widths, column proportions, spacing and headline-size variables, the featured card forced outside a pair, and an unchanged three-section row.
 
 ## Results — 2026-12-09 (1.2.0: article sidebar)
 
