@@ -192,4 +192,30 @@
 			}
 		} );
 	} );
+
+	/* Hide the sticky bar while scrolling down (Appearance → Header → On scroll). */
+	if ( document.body.classList.contains( 'anp-hide-on-scroll' ) && window.requestAnimationFrame ) {
+		var lastY = window.pageYOffset;
+		var ticking = false;
+		window.addEventListener( 'scroll', function () {
+			if ( ticking ) {
+				return;
+			}
+			ticking = true;
+			window.requestAnimationFrame( function () {
+				var y = window.pageYOffset;
+				var down = y > lastY && y > 200;
+				// Never hide while focus is inside the header (keyboard users).
+				var header = document.getElementById( 'anp-header' );
+				if ( header && header.contains( document.activeElement ) ) {
+					down = false;
+				}
+				if ( Math.abs( y - lastY ) > 4 ) {
+					document.body.classList.toggle( 'anp-scrolled-down', down );
+					lastY = y;
+				}
+				ticking = false;
+			} );
+		}, { passive: true } );
+	}
 }() );

@@ -87,7 +87,8 @@ test( 'admin: Advercio Social Media Feeds screen', async () => {
 	// Menu entry and YouTube tab.
 	await p.goto( BASE + '/wp-admin/themes.php?page=advercio-np-social' );
 	assert.match( await p.locator( 'h1' ).innerText(), /Advercio Social Media Feeds/ );
-	assert.equal( await p.locator( '#adminmenu a[href="themes.php?page=advercio-np-social"]' ).count(), 1, 'menu entry under Appearance' );
+	assert.equal( await p.locator( '#menu-appearance a[href="themes.php?page=advercio-np-social"]' ).count(), 1, 'menu entry under Appearance' );
+	assert.equal( await p.locator( '#toplevel_page_advercio-np-theme a[href="themes.php?page=advercio-np-social"]' ).count(), 1, 'also linked from Advercio Theme (v1.2.0)' );
 	assert.equal( await p.locator( '.nav-tab' ).count(), 3 );
 	assert.match( await p.locator( '.anp-social-badge' ).first().innerText(), /Connected/ );
 	assert.match( await p.locator( '.anp-social-item' ).innerText(), /new upload after sync/ );

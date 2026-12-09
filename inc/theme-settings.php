@@ -58,17 +58,21 @@ add_action( 'admin_menu', 'advercio_np_add_settings_page' );
  * @return array<string,string[]>
  */
 function advercio_np_section_field_visibility() {
-	$cat_like = array( 'title', 'icon', 'limit', 'layout', 'width', 'show_excerpt', 'background', 'more_label' );
+	// v1.2.0 appearance options.
+	$look     = array( 'show_on', 'spacing_top', 'spacing_bottom', 'bg_color', 'content_width' );
+	$heading  = array_merge( $look, array( 'subtitle', 'heading_style' ) );
+	$cards    = array_merge( $heading, array( 'columns', 'image_position' ) );
+	$cat_like = array_merge( array( 'title', 'icon', 'limit', 'layout', 'width', 'show_excerpt', 'background', 'more_label' ), $cards );
 	return array(
 		'category'  => array_merge( $cat_like, array( 'category', 'source', 'manual_ids' ) ),
 		'latest'    => $cat_like,
-		'video'     => array( 'title', 'icon', 'width', 'background', 'more_label' ),
-		'gallery'   => array( 'title', 'background' ),
-		'special'   => array( 'title', 'icon', 'limit', 'width', 'background', 'more_label' ),
-		'featured'  => array(),
-		'shortcuts' => array(),
-		'banner'    => array( 'width' ),
-		'ad'        => array(),
+		'video'     => array_merge( array( 'title', 'icon', 'width', 'background', 'more_label' ), $heading ),
+		'gallery'   => array_merge( array( 'title', 'background' ), $heading ),
+		'special'   => array_merge( array( 'title', 'icon', 'limit', 'width', 'background', 'more_label' ), $cards ),
+		'featured'  => $look,
+		'shortcuts' => $look,
+		'banner'    => array_merge( array( 'width' ), $look ),
+		'ad'        => $look,
 	);
 }
 

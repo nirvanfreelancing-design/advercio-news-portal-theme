@@ -1,0 +1,34 @@
+/* Advercio appearance customizer — Customizer controls. */
+.anp-size__row { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; padding: 3px 6px; border-radius: 4px; }
+.anp-size__row input[type="number"] { width: 90px; }
+.anp-size__device { display: inline-flex; align-items: center; gap: 4px; min-width: 82px; cursor: pointer; color: #50575e; }
+.anp-size--responsive .anp-size__row.is-current { background: #f0f6fc; box-shadow: inset 3px 0 0 #2271b1; }
+.anp-size--responsive .anp-size__row.is-current .anp-size__device { color: #1d2327; font-weight: 600; }
+.anp-size__unit { color: #646970; }
+.anp-size__foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: #646970; }
+.anp-presets__row { display: grid; grid-template-columns: 1fr; gap: 4px; margin: 0 0 14px; }
+.anp-presets__row select { width: 100%; max-width: none; }
+.anp-presets__row .button { justify-self: start; }
+.anp-reset { margin-top: 12px; padding-top: 12px; border-top: 1px solid #dcdcde; }
+/* Tablet preview at a real tablet width (the theme's tablet range is 768–1023px). */
+.wp-full-overlay.preview-tablet .wp-full-overlay-main { width: 820px; margin-left: -410px; }
+
+/* Advercio Theme → Theme Customizer / Presets & Backup screens. */
+.anp-ap__intro { max-width: 820px; font-size: 14px; }
+.anp-ap__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin: 16px 0; }
+.anp-ap__card, .anp-ap__box { background: #fff; border: 1px solid #dcdcde; border-radius: 6px; padding: 16px; }
+.anp-ap__card { display: flex; flex-direction: column; }
+.anp-ap__card h2, .anp-ap__box h2 { margin: 0 0 6px; font-size: 16px; }
+.anp-ap__card p { margin: 0 0 10px; color: #50575e; }
+.anp-ap__status { font-weight: 600; color: #1d2327 !important; }
+.anp-ap__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: auto; }
+.anp-ap__actions form { margin: 0; }
+.anp-ap__reset { color: #b32d2e; }
+.anp-ap__warnings ul { list-style: disc; margin-left: 20px; }
+.anp-ap__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin: 16px 0; }
+.anp-ap__box { margin: 0 0 16px; }
+.anp-ap__confirm { border-color: #2271b1; box-shadow: inset 4px 0 0 #2271b1; }
+.anp-ap__confirm ul { list-style: disc; margin-left: 20px; }
+.anp-ap__inline { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 6px 6px 0; }
+.anp-ap__table { margin-top: 10px; }
+.anp-ap__row-actions .anp-ap__inline { margin-bottom: 0; }

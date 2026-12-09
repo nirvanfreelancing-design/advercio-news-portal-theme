@@ -1,8 +1,17 @@
 # Development Status
 
-_Last updated: 2026-12-09 — session 4 (1.1.1 release candidate: media cropping fix)_
+_Last updated: 2026-12-09 — session 5 (1.2.0 release candidate: appearance & layout customizer)_
 
 ## Current phase
+
+**1.2.0 release candidate: appearance & layout customizer.**
+
+- New modules: `inc/appearance-schema.php` (panels, settings, presets), `inc/appearance.php` (values, sanitising, CSS generation and cache, markup hooks, warnings), `inc/appearance-customizer.php` (+ three control/setting classes) and `inc/appearance-admin.php` (Advercio Theme menu, dashboard, presets, backups, import/export).
+- Small template edits: section subtitle and icon filter, card author, keyed homepage sections, menu icon text, lazy-loading helper, video overlay.
+- Default output is unchanged from 1.1.1. An upgrade from the 1.1.1 ZIP to the 1.2.0 ZIP on a fresh site was tested.
+- The version is 1.2.0 and the ZIP is built locally. Nothing is pushed or published; that waits for the owner's approval.
+
+### 1.1.1
 
 **1.1.1 release candidate: media cropping fix.** Homepage media now uses two deliberate modes:
 
@@ -127,6 +136,13 @@ Integration 94/94 · browser 33/33 · admin 6/6 · visual 2/2 · devices 7/7 · 
 
 ## Not yet verified (known limitations)
 
+**1.2.0:**
+
+- Live preview is tested in Chromium only. The tablet preview is an 820px-wide frame, not a device.
+- New admin and Customizer strings are English in `hi_IN` (846 untranslated in total).
+- Uploaded fonts are not checked for glyph coverage of Hindi text; the Hindi stack is kept as a fallback.
+- Custom CSS is sanitised for known script vectors but can still break the layout; only users with `edit_css` can save it.
+
 **1.1.0:**
 
 - Facebook with a real Page token and Page; Meta App Review and Live mode.
@@ -164,7 +180,16 @@ Fixed during testing:
 **Session 4 (2026-12-09):** Media cropping fix.
 
 - Measured the crop of every homepage image at three widths with marker images (green corners).
-- Found the causes listed under *Current phase* and added complete-media and editorial modes.
+- Found the causes listed under *1.1.1* and added complete-media and editorial modes.
 - Added `media.test.js`: it passes 23/23 on the fix and fails 23/23 on the old code.
 - Fixed the pre-existing 1px overlap of the mobile bottom nav, which the new fractional heights exposed.
 - All other suites still pass with the feeds on and off.
+
+**Session 5 (2026-12-09):** 1.2.0 appearance & layout customizer.
+
+- Built the appearance schema, CSS generator and cache, 17 Customizer panels, the Advercio Theme admin menu, presets, backups and import/export.
+- Fixed during testing:
+  - Clearing a value in the live preview did not restore the default (the sanitizer dropped empty values).
+  - Horizontal overflow at maximum values on the 390px masthead, 820px dropdown, article page and the 1440px home grid; fixed with guard CSS and capped gaps.
+  - PHPCS: one class per file, reserved parameter names.
+- Compared default HTML with 1.1.1 (identical) and tested an upgrade from the 1.1.1 ZIP on a fresh site.

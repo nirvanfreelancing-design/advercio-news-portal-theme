@@ -22,7 +22,7 @@ $advercio_np_title   = $advercio_np_item['title'];
 <article class="anp-card anp-card--video anp-card--youtube<?php echo $advercio_np_lead ? ' anp-card--video-lead' : ''; ?><?php echo $advercio_np_overlay ? ' anp-card--video-overlay' : ''; ?>" data-anp-source="youtube">
 	<div class="anp-card__media anp-player" data-anp-player>
 		<?php // Feed thumbnails are hqdefault.jpg: a 16:9 frame letterboxed in a 4:3 file (Shorts: a pillarboxed vertical frame). ?>
-		<img class="anp-img<?php echo empty( $advercio_np_item['is_short'] ) ? ' anp-img--yt-frame' : ''; ?>" src="<?php echo esc_url( $advercio_np_item['thumbnail'] ); ?>" alt="" loading="lazy" decoding="async" width="480" height="360">
+		<img class="anp-img<?php echo empty( $advercio_np_item['is_short'] ) ? ' anp-img--yt-frame' : ''; ?>" src="<?php echo esc_url( $advercio_np_item['thumbnail'] ); ?>" alt=""<?php advercio_np_lazy_attr(); ?> decoding="async" width="480" height="360">
 
 		<?php if ( $advercio_np_inline ) : ?>
 			<button type="button" class="anp-player__play" data-anp-play>

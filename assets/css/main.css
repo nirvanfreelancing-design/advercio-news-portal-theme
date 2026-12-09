@@ -272,6 +272,11 @@ body.anp-drawer-open { overflow: hidden; }
 .anp-section-head__icon .anp-icon { width: 26px; height: 26px; }
 .anp-section-head__more { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--anp-text); white-space: nowrap; }
 .anp-section-head__more:hover { color: var(--anp-saffron); }
+.anp-section-head--has-subtitle { flex-wrap: wrap; row-gap: 0; }
+.anp-section-head__subtitle { order: 3; flex: 1 0 100%; margin: -2px 0 6px; font-size: 14px; color: var(--anp-muted); line-height: 1.45; }
+.anp-meta__author::before { content: "\2022"; margin: 0 6px; }
+@media (max-width: 767px) { .anp-only-desktop { display: none !important; } }
+@media (min-width: 768px) { .anp-only-mobile { display: none !important; } }
 
 /* Badges & meta (REF: calendar + date | eye + views) */
 .anp-badge { display: inline-block; font-size: 13px; font-weight: 700; line-height: 1.4; }
