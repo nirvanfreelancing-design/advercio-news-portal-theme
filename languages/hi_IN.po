@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: Advercio News Portal Theme 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/advercio-news-"
 "portal-theme\n"
-"POT-Creation-Date: 2026-12-09T10:54:19+00:00\n"
+"POT-Creation-Date: 2026-12-09T11:21:54+00:00\n"
 "PO-Revision-Date: 2026-12-09 00:00+0000\n"
 "Last-Translator: Advercio\n"
 "Language-Team: Hindi\n"
@@ -3191,7 +3191,7 @@ msgstr ""
 
 #: inc/class-advercio-np-widget-posts.php:197
 #: inc/class-advercio-np-widget-social.php:82
-#: inc/class-advercio-np-widget-video.php:191
+#: inc/class-advercio-np-widget-video.php:266
 msgid "Title"
 msgstr ""
 
@@ -3249,66 +3249,78 @@ msgid ""
 "hidden."
 msgstr ""
 
-#: inc/class-advercio-np-widget-video.php:32
+#: inc/class-advercio-np-widget-video.php:37
 msgid "Advercio: Video"
 msgstr ""
 
-#: inc/class-advercio-np-widget-video.php:35
+#: inc/class-advercio-np-widget-video.php:40
 msgid "The newest video (YouTube channel or video posts) with a play button."
 msgstr ""
 
-#: inc/class-advercio-np-widget-video.php:49
+#: inc/class-advercio-np-widget-video.php:54
 msgid "वीडियो"
 msgstr ""
 
-#: inc/class-advercio-np-widget-video.php:82
+#: inc/class-advercio-np-widget-video.php:101
 msgid "सभी वीडियो"
 msgstr ""
 
-#: inc/class-advercio-np-widget-video.php:105 inc/sidebar.php:195
+#: inc/class-advercio-np-widget-video.php:180 inc/sidebar.php:195
 msgid "YouTube वीडियो"
 msgstr ""
 
-#: inc/class-advercio-np-widget-video.php:184
+#: inc/class-advercio-np-widget-video.php:259
 msgid "Newest YouTube video, else newest video post"
 msgstr ""
 
-#: inc/class-advercio-np-widget-video.php:185
+#: inc/class-advercio-np-widget-video.php:260
 msgid "Newest YouTube video (Social Media Feeds)"
 msgstr ""
 
-#: inc/class-advercio-np-widget-video.php:186
+#: inc/class-advercio-np-widget-video.php:261
 msgid "Newest video post"
 msgstr ""
 
-#: inc/class-advercio-np-widget-video.php:187
+#: inc/class-advercio-np-widget-video.php:262
 msgid "A YouTube video (enter the URL)"
 msgstr ""
 
-#: inc/class-advercio-np-widget-video.php:195 inc/icons.php:35
+#: inc/class-advercio-np-widget-video.php:270 inc/icons.php:35
 msgid "Video"
 msgstr "वीडियो"
 
-#: inc/class-advercio-np-widget-video.php:203
+#: inc/class-advercio-np-widget-video.php:278
+msgid "Which video"
+msgstr ""
+
+#: inc/class-advercio-np-widget-video.php:280
+msgid "Newest (a second Video widget shows the next one)"
+msgstr ""
+
+#: inc/class-advercio-np-widget-video.php:281
+msgid "Shuffle: a different recent video on each visit"
+msgstr ""
+
+#: inc/class-advercio-np-widget-video.php:285
 msgid "YouTube URL (only for “A YouTube video”)"
 msgstr ""
 
-#: inc/class-advercio-np-widget-video.php:207
+#: inc/class-advercio-np-widget-video.php:289
 msgid "Video title (optional; otherwise YouTube’s title)"
 msgstr ""
 
-#: inc/class-advercio-np-widget-video.php:212
+#: inc/class-advercio-np-widget-video.php:294
 msgid "Show the publication date (when known)"
 msgstr ""
 
-#: inc/class-advercio-np-widget-video.php:214
+#: inc/class-advercio-np-widget-video.php:296
 msgid "Link to all videos"
 msgstr ""
 
-#: inc/class-advercio-np-widget-video.php:216
+#: inc/class-advercio-np-widget-video.php:298
 msgid ""
-"Nothing is shown when there is no video. The video plays only when a visitor "
-"presses play."
+"Two Video widgets never show the same video. Nothing is shown when there is "
+"no video left to show. The video plays only when a visitor presses play."
 msgstr ""
 
 #: inc/enqueue.php:69 template-parts/header/masthead.php:69

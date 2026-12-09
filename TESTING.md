@@ -145,13 +145,14 @@ Runs in this session on the staging site (Apache 2.4 + mod_php, MariaDB, headles
 |---|---|
 | `tests/integration/homepage-pair.php` | 30/30 |
 | `tests/e2e/homepage-pair.test.js` | 10/10 |
-| `tests/integration/run.php` / `appearance.php` / `social.php` / `sidebar.php` | 94/94, 94/94, 118/118, 43/43 |
+| `tests/integration/run.php` / `appearance.php` / `social.php` / `sidebar.php` | 94/94, 94/94, 118/118, 47/47 |
+| `tests/e2e/sidebar.test.js` (full fixture) | 9/9 |
 | browser + admin + visual + devices | 48/48 |
 | appearance e2e | 11/11 |
 | social + media | 28/28 |
 | PHPCS | 0 errors, 0 warnings |
 
-`run.php` is run with the social feeds off: with the seeded YouTube item, its test 09 (WordPress video duration) finds the YouTube card in the Video section instead. `sidebar.test.js` was not re-run; the change does not touch article pages, and `sidebar.php` passes.
+`run.php` is run with the social feeds off: with the seeded YouTube item, its test 09 (WordPress video duration) finds the YouTube card in the Video section instead. The sidebar Video widget's shuffle was also checked in Chromium on staging: over 12 visits the shuffle widget showed both remaining videos, never the first widget's video, and its play button loaded the player.
 
 The Video & Vishesh tests cover:
 

@@ -2,7 +2,7 @@
 
 ## 1.2.1 — 2026-12-09 (homepage Video & Vishesh row)
 
-Release candidate. With nothing customized, output is identical to 1.2.0 except on a homepage where Video and Vishesh share a row on their own.
+Release candidate. With nothing customized, output is identical to 1.2.0 except on a homepage where Video and Vishesh share a row on their own, and in sidebars with more than one Advercio: Video widget.
 
 ### Fixed
 - When Video and Vishesh shared a homepage row on their own (for example with the campaign banner off), a large video sat beside one small Facebook post row, and the rest of the row stayed empty. Measured on staging at 1440px: video 403px wide, Vishesh 355px wide with 135px of content against 272px, and 7 of 24 grid columns empty.
@@ -18,7 +18,16 @@ Release candidate. With nothing customized, output is identical to 1.2.0 except 
 - New filter `advercio_np_video_special_pairs`.
 - The YouTube and Facebook fetching code is unchanged.
 
+### Added
+- **Advercio: Video** sidebar widget:
+  - Several Video widgets on one page no longer show the same video; each takes the next newest.
+  - New **Which video** setting: *Newest*, or *Shuffle*, which shows a different recent video on each visit. The browser picks among up to 6 of the stored recent videos, so shuffling also works behind a full-page cache. Without JavaScript the newest free video is shown.
+  - It uses the up to 15 videos already stored from the channel feed, or video posts. Nothing extra is fetched.
+  - A widget shows nothing when no video is left that another widget isn't already showing. A video chosen by URL is always shown.
+- `advercio_np_social_items( $source )` and the filter `advercio_np_social_items`.
+
 ### Tests
+- `tests/integration/sidebar.php` now has 47 assertions (no duplicate videos, the shuffle options, `order` validation).
 - `tests/integration/homepage-pair.php` (30 assertions) and `tests/e2e/homepage-pair.test.js` (10 tests), with the fixture `tests/seed/seed-pair.php`.
 
 ## 1.2.0 — 2026-12-09 (appearance & layout customizer, article sidebar)

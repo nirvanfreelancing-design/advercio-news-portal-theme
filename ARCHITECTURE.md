@@ -101,6 +101,7 @@ front-page.php ─ reads sections.items ─▶ section-{type}.php ─▶ data pr
 | `advercio_np_design_tokens`, `advercio_np_icons` | Tokens and icons |
 | `advercio_np_category_icon` | Icon suggested for a category on first run |
 | `advercio_np_social_latest` ($item, $source) | Adjust or hide (return null) the item shown on the homepage |
+| `advercio_np_social_items` ($items, $source) | All stored items of a source (used by the sidebar Video widget) |
 | `advercio_np_social_http_attempts` | Attempts per feed request (default 2) |
 | `advercio_np_appearance_schema` | Add or change appearance settings |
 | `advercio_np_appearance_values` | Adjust appearance values before use |

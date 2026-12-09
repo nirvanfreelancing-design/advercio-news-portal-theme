@@ -74,7 +74,7 @@ Theme widgets (Appearance → Widgets → *Legacy Widget* in the block editor):
 
 | Widget | Shows | When nothing is shown |
 |---|---|---|
-| Advercio: Video | The newest YouTube channel video (Social Media Feeds) or video post, or a YouTube URL you enter; thumbnail, play button, title, date when known, “all videos” link | No video available |
+| Advercio: Video | The newest YouTube channel video (Social Media Feeds) or video post, or a YouTube URL you enter; thumbnail, play button, title, date when known, “all videos” link. **Which video** (v1.2.1): *Newest*, or *Shuffle* for a different recent video on each visit. Several Video widgets never show the same video: each takes the next one. | No video (left) to show |
 | Advercio: News list | Latest, related (same category, on articles), category or popular articles, with thumbnails or numbers | Popular needs a real view counter (Post Views Counter or the `advercio_np_popular_post_ids` filter); related is hidden outside articles |
 | Advercio: Social links | The profiles set in News Portal → Social | No profiles set |
 

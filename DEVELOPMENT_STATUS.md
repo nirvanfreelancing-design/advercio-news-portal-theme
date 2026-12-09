@@ -147,7 +147,7 @@ Integration 94/94 · browser 33/33 · admin 6/6 · visual 2/2 · devices 7/7 · 
 - The VSK Awadh sidebar screenshot was not available in the development session. The defects were reproduced on staging from its description (search, YouTube video and important-links widgets as on the live site) and checked there, not against the screenshot itself.
 - The live site's actual widget configuration (block or classic widgets, plugin widgets) was not inspected. Plugin widgets get the shared card, heading and list styles; their own inner markup is not restyled.
 - Live preview is tested in Chromium only. The tablet preview is an 820px-wide frame, not a device.
-- New admin and Customizer strings are English in `hi_IN` (926 untranslated in total). The new visitor-facing string (“opens in a new tab”, for screen readers) is translated.
+- New admin and Customizer strings are English in `hi_IN` (929 untranslated in total). The new visitor-facing string (“opens in a new tab”, for screen readers) is translated.
 - Uploaded fonts are not checked for glyph coverage of Hindi text; the Hindi stack is kept as a fallback.
 - Custom CSS is sanitised for known script vectors but can still break the layout; only users with `edit_css` can save it.
 
@@ -219,3 +219,4 @@ Fixed during testing:
 - The default layout (Video + Vishesh + banner) is measured identical to before.
 - Fixed during testing: a lone text-only card left a blank area (it now fills the column); with the banner in the row the featured card made Vishesh much taller than Video, so the card is now automatic only for pairs.
 - New tests: `tests/integration/homepage-pair.php` (30) and `tests/e2e/homepage-pair.test.js` (10). All earlier suites still pass.
+- Owner request: two Advercio: Video widgets showed the same video. Video widgets now never repeat a video on a page, and the new **Which video → Shuffle** setting picks a random recent video in the browser on each visit (works behind a page cache). Checked on staging; `sidebar.php` is now 47/47 and all suites still pass.

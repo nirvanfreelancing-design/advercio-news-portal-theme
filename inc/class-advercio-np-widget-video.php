@@ -13,6 +13,11 @@
  *
  * Nothing is printed when the source has no video.
  *
+ * v1.2.1: Video widgets on one page never repeat a video (each takes the
+ * next newest one), and “Shuffle” lets the browser pick a random recent
+ * video on each visit (so it also varies behind a full-page cache). Only
+ * the stored feed items (up to 15) and video posts are used.
+ *
  * @package Advercio_News_Portal_Theme
  */
 
@@ -52,8 +57,22 @@ class Advercio_NP_Widget_Video extends WP_Widget {
 			'video_title' => '',
 			'show_date'   => 1,
 			'more'        => 1,
+			'order'       => 'newest',
 		);
 	}
+
+	/**
+	 * Videos already shown by Video widgets on this page (key => true), so
+	 * that two widgets never show the same video.
+	 *
+	 * @var array
+	 */
+	private static $used = array();
+
+	/**
+	 * Most videos a “shuffle” widget offers the browser to choose from.
+	 */
+	const SHUFFLE_MAX = 6;
 
 	/**
 	 * Output.
@@ -93,39 +112,94 @@ class Advercio_NP_Widget_Video extends WP_Widget {
 	 * @return string
 	 */
 	private function card( $i ) {
-		$item = null;
-		$post = null;
-
-		if ( 'url' === $i['source'] ) {
-			$id = advercio_np_youtube_id( $i['url'] );
-			if ( '' === $id ) {
-				return '';
-			}
-			$title = '' !== trim( $i['video_title'] ) ? $i['video_title'] : $this->oembed_title( $i['url'] );
-			$item  = advercio_np_youtube_item( $id, '' !== $title ? $title : __( 'YouTube वीडियो', 'advercio-news-portal-theme' ), $i['url'] );
-		} else {
-			if ( in_array( $i['source'], array( 'auto', 'youtube' ), true ) ) {
-				$item = advercio_np_social_latest( 'youtube' );
-			}
-			if ( ! $item && in_array( $i['source'], array( 'auto', 'post' ), true ) ) {
-				$posts = advercio_np_media_posts( 'video' );
-				$post  = $posts ? $posts[0] : null;
-			}
+		$all = $this->candidates( $i );
+		// A video chosen by URL is always shown; otherwise skip videos that an
+		// earlier Video widget on this page already shows.
+		$free = 'url' === $i['source'] ? $all : array_values(
+			array_filter(
+				$all,
+				static function ( $c ) {
+					return empty( self::$used[ $c['key'] ] );
+				}
+			)
+		);
+		if ( ! $free ) {
+			return '';
 		}
-
-		if ( $item && empty( $i['show_date'] ) ) {
-			$item['published'] = 0;
-		}
+		$shuffle = 'shuffle' === $i['order'] && 'url' !== $i['source'] && count( $free ) > 1;
+		$options = $shuffle ? array_slice( $free, 0, self::SHUFFLE_MAX ) : array( $free[0] );
+		// Without JavaScript the first option (the newest free video) stays visible.
+		self::$used[ $options[0]['key'] ] = true;
 
 		ob_start();
-		if ( $item ) {
-			get_template_part( 'template-parts/cards/card-social-video', null, array( 'item' => $item ) );
-		} elseif ( $post ) {
-			echo '<div class="anp-sb-video' . ( empty( $i['show_date'] ) ? ' anp-sb-video--no-date' : '' ) . '">';
-			advercio_np_card( $post, 'video', array( 'size' => 'anp-card' ) );
+		if ( $shuffle ) {
+			echo '<div class="anp-sb-shuffle" data-anp-shuffle>';
+		}
+		foreach ( $options as $n => $c ) {
+			printf(
+				'<div class="anp-sb-video%1$s" data-anp-video-key="%2$s"%3$s>',
+				empty( $i['show_date'] ) ? ' anp-sb-video--no-date' : '',
+				esc_attr( $c['key'] ),
+				$n ? ' hidden' : ''
+			);
+			if ( isset( $c['item'] ) ) {
+				$item = $c['item'];
+				if ( empty( $i['show_date'] ) ) {
+					$item['published'] = 0;
+				}
+				get_template_part( 'template-parts/cards/card-social-video', null, array( 'item' => $item ) );
+			} else {
+				advercio_np_card( $c['post'], 'video', array( 'size' => 'anp-card' ) );
+			}
+			echo '</div>';
+		}
+		if ( $shuffle ) {
 			echo '</div>';
 		}
 		return (string) ob_get_clean();
+	}
+
+	/**
+	 * Videos the widget can show, newest first: array of key + item (YouTube)
+	 * or key + post (video post). Only stored data is used; nothing is fetched.
+	 *
+	 * @param array $i Settings.
+	 * @return array
+	 */
+	private function candidates( $i ) {
+		$out = array();
+		if ( 'url' === $i['source'] ) {
+			$id = advercio_np_youtube_id( $i['url'] );
+			if ( '' === $id ) {
+				return array();
+			}
+			$title = '' !== trim( $i['video_title'] ) ? $i['video_title'] : $this->oembed_title( $i['url'] );
+			return array(
+				array(
+					'key'  => 'yt:' . $id,
+					'item' => advercio_np_youtube_item( $id, '' !== $title ? $title : __( 'YouTube वीडियो', 'advercio-news-portal-theme' ), $i['url'] ),
+				),
+			);
+		}
+		if ( in_array( $i['source'], array( 'auto', 'youtube' ), true ) ) {
+			foreach ( advercio_np_social_items( 'youtube' ) as $item ) {
+				if ( ! empty( $item['id'] ) ) {
+					$out[] = array(
+						'key'  => 'yt:' . $item['id'],
+						'item' => $item,
+					);
+				}
+			}
+		}
+		if ( ! $out && in_array( $i['source'], array( 'auto', 'post' ), true ) ) {
+			foreach ( advercio_np_media_posts( 'video' ) as $post ) {
+				$out[] = array(
+					'key'  => 'post:' . $post->ID,
+					'post' => $post,
+				);
+			}
+		}
+		return $out;
 	}
 
 	/**
@@ -169,6 +243,7 @@ class Advercio_NP_Widget_Video extends WP_Widget {
 			'video_title' => sanitize_text_field( $new_instance['video_title'] ?? '' ),
 			'show_date'   => empty( $new_instance['show_date'] ) ? 0 : 1,
 			'more'        => empty( $new_instance['more'] ) ? 0 : 1,
+			'order'       => isset( $new_instance['order'] ) && 'shuffle' === $new_instance['order'] ? 'shuffle' : 'newest',
 		);
 	}
 
@@ -200,6 +275,13 @@ class Advercio_NP_Widget_Video extends WP_Widget {
 			</select>
 		</p>
 		<p>
+			<label for="<?php echo esc_attr( $this->get_field_id( 'order' ) ); ?>"><?php esc_html_e( 'Which video', 'advercio-news-portal-theme' ); ?></label>
+			<select class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'order' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'order' ) ); ?>">
+				<option value="newest" <?php selected( $i['order'], 'newest' ); ?>><?php esc_html_e( 'Newest (a second Video widget shows the next one)', 'advercio-news-portal-theme' ); ?></option>
+				<option value="shuffle" <?php selected( $i['order'], 'shuffle' ); ?>><?php esc_html_e( 'Shuffle: a different recent video on each visit', 'advercio-news-portal-theme' ); ?></option>
+			</select>
+		</p>
+		<p>
 			<label for="<?php echo esc_attr( $this->get_field_id( 'url' ) ); ?>"><?php esc_html_e( 'YouTube URL (only for “A YouTube video”)', 'advercio-news-portal-theme' ); ?></label>
 			<input class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'url' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'url' ) ); ?>" type="url" value="<?php echo esc_attr( $i['url'] ); ?>" placeholder="https://www.youtube.com/watch?v=…">
 		</p>
@@ -213,7 +295,7 @@ class Advercio_NP_Widget_Video extends WP_Widget {
 			<input type="checkbox" id="<?php echo esc_attr( $this->get_field_id( 'more' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'more' ) ); ?>" value="1" <?php checked( $i['more'] ); ?>>
 			<label for="<?php echo esc_attr( $this->get_field_id( 'more' ) ); ?>"><?php esc_html_e( 'Link to all videos', 'advercio-news-portal-theme' ); ?></label>
 		</p>
-		<p class="description"><?php esc_html_e( 'Nothing is shown when there is no video. The video plays only when a visitor presses play.', 'advercio-news-portal-theme' ); ?></p>
+		<p class="description"><?php esc_html_e( 'Two Video widgets never show the same video. Nothing is shown when there is no video left to show. The video plays only when a visitor presses play.', 'advercio-news-portal-theme' ); ?></p>
 		<?php
 		return '';
 	}

@@ -219,6 +219,34 @@
 		}, { passive: true } );
 	}
 
+	/* Shuffling sidebar Video widgets (v1.2.1): pick one of the offered recent
+	   videos at random, never one that another Video widget on the page shows.
+	   Runs here, not on the server, so it varies even behind a page cache. */
+	var shuffles = document.querySelectorAll( '[data-anp-shuffle]' );
+	if ( shuffles.length ) {
+		var taken = {};
+		document.querySelectorAll( '[data-anp-video-key]' ).forEach( function ( el ) {
+			if ( ! el.closest( '[data-anp-shuffle]' ) ) {
+				taken[ el.getAttribute( 'data-anp-video-key' ) ] = true;
+			}
+		} );
+		shuffles.forEach( function ( box ) {
+			var opts = Array.prototype.slice.call( box.querySelectorAll( '[data-anp-video-key]' ) );
+			var free = opts.filter( function ( o ) {
+				return ! taken[ o.getAttribute( 'data-anp-video-key' ) ];
+			} );
+			var pool = free.length ? free : opts;
+			var pick = pool[ Math.floor( Math.random() * pool.length ) ];
+			taken[ pick.getAttribute( 'data-anp-video-key' ) ] = true;
+			opts.forEach( function ( o ) {
+				if ( o !== pick ) {
+					o.parentNode.removeChild( o );
+				}
+			} );
+			pick.hidden = false;
+		} );
+	}
+
 	/* Inline video players (homepage video section, sidebar video cards). The
 	   player is loaded only when the visitor presses play. */
 	document.querySelectorAll( '[data-anp-player]' ).forEach( function ( player ) {
