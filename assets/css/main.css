@@ -31,6 +31,7 @@
 :root {
 	--anp-navy: #142B45;
 	--anp-saffron: #ED7015;
+	--anp-saffron-text: color-mix(in srgb, var(--anp-saffron) 72%, #000); /* small saffron text on light backgrounds (WCAG AA) */
 	--anp-red: #A51D16;
 	--anp-white: #FFFFFF;
 	--anp-bg: #F7F8FA;
@@ -551,6 +552,7 @@ body.anp-drawer-open { overflow: hidden; }
 	}
 	.anp-bottom-nav__label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 2px; }
 	.anp-bottom-nav__link.is-active { color: var(--anp-saffron); font-weight: 700; }
+	.anp-bottom-nav__link.is-active .anp-bottom-nav__label { color: var(--anp-saffron-text); }
 }
 @media (min-width: 768px) {
 	.anp-ad--device-mobile { display: none !important; }

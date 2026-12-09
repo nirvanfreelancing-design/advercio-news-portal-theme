@@ -25,7 +25,38 @@ composer require aaemnnosttv/wp-sqlite-db                        # SQLite drop-i
 
 `wp-config.php` sets `DB_DIR`, `WP_DEBUG_LOG`, and `WP_HTTP_BLOCK_EXTERNAL` (update checks off). Served with `php -S localhost:8890 router.php` (a 10-line router that maps pretty permalinks to `index.php`). The theme directory is symlinked into `wp-content/themes/`.
 
-**Caveat:** SQLite (via a third-party drop-in) is not MySQL. Behaviour should be re-verified on the production stack (MySQL/MariaDB + Apache/Nginx). On Windows, LocalWP or XAMPP is the simplest equivalent.
+**Caveat:** SQLite (via a third-party drop-in) is not MySQL. The full suite was therefore re-run on MariaDB (see “MariaDB run” below). Apache/Nginx and real hosting are still untested. On Windows, LocalWP or XAMPP is the simplest equivalent.
+
+### MariaDB run (2026-12-09)
+
+A second copy of WordPress 7.2 with no SQLite drop-in, connected to MariaDB 10.11.14 (Ubuntu package), served by `php -S localhost:8892`. Fresh `wp core install`, theme activated, `tests/seed/seed.php` run, rewrite rules flushed.
+
+| Suite | Result |
+|---|---|
+| Integration (`ANP_BASE_URL=http://localhost:8892`) | 89 / 89 |
+| Browser | 32 / 32 |
+| Admin | 6 / 6 |
+| Visual geometry | 2 / 2 |
+| `debug.log` (WP_DEBUG on) | empty |
+
+### Lighthouse 12 (headless Chromium, local `php -S`, MariaDB site)
+
+| Page | Form factor | Performance | Accessibility | Best practices | SEO |
+|---|---|---|---|---|---|
+| Homepage | mobile | 86–88 | 93 | 100 | 92 |
+| Homepage | desktop | 100 | 93 | 100 | 92 |
+| Single post | mobile | 91 | 97 | 96 | 92 |
+| Single post | desktop | 100 | 93 | 96 | 92 |
+
+The audits that still fail:
+- **SEO, meta description:** the theme deliberately emits none and leaves it to an SEO plugin (see ARCHITECTURE.md).
+- **Best practices, console errors:** Gravatar avatars cannot load because the sandbox has no outbound network. This is not a theme fault.
+- **Accessibility, contrast:** white text on the reference saffron `#ED7015` (the highlighted “वीडियो” menu item, the campaign button, the newsletter button) is 3.03:1. The logo wordmark “Awadh” is also flagged; logos are exempt from WCAG. These are kept to match the reference. A darker accent colour can be set under Appearance → Theme Settings → Design.
+- **Accessibility, target size:** sub-menu toggle buttons and slider dots.
+
+The local server has no compression or HTTP caching, so the performance figures are indicative only.
+
+Fixed after the first Lighthouse run: small saffron text on light backgrounds (campaign tagline, previous/next post label, active mobile tab label) now uses `--anp-saffron-text`, the accent darkened 28% (5.4:1 on white).
 
 ## Commands
 
@@ -98,8 +129,8 @@ Long Hindi headlines, long English headlines, mixed Hindi–English, posts with 
 ## Not yet tested
 
 - Pixel-level image diffing against the references: not meaningful because all photos and text are dynamic. Geometry is tested automatically and the appearance was reviewed side by side (see DEVELOPMENT_STATUS.md for measurements and deliberate differences). No pixel-perfect claim is made.
-- MySQL/MariaDB production stack; real hosting with page caching (WP Rocket, LiteSpeed etc.).
+- Apache/Nginx and real hosting with page caching (WP Rocket, LiteSpeed etc.). MariaDB itself is covered; see above.
 - Real browsers other than headless Chromium (Firefox, Safari/iOS, Samsung Internet); real Android/Windows font rendering.
 - With Yoast / Rank Math / Post Views Counter / Advercio plugins installed (integration code paths are guarded but unexercised).
 - Classic editor plugin; multisite; RTL.
-- Lighthouse/Core Web Vitals measurement.
+- Core Web Vitals from real users on production hosting. Local Lighthouse figures are above.

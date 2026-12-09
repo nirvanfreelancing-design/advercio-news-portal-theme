@@ -75,7 +75,7 @@
 .anp-post-nav a { display: block; padding: 14px 16px; border: 1px solid var(--anp-border); border-radius: var(--anp-radius); height: 100%; }
 .anp-post-nav a:hover { border-color: var(--anp-saffron); }
 .anp-post-nav .nav-next { text-align: right; grid-column: 2; }
-.anp-post-nav__dir { display: block; font-size: 13px; color: var(--anp-saffron); font-weight: 700; margin-bottom: 4px; }
+.anp-post-nav__dir { display: block; font-size: 13px; color: var(--anp-saffron-text); font-weight: 700; margin-bottom: 4px; }
 .anp-post-nav__title { font-weight: 700; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
 .anp-related { margin: 32px 0; }

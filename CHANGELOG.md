@@ -5,6 +5,9 @@
 Release candidate built against the supplied design references
 (`design-references/desktop-homepage.webp`, `design-references/mobile-homepage.webp`).
 
+### Accessibility
+- Small saffron text on light backgrounds (campaign tagline, previous/next post label, active mobile tab label) uses the new `--anp-saffron-text` token, the accent darkened 28%, to meet WCAG AA contrast.
+
 ### Changed (reference match)
 - Top bar is now a white strip with “|” separators and brand-coloured social icons (YouTube, Facebook, X, Instagram order).
 - Masthead: text wordmark (“VSK / Awadh”, editable; replaced by a custom logo image when set), vertical divider, deep-red title, navy tagline with accent separators, original heritage-silhouette skyline, saffron-ringed search button. The mobile hamburger moved to the right of search.
