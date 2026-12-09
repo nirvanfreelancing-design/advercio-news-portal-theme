@@ -173,6 +173,9 @@ function advercio_np_card_meta( $post ) {
 	advercio_np_icon( 'calendar', array( 'size' => 14 ) );
 	advercio_np_post_date( $post );
 	echo '</span>';
+	if ( function_exists( 'advercio_np_ap' ) && 'show' === advercio_np_ap( 'card_author' ) ) {
+		echo '<span class="anp-meta__author">' . esc_html( get_the_author_meta( 'display_name', $post->post_author ) ) . '</span>';
+	}
 	advercio_np_views( $post->ID );
 	echo '</div>';
 }
@@ -376,7 +379,16 @@ function advercio_np_subtitle( $post ) {
  * @param string $id       Heading element ID.
  */
 function advercio_np_section_heading( $title, $icon = '', $more_url = '', $more = '', $id = '' ) {
-	echo '<div class="anp-section-head">';
+	/**
+	 * Filter the icon of a section heading.
+	 *
+	 * @param string $icon  Icon name ('' = none).
+	 * @param string $title Heading text.
+	 * @param string $id    Heading element ID.
+	 */
+	$icon     = (string) apply_filters( 'advercio_np_section_heading_icon', $icon, $title, $id );
+	$subtitle = function_exists( 'advercio_np_ap_section_subtitle' ) ? advercio_np_ap_section_subtitle() : '';
+	echo '<div class="anp-section-head' . ( '' !== $subtitle ? ' anp-section-head--has-subtitle' : '' ) . '">';
 	printf( '<h2 class="anp-section-head__title"%s>', $id ? ' id="' . esc_attr( $id ) . '"' : '' );
 	if ( $icon ) {
 		echo '<span class="anp-section-head__icon">';
@@ -384,6 +396,9 @@ function advercio_np_section_heading( $title, $icon = '', $more_url = '', $more 
 		echo '</span>';
 	}
 	echo '<span>' . esc_html( $title ) . '</span></h2>';
+	if ( '' !== $subtitle ) {
+		echo '<p class="anp-section-head__subtitle">' . esc_html( $subtitle ) . '</p>';
+	}
 	if ( $more_url ) {
 		printf(
 			'<a class="anp-section-head__more" href="%1$s">%2$s%3$s<span class="screen-reader-text">: %4$s</span></a>',

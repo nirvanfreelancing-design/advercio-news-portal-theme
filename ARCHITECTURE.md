@@ -23,6 +23,13 @@ inc/
   social-youtube.php       YouTube channel URL parsing, channel ID resolution, Atom feed parsing
   social-facebook.php      Graph API requests, error mapping, post normalisation
   social-admin.php         Appearance → Social Media Feeds screen (admin only)
+  appearance-schema.php    v1.2.0 appearance panels, settings (CSS templates, devices), presets, contrast pairs
+  appearance.php           Appearance values, sanitising, CSS generation + cache, markup hooks, warnings
+  appearance-customizer.php  Customizer panels/sections/controls, live preview, selective refresh
+  appearance-admin.php     Advercio Theme menu: dashboard, resets, presets, backups, import/export (admin only)
+  class-advercio-np-customize-*.php  Bound setting, size control, action control
+  sidebar.php              Article sidebar: sidebar.css loading, search placeholder, YouTube embed → video card, “Show on” field, theme widgets
+  class-advercio-np-widget-*.php     Widgets: Video, News list (posts), Social links
 header.php / footer.php    Chrome; fire layout hooks
 front-page.php             Homepage composer: iterates Homepage Layout rows → template-parts/homepage/section-{type}.php
 single.php, page.php, archive.php, search.php, 404.php, index.php, sidebar.php, comments.php, searchform.php
@@ -34,8 +41,8 @@ template-parts/
   article/                 header, share, footer, author, post-nav, related
   archive/                 loop, none
   footer/                  site-footer, newsletter
-assets/css/                main.css (global), home.css (front page), single.css (singular), admin.css, editor.css
-assets/js/                 theme.js (global), home.js (front page), admin.js (settings page)
+assets/css/                main.css (global), home.css (front page), single.css (singular), admin.css, editor.css, customizer.css, sidebar.css (only where the sidebar is shown)
+assets/js/                 theme.js (global), home.js (front page), admin.js (settings page), customizer-controls.js
 ```
 
 ## Data flow
@@ -95,6 +102,15 @@ front-page.php ─ reads sections.items ─▶ section-{type}.php ─▶ data pr
 | `advercio_np_category_icon` | Icon suggested for a category on first run |
 | `advercio_np_social_latest` ($item, $source) | Adjust or hide (return null) the item shown on the homepage |
 | `advercio_np_social_http_attempts` | Attempts per feed request (default 2) |
+| `advercio_np_appearance_schema` | Add or change appearance settings |
+| `advercio_np_appearance_values` | Adjust appearance values before use |
+| `advercio_np_appearance_css` ($css, $values) | Adjust the generated appearance CSS |
+| `advercio_np_custom_css` | Adjust custom CSS before output |
+| `advercio_np_appearance_backups_max` | Number of backups kept (default 10) |
+| `advercio_np_section_heading_icon` ($icon, $title, $id) | Icon before a section heading |
+| `advercio_np_sidebar_enhanced` | Turn the v1.2.0 sidebar design off (or on) regardless of the Customizer |
+| `advercio_np_popular_post_ids` ($ids, $count) | Supply popular post IDs from a real analytics source (null = not available) |
+| `advercio_np_youtube_thumbnail` ($src, $id) | YouTube thumbnail URL |
 | `advercio_np_shortcut_items`, `advercio_np_bottom_nav_items`, `advercio_np_related_count`, `advercio_np_content_width` | Misc |
 
 ## Social feeds (v1.1.0)
@@ -121,6 +137,40 @@ Recurring events use custom schedules `advercio_np_{N}min`. They are re-created 
 The homepage calls only `advercio_np_social_latest()`, which reads the stored option. `section-video.php` uses the YouTube item as the first card and removes any post with the same YouTube ID. `section-special.php` puts the Facebook item first. Both keep the configured item count.
 
 Item shape: common `id, title, url, published` (timestamp); YouTube adds `channel_title, thumbnail, description, is_short`; Facebook adds `message, type` (image, video, link, text, other), `image, link_url`. Only http(s) URLs on the platform's own hosts are kept for permalinks and images.
+
+## Appearance customizer (v1.2.0)
+
+| Option | Contents | Autoload |
+|---|---|---|
+| `advercio_np_appearance` | Flat map of schema keys. An empty or missing value means the original design. Responsive keys add `_tablet` / `_mobile`. | yes |
+| `advercio_np_custom_css` | Sanitised custom CSS | yes |
+| `advercio_np_appearance_css` | Cache: `{hash, css}`; the hash covers the version, values and homepage sections | yes |
+| `advercio_np_appearance_backups` | Up to 10 snapshots (filterable) (manual and automatic) | no |
+| `advercio_np_appearance_presets` | Up to 20 saved presets | no |
+
+Flow:
+
+1. Each schema entry has a type (color, size, number, select, toggle, url, font_file, text), a CSS template and optional devices.
+2. `advercio_np_ap_generate_css()` turns stored values into CSS in four buckets: all, desktop (≥1024px), tablet (768–1023px) and mobile (≤767px).
+3. Homepage section fields (`sections.items`) add per-section rules on the stable class `anp-hs-{key}`.
+4. The result is printed at `wp_head` priority 101 as `#advercio-np-appearance-css`, after the theme CSS. Custom CSS follows in `#advercio-np-custom-css`. With nothing customized, nothing is printed.
+5. The cache is cleared when the appearance or settings options change, on Customizer save and on theme switch. The Customizer preview always regenerates.
+
+In the Customizer, appearance settings are option settings `advercio_np_appearance[key]` with postMessage transport. A selective-refresh partial replaces the style element. Existing News Portal settings appear through `Advercio_NP_Customize_Bound_Setting`, previewed through the `advercio_np_setting` filter.
+
+Snapshots (export, backup, preset) contain generator, type, version, created, appearance, design and custom_css. Imports keep only known keys with valid values.
+
+## Article sidebar (v1.2.0)
+
+`sidebar.php` prints the sidebar ad slot, then `dynamic_sidebar( 'sidebar-1' )`. `single.php`, `archive.php` and `index.php` include it only when the area has widgets; Story Studio posts never show it. The theme does not replace widget output with static HTML:
+
+- `assets/css/sidebar.css` styles core widgets and blocks, the theme widgets and the ad slot. Every rule is scoped to `.anp-sidebar`, so the footer widget area is not affected. Customizer settings set the `--anp-sb-*` variables on `.anp-sidebar`.
+- `dynamic_sidebar_before` / `_after` mark when `sidebar-1` is being rendered (`advercio_np_in_sidebar()`). Only then:
+  - `render_block_core/search` adds a placeholder when none is set;
+  - `widget_block_content` (priority 20, after WordPress's autoembed at 8) replaces each YouTube embed `<figure>` that holds an iframe with `card-social-video.php`. The title comes from the iframe or the caption. The date is the feed's date when the channel feed has the same video, otherwise none.
+- `in_widget_form`, `widget_update_callback` and `dynamic_sidebar_params` add the “Show on” field and the `anp-only-desktop` / `anp-only-mobile` wrapper class.
+- `theme.js` binds the inline players (`[data-anp-player]`) on every page and adds `anp-sidebar--tall` when the sidebar is taller than the viewport, which turns sticky off.
+- With Customizer → Sidebar → Sidebar design → Classic (`advercio_np_ap( 'sidebar_style' )`), none of the above runs and the v1.1.1 output is unchanged.
 
 ## Media display modes
 
@@ -162,4 +212,10 @@ No undocumented plugin internals are called; the only third-party function used 
   - Tokens are write-only and stored non-autoloaded (or set as constants), then redacted by `advercio_np_social_redact()` from everything stored or shown.
   - Feeds are fetched only server-side in cron or on an admin action.
   - YouTube XML is parsed with `LIBXML_NONET`; DOCTYPE and ENTITY declarations are rejected.
+- Appearance:
+  - Customizer and admin screens require `edit_theme_options`; Custom CSS requires `edit_css`.
+  - Every value is sanitised against its schema type. Images must be local attachments; fonts must be .woff or .woff2.
+  - Backup actions go through `admin-post.php` with a nonce and a capability check. Imports are limited to 512 KB of JSON and need a confirm step.
+  - Custom CSS has tags and script vectors removed. There is no JavaScript field.
+- Sidebar widgets: settings are sanitised in `update()` (choices whitelisted, counts clamped, only YouTube URLs kept, categories verified). Output is escaped, and nothing is shown without real content.
 - No direct SQL. Queries exclude non-published and password-protected posts.

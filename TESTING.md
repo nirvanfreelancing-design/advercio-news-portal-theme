@@ -110,6 +110,17 @@ wp eval-file tests/seed/seed-social.php        # feeds on, filled from fixtures
 ANP_BASE_URL=http://localhost:8890 node --test tests/e2e/social.test.js tests/e2e/media.test.js
 wp eval-file tests/seed/seed-social.php off    # back to 1.0.0 behaviour
 
+# Appearance customizer (v1.2.0). Both restore the appearance options they change.
+ANP_BASE_URL=http://localhost:8890 wp eval-file tests/integration/appearance.php
+ANP_BASE_URL=http://localhost:8890 npm run test:appearance   # ANP_SHOTS=1 saves screenshots
+
+# Article sidebar (v1.2.0). Needs the offline YouTube oEmbed stand-in.
+cp tests/seed/mu-anp-test-oembed.php wp-content/mu-plugins/   # staging only
+ANP_BASE_URL=http://localhost:8890 wp eval-file tests/integration/sidebar.php   # sets and restores its own widgets
+wp eval-file tests/seed/seed-sidebar.php full   # every widget type (or no argument: search, YouTube, links)
+ANP_BASE_URL=http://localhost:8890 node --test tests/e2e/sidebar.test.js
+wp eval-file tests/seed/seed-sidebar.php off    # restore the previous widgets
+
 # Static analysis
 phpcs            # uses phpcs.xml.dist
 
@@ -118,6 +129,82 @@ bin/package.sh
 ```
 
 Admin tests use `admin` / `admin` (override with `ANP_ADMIN_USER` / `ANP_ADMIN_PASS`). **Never run the seeder or tests against production** — they create and delete content.
+
+## Results — 2026-12-09 (1.2.0: article sidebar)
+
+Runs in this session on the staging site (Apache 2.4 + mod_php, MariaDB, headless Chromium).
+
+| Suite | Result |
+|---|---|
+| `tests/integration/sidebar.php` | 43/43 |
+| `tests/e2e/sidebar.test.js` (full fixture) | 9/9 |
+| `tests/integration/run.php` / `appearance.php` / `social.php` | 94/94, 94/94, 118/118 |
+| browser + admin + visual + devices | 48/48 |
+| appearance e2e | 11/11 |
+| social + media | 28/28 |
+| PHPCS | 0 errors, 0 warnings |
+
+The sidebar tests cover:
+
+- **Search:** a real WordPress search form (action, `s`), 44px field and button on one line, a focus ring, the Hindi placeholder only when none is set, and submitting to the search results.
+- **YouTube:** an embed becomes a 16:9 card with a centred play button and the video's title. There is no iframe before the click, exactly one after, no invented date, and the footer is untouched.
+- **Links:** the configured menu URLs, with arrows, and they open.
+- **Theme widgets:**
+  - Video sources and sanitising.
+  - News list: latest without the current article, related in the same category, popular hidden without a counter, related hidden on archives.
+  - Social links hidden without profiles.
+- **Layout and responsiveness:**
+  - The “Show on” field and its class; ads inside the column, undistorted and capped.
+  - Desktop: width 320, aligned top, equal spacing and identical heading styles across widget types.
+  - Tablet: two columns after the article. Phone: full-width single column with a 16px input.
+  - No horizontal overflow.
+  - Sticky only while the sidebar fits on screen.
+- **Customizer:**
+  - All sidebar controls are registered.
+  - The accent previews live and is not visible to visitors before Publish.
+  - Classic mode and the standard-player option leave WordPress's output untouched.
+
+Comparison image (local build output, not committed): `dist/visual/sidebar-before-after-1440.png` (staging copy of the reported widgets, before and after). It was not compared with the original VSK Awadh screenshot, which was not available in this session.
+
+## Results — 2026-12-09 (1.2.0: appearance & layout customizer)
+
+Runs in this session on the staging site (Apache 2.4 + mod_php, MariaDB, headless Chromium).
+
+| Suite | Result |
+|---|---|
+| `tests/integration/appearance.php` | 94/94 |
+| `tests/e2e/appearance.test.js` | 11/11 |
+| `tests/integration/run.php` | 94/94 |
+| `tests/integration/social.php` | 118/118 |
+| browser + admin + visual + devices | 48/48 |
+| social + media | 28/28 |
+| PHPCS | 0 errors, 0 warnings |
+
+### What the appearance tests cover
+
+- Integration (AP01–AP14):
+  - Nothing printed by default; no admin assets on the front end.
+  - 17 panels; every one of the stored keys generates balanced, tag-free CSS.
+  - Sanitising: unknown keys, CSS injection, clamped sizes, unknown choices, external images, non-font files.
+  - Device buckets (desktop, tablet, phone); output order and cache.
+  - Custom CSS sanitising; card author, lazy loading, hide-on-scroll; homepage section fields.
+  - Warnings (contrast, tiny text) and contrast maths.
+  - Import validation, backup limit and restore, presets, video frame modes.
+- Browser:
+  - The 17 panels in the Customizer without JavaScript errors.
+  - A colour previews live and reaches visitors only after Publish.
+  - A phone size previews on the phone device only.
+  - Low contrast warns but keeps the chosen colour.
+  - A preset asks before replacing custom values; a section reset returns to the original design.
+  - An existing News Portal setting edited in the Customizer keeps the other settings.
+  - The dashboard; export, import with cancel and confirm, and restoring a backup; requests without a valid nonce are refused.
+  - No horizontal overflow with every size at its maximum and every option changed, at 390, 820 and 1440 px.
+
+### Backward compatibility and performance
+
+- Before the sidebar redesign (session 5): with nothing customized, the HTML of the home, article, category and search pages is identical to 1.1.1 after normalising `ver=` query strings and the new `anp-hs-*` section classes. 1.1.1 was served from a worktree of the `v1.1.1` tag.
+- Fresh site upgraded from the 1.1.1 ZIP to the 1.2.0 ZIP: the theme is active at 1.2.0, the HTML is unchanged, there are no PHP errors, the 17 panels are present and saved values produce CSS.
+- Median page generation (home): 127 ms (1.1.1), 121 ms (1.2.0 default), 130 ms (1.2.0 with 9 settings; 1.2 KB of CSS).
 
 ## Results — 2026-12-09 (1.1.1: media cropping fix)
 

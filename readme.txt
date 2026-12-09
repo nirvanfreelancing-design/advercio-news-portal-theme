@@ -3,7 +3,7 @@ Contributors: advercio
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Advercio News Portal Theme — Powered by Advercio. A Hindi-first news portal th
 == Description ==
 Configurable homepage (featured slider, breaking ticker, category shortcuts, category sections, video, gallery, special content, campaign banner), complete article and archive templates, advertisement placements and Advercio ecosystem integration points. All content is drawn dynamically from WordPress, plus the latest YouTube video and Facebook Page post when those feeds are configured.
 
-Configure under Appearance → News Portal. See README.md for full documentation.
+Configure under Appearance → News Portal; change the look under Advercio Theme → Theme Customizer. See README.md for full documentation.
 
 == Copyright ==
 Advercio News Portal Theme, (C) 2026 Advercio, GPLv2 or later.
@@ -20,6 +20,14 @@ Noto Sans Devanagari, (C) 2022 The Noto Project Authors, SIL Open Font License 1
 Icons: original to this theme, GPLv2 or later.
 
 == Changelog ==
+= 1.2.0 =
+* Advanced appearance & layout customizer: 17 panels in the WordPress Customizer with live preview and separate desktop, tablet and phone values (colours, typography, header, navigation, breaking news, homepage layout, sections, cards, media, sidebar, buttons, footer, mobile, backgrounds, layout, custom CSS, presets).
+* New admin menu Advercio Theme → Theme Customizer and Presets & Backup (JSON export/import with confirmation, backups, restore, saved presets).
+* Component presets for header, navigation, cards, section headings and buttons; accessibility warnings for low contrast and very small text.
+* Homepage sections gain subtitle, device visibility, spacing, background, heading style, columns and thumbnail options.
+* Redesigned article sidebar: editorial widget cards, matching headings, search with a Hindi placeholder, YouTube videos as a thumbnail with a play button, link lists with arrows, and new Video, News list and Social links widgets. Customizer → Sidebar → Classic keeps the previous look.
+* Apart from the sidebar, the original VSK Awadh design remains the default: nothing changes until a setting is customised.
+
 = 1.1.1 =
 * Video section shows the complete 16:9 video frame (YouTube thumbnails, Shorts and the inline player) on desktop and mobile.
 * Vishesh Facebook card shows the complete image for landscape, square and portrait posts.

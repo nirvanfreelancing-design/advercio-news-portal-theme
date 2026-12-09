@@ -62,7 +62,10 @@ $advercio_np_tag     = is_front_page() ? 'h1' : 'p';
 			</button>
 		<?php endif; ?>
 		<button class="anp-icon-btn anp-masthead__menu" type="button" aria-controls="anp-drawer" aria-expanded="false" data-anp-drawer-open>
-			<?php advercio_np_icon( 'menu', array( 'size' => 28 ) ); ?>
+			<?php advercio_np_icon( 'menu', array( 'size' => 'menu-boxed' === advercio_np_ap( 'mobile_menu_icon' ) ? 22 : 28 ) ); ?>
+			<?php if ( 'menu-text' === advercio_np_ap( 'mobile_menu_icon' ) ) : ?>
+				<span class="anp-masthead__menu-text" aria-hidden="true"><?php echo esc_html_x( 'मेनू', 'mobile menu button text', 'advercio-news-portal-theme' ); ?></span>
+			<?php endif; ?>
 			<span class="screen-reader-text"><?php esc_html_e( 'Open menu', 'advercio-news-portal-theme' ); ?></span>
 		</button>
 

@@ -25,7 +25,7 @@ get_header();
 
 $advercio_np_sections = array_values(
 	array_filter(
-		(array) advercio_np_get_setting( 'sections.items', array() ),
+		advercio_np_keyed_sections(),
 		static function ( $row ) {
 			if ( empty( $row['enabled'] ) || empty( $row['type'] ) || ! array_key_exists( $row['type'], advercio_np_section_types() ) ) {
 				return false;

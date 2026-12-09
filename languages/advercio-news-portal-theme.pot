@@ -8,15 +8,15 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-09T08:44:01+00:00\n"
-"Project-Id-Version: Advercio News Portal Theme 1.1.1\n"
+"POT-Creation-Date: 2026-12-09T10:15:52+00:00\n"
+"Project-Id-Version: Advercio News Portal Theme 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/advercio-news-portal-theme\n"
 "X-Domain: advercio-news-portal-theme\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Theme Name of the theme
 #: style.css:2
-#: inc/theme-settings.php:86
+#: inc/theme-settings.php:90
 msgid "Advercio News Portal Theme"
 msgstr ""
 
@@ -38,7 +38,7 @@ msgid "Advercio"
 msgstr ""
 
 #: 404.php:15
-#: inc/template-functions.php:591
+#: inc/template-functions.php:606
 msgid "पृष्ठ नहीं मिला"
 msgstr ""
 
@@ -52,6 +52,7 @@ msgid "मुखपृष्ठ पर जाएं"
 msgstr ""
 
 #: 404.php:24
+#: inc/class-advercio-np-widget-posts.php:45
 #: index.php:21
 #: template-parts/homepage/section-category.php:19
 msgid "ताज़ा ख़बरें"
@@ -81,8 +82,3143 @@ msgstr ""
 msgid "Advertisement"
 msgstr ""
 
+#: inc/appearance-admin.php:25
+#: inc/appearance-admin.php:26
+msgid "Advercio Theme"
+msgstr ""
+
+#: inc/appearance-admin.php:33
+#: inc/appearance-admin.php:137
+msgid "Theme Customizer"
+msgstr ""
+
+#: inc/appearance-admin.php:34
+#: inc/appearance-admin.php:602
+msgid "Presets & Backup"
+msgstr ""
+
+#: inc/appearance-admin.php:35
+#: inc/theme-settings.php:46
+msgid "News Portal Settings"
+msgstr ""
+
+#: inc/appearance-admin.php:36
+#: inc/social-admin.php:45
+msgid "Social Media Feeds"
+msgstr ""
+
+#: inc/appearance-admin.php:104
+msgid "The panel was reset to the original design. A backup was saved first."
+msgstr ""
+
+#: inc/appearance-admin.php:105
+msgid "All appearance settings were reset to the original design. A backup was saved first."
+msgstr ""
+
+#: inc/appearance-admin.php:106
+msgid "The settings were imported. A backup of the previous settings was saved first."
+msgstr ""
+
+#: inc/appearance-admin.php:107
+msgid "The import was cancelled. Nothing was changed."
+msgstr ""
+
+#: inc/appearance-admin.php:108
+msgid "Backup saved."
+msgstr ""
+
+#: inc/appearance-admin.php:109
+msgid "Backup restored. A backup of the settings before the restore was saved first."
+msgstr ""
+
+#: inc/appearance-admin.php:110
+msgid "Deleted."
+msgstr ""
+
+#: inc/appearance-admin.php:111
+msgid "Preset saved."
+msgstr ""
+
+#: inc/appearance-admin.php:112
+msgid "Preset applied. A backup of the previous settings was saved first."
+msgstr ""
+
+#: inc/appearance-admin.php:113
+msgid "The import confirmation expired. Please upload the file again."
+msgstr ""
+
+#: inc/appearance-admin.php:114
+msgid "That item no longer exists."
+msgstr ""
+
+#: inc/appearance-admin.php:139
+msgid "Every panel opens in the WordPress Customizer with a live preview on desktop, tablet and phone. Nothing changes on the website until you press Publish there. Empty settings keep the original VSK Awadh design."
+msgstr ""
+
+#: inc/appearance-admin.php:143
+msgid "Readability and usability warnings"
+msgstr ""
+
+#: inc/appearance-admin.php:143
+msgid "your choices are kept; please check them."
+msgstr ""
+
+#: inc/appearance-admin.php:152
+msgid "Custom CSS:"
+msgstr ""
+
+#: inc/appearance-admin.php:169
+msgid "Presets, backups, import and export."
+msgstr ""
+
+#. translators: %d: number of customised settings.
+#: inc/appearance-admin.php:172
+#, php-format
+msgid "%d customised setting"
+msgid_plural "%d customised settings"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/appearance-admin.php:174
+msgid "Original design"
+msgstr ""
+
+#: inc/appearance-admin.php:179
+msgid "Customize"
+msgstr ""
+
+#: inc/appearance-admin.php:181
+msgid "Backup & import"
+msgstr ""
+
+#: inc/appearance-admin.php:183
+msgid "Homepage manager"
+msgstr ""
+
+#: inc/appearance-admin.php:186
+msgid "Reset this panel to the original design? A backup is saved first."
+msgstr ""
+
+#: inc/appearance-admin.php:190
+msgid "Reset panel"
+msgstr ""
+
+#: inc/appearance-admin.php:199
+msgid "Reset ALL appearance settings and custom CSS to the original design? A backup is saved first."
+msgstr ""
+
+#: inc/appearance-admin.php:203
+msgid "Reset everything to the original design"
+msgstr ""
+
+#: inc/appearance-admin.php:215
+#: inc/appearance-admin.php:436
+msgid "Sorry, you are not allowed to do that."
+msgstr ""
+
+#: inc/appearance-admin.php:219
+msgid "Automatic backup before reset"
+msgstr ""
+
+#: inc/appearance-admin.php:276
+msgid "This is not an Advercio appearance export file."
+msgstr ""
+
+#: inc/appearance-admin.php:450
+#: inc/appearance-admin.php:668
+msgid "Manual backup"
+msgstr ""
+
+#: inc/appearance-admin.php:475
+msgid "Automatic backup before restore"
+msgstr ""
+
+#: inc/appearance-admin.php:475
+msgid "Automatic backup before applying a preset"
+msgstr ""
+
+#: inc/appearance-admin.php:508
+msgid "My preset"
+msgstr ""
+
+#: inc/appearance-admin.php:521
+msgid "No file was uploaded."
+msgstr ""
+
+#: inc/appearance-admin.php:523
+msgid "The file is too large (max. 512 KB)."
+msgstr ""
+
+#: inc/appearance-admin.php:525
+msgid "Please choose a .json file exported from this page."
+msgstr ""
+
+#: inc/appearance-admin.php:556
+msgid "Automatic backup before import"
+msgstr ""
+
+#: inc/appearance-admin.php:612
+msgid "Confirm import"
+msgstr ""
+
+#. translators: %s: file name.
+#: inc/appearance-admin.php:614
+#, php-format
+msgid "File: %s"
+msgstr ""
+
+#. translators: %d: count.
+#: inc/appearance-admin.php:615
+#, php-format
+msgid "%d appearance setting"
+msgid_plural "%d appearance settings"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: count.
+#: inc/appearance-admin.php:616
+#, php-format
+msgid "%d brand colour / width setting"
+msgid_plural "%d brand colour / width settings"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/appearance-admin.php:617
+msgid "Custom CSS included"
+msgstr ""
+
+#: inc/appearance-admin.php:617
+msgid "No custom CSS"
+msgstr ""
+
+#: inc/appearance-admin.php:617
+msgid "skipped: your account may not edit CSS"
+msgstr ""
+
+#. translators: %d: count.
+#: inc/appearance-admin.php:619
+#, php-format
+msgid "%d unknown or invalid value was rejected and will not be imported."
+msgid_plural "%d unknown or invalid values were rejected and will not be imported."
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/appearance-admin.php:622
+msgid "Only appearance settings change. Content, menus, widgets and other WordPress settings are never touched. A backup of the current settings is saved first."
+msgstr ""
+
+#: inc/appearance-admin.php:629
+msgid "Replace all current appearance settings"
+msgstr ""
+
+#: inc/appearance-admin.php:630
+msgid "Merge: change only the settings contained in the file"
+msgstr ""
+
+#: inc/appearance-admin.php:633
+msgid "Import now"
+msgstr ""
+
+#: inc/appearance-admin.php:634
+msgid "Cancel"
+msgstr ""
+
+#: inc/appearance-admin.php:642
+msgid "Export"
+msgstr ""
+
+#: inc/appearance-admin.php:643
+msgid "Download the current appearance settings, brand colours and custom CSS as a JSON file. It contains no content and no passwords or access tokens."
+msgstr ""
+
+#: inc/appearance-admin.php:644
+msgid "Download JSON"
+msgstr ""
+
+#: inc/appearance-admin.php:647
+msgid "Import"
+msgstr ""
+
+#: inc/appearance-admin.php:648
+msgid "Upload a JSON file exported from this page. You will see a summary and must confirm before anything changes."
+msgstr ""
+
+#: inc/appearance-admin.php:653
+msgid "JSON file"
+msgstr ""
+
+#: inc/appearance-admin.php:655
+msgid "Upload and review"
+msgstr ""
+
+#: inc/appearance-admin.php:661
+msgid "Backups"
+msgstr ""
+
+#: inc/appearance-admin.php:662
+msgid "The ten newest backups are kept. A backup is made automatically before every reset, import, restore and preset."
+msgstr ""
+
+#: inc/appearance-admin.php:667
+#: inc/appearance-admin.php:706
+msgid "Name"
+msgstr ""
+
+#: inc/appearance-admin.php:669
+msgid "Back up now"
+msgstr ""
+
+#: inc/appearance-admin.php:675
+msgid "My presets"
+msgstr ""
+
+#: inc/appearance-admin.php:676
+msgid "Save the current configuration under a name and switch back to it later. Ready-made component presets (header, navigation, cards, headings, buttons) are in the Customizer under Presets and Backup."
+msgstr ""
+
+#: inc/appearance-admin.php:681
+msgid "Preset name"
+msgstr ""
+
+#: inc/appearance-admin.php:683
+msgid "Save current settings as preset"
+msgstr ""
+
+#: inc/appearance-admin.php:686
+msgid "Component presets in the Customizer"
+msgstr ""
+
+#: inc/appearance-admin.php:701
+msgid "No backups yet."
+msgstr ""
+
+#: inc/appearance-admin.php:701
+msgid "No saved presets yet."
+msgstr ""
+
+#: inc/appearance-admin.php:706
+#: inc/appearance-schema.php:547
+msgid "Date"
+msgstr ""
+
+#: inc/appearance-admin.php:706
+msgid "Settings"
+msgstr ""
+
+#: inc/appearance-admin.php:706
+msgid "Actions"
+msgstr ""
+
+#: inc/appearance-admin.php:722
+msgid "Restore"
+msgstr ""
+
+#: inc/appearance-admin.php:722
+msgid "Restore this backup? The current settings are backed up first."
+msgstr ""
+
+#: inc/appearance-admin.php:723
+#: inc/appearance-admin.php:728
+msgid "Download"
+msgstr ""
+
+#: inc/appearance-admin.php:724
+msgid "Save as preset"
+msgstr ""
+
+#: inc/appearance-admin.php:725
+#: inc/appearance-admin.php:729
+msgid "Delete"
+msgstr ""
+
+#: inc/appearance-admin.php:725
+msgid "Delete this backup?"
+msgstr ""
+
+#: inc/appearance-admin.php:727
+#: inc/appearance-customizer.php:410
+#: inc/class-advercio-np-customize-action-control.php:63
+msgid "Apply"
+msgstr ""
+
+#: inc/appearance-admin.php:727
+msgid "Apply this preset? It replaces the current appearance settings, which are backed up first."
+msgstr ""
+
+#: inc/appearance-admin.php:729
+msgid "Delete this preset?"
+msgstr ""
+
+#. translators: %s: panel name.
+#: inc/appearance-customizer.php:43
+#, php-format
+msgid "Advercio: %s"
+msgstr ""
+
+#. translators: %s: original colour.
+#: inc/appearance-customizer.php:147
+#, php-format
+msgid "Original: %s. “Default” returns to it."
+msgstr ""
+
+#: inc/appearance-customizer.php:244
+msgid "Reset this section"
+msgstr ""
+
+#: inc/appearance-customizer.php:245
+msgid "Returns every setting in this section to the original theme design. Nothing is saved until you press Publish."
+msgstr ""
+
+#: inc/appearance-customizer.php:263
+msgid "Open the Homepage Layout manager"
+msgstr ""
+
+#: inc/appearance-customizer.php:264
+msgid "Show or hide sections, drag them into a new order, and set each section’s title, subtitle, devices, article count, layout, width, background, spacing, columns, thumbnail position and heading style."
+msgstr ""
+
+#: inc/appearance-customizer.php:285
+#: inc/appearance-schema.php:170
+msgid "Custom CSS"
+msgstr ""
+
+#: inc/appearance-customizer.php:286
+msgid "Advanced: loaded after all theme styles. Only CSS is accepted — HTML and scripts are removed. Mistakes here can break the layout; remove the CSS to undo them."
+msgstr ""
+
+#: inc/appearance-customizer.php:304
+msgid "Component presets"
+msgstr ""
+
+#: inc/appearance-customizer.php:305
+msgid "A preset changes only the settings of its component. You can keep editing afterwards; nothing is saved until you press Publish."
+msgstr ""
+
+#: inc/appearance-customizer.php:318
+msgid "Open Presets & Backup"
+msgstr ""
+
+#: inc/appearance-customizer.php:319
+msgid "Export or import a JSON file, keep backups, restore an earlier configuration and save your own presets."
+msgstr ""
+
+#: inc/appearance-customizer.php:405
+msgid "Return every setting in this section to the original theme design?"
+msgstr ""
+
+#. translators: %s: preset name.
+#: inc/appearance-customizer.php:407
+#, php-format
+msgid "Apply the “%s” preset? It replaces your custom values for this component (other settings are not touched)."
+msgstr ""
+
+#. translators: 1: what is checked, 2: ratio, 3: minimum.
+#: inc/appearance-customizer.php:409
+#, php-format
+msgid "%1$s: contrast %2$s : 1 is below the recommended %3$s : 1."
+msgstr ""
+
+#: inc/appearance-customizer.php:411
+#: inc/class-advercio-np-customize-size-control.php:49
+msgid "Desktop"
+msgstr ""
+
+#: inc/appearance-customizer.php:412
+#: inc/class-advercio-np-customize-size-control.php:50
+msgid "Tablet"
+msgstr ""
+
+#: inc/appearance-customizer.php:413
+#: inc/class-advercio-np-customize-size-control.php:51
+#: inc/icons.php:70
+#: inc/settings-schema.php:339
+msgid "Phone"
+msgstr ""
+
+#: inc/appearance-customizer.php:414
+msgid "Check your CSS: the numbers of “{” and “}” do not match."
+msgstr ""
+
+#: inc/appearance-customizer.php:415
+msgid "HTML tags are not allowed in CSS and will be removed when you publish."
+msgstr ""
+
+#: inc/appearance-schema.php:38
+msgid "Colors"
+msgstr ""
+
+#: inc/appearance-schema.php:39
+msgid "Brand colours, text, links, header, sections, cards, buttons, footer and mobile colours."
+msgstr ""
+
+#: inc/appearance-schema.php:41
+msgid "Brand & base colours"
+msgstr ""
+
+#: inc/appearance-schema.php:42
+msgid "Text, links, borders & icons"
+msgstr ""
+
+#: inc/appearance-schema.php:43
+msgid "Header & navigation colours"
+msgstr ""
+
+#: inc/appearance-schema.php:44
+msgid "Section & ticker colours"
+msgstr ""
+
+#: inc/appearance-schema.php:45
+msgid "Card, badge & overlay colours"
+msgstr ""
+
+#: inc/appearance-schema.php:46
+#: inc/appearance-schema.php:140
+msgid "Footer colours"
+msgstr ""
+
+#: inc/appearance-schema.php:47
+msgid "Desktop- and mobile-only colours"
+msgstr ""
+
+#: inc/appearance-schema.php:51
+msgid "Typography"
+msgstr ""
+
+#: inc/appearance-schema.php:52
+msgid "Fonts, sizes, weights and line heights for desktop, tablet and mobile."
+msgstr ""
+
+#: inc/appearance-schema.php:54
+msgid "Fonts & body text"
+msgstr ""
+
+#: inc/appearance-schema.php:55
+msgid "Header & navigation text"
+msgstr ""
+
+#: inc/appearance-schema.php:56
+msgid "Headlines, articles & metadata"
+msgstr ""
+
+#: inc/appearance-schema.php:57
+#: inc/appearance-schema.php:98
+#: inc/appearance-schema.php:853
+msgid "Section headings"
+msgstr ""
+
+#: inc/appearance-schema.php:61
+#: inc/appearance-schema.php:827
+msgid "Header"
+msgstr ""
+
+#: inc/appearance-schema.php:62
+msgid "Header layout, logo, branding, search, decoration and scroll behaviour."
+msgstr ""
+
+#: inc/appearance-schema.php:64
+msgid "Layout & size"
+msgstr ""
+
+#: inc/appearance-schema.php:65
+msgid "Logo & branding"
+msgstr ""
+
+#: inc/appearance-schema.php:66
+msgid "Search, skyline & top bar"
+msgstr ""
+
+#: inc/appearance-schema.php:67
+msgid "Background, border & sticky behaviour"
+msgstr ""
+
+#: inc/appearance-schema.php:71
+#: inc/appearance-schema.php:835
+msgid "Navigation"
+msgstr ""
+
+#: inc/appearance-schema.php:72
+msgid "Main menu bar, dropdowns and the mobile menu."
+msgstr ""
+
+#: inc/appearance-schema.php:74
+msgid "Menu bar"
+msgstr ""
+
+#: inc/appearance-schema.php:75
+msgid "Dropdown menus"
+msgstr ""
+
+#: inc/appearance-schema.php:76
+msgid "Mobile menu"
+msgstr ""
+
+#: inc/appearance-schema.php:80
+#: inc/settings-schema.php:115
+msgid "Breaking News"
+msgstr ""
+
+#: inc/appearance-schema.php:81
+msgid "Appearance and motion of the breaking-news ticker. Headlines still come from the Breaking News settings."
+msgstr ""
+
+#: inc/appearance-schema.php:83
+msgid "Ticker style"
+msgstr ""
+
+#: inc/appearance-schema.php:84
+msgid "Motion & controls"
+msgstr ""
+
+#: inc/appearance-schema.php:88
+#: inc/settings-schema.php:173
+msgid "Homepage Layout"
+msgstr ""
+
+#: inc/appearance-schema.php:89
+msgid "Spacing between homepage sections. Order, visibility, titles, subtitles, counts and per-section styling are edited in the Homepage Layout manager."
+msgstr ""
+
+#: inc/appearance-schema.php:91
+msgid "Homepage spacing & sections"
+msgstr ""
+
+#: inc/appearance-schema.php:95
+msgid "News Sections"
+msgstr ""
+
+#: inc/appearance-schema.php:96
+msgid "Section headings, the Video section and the Vishesh section."
+msgstr ""
+
+#: inc/appearance-schema.php:99
+#: inc/settings-schema.php:27
+msgid "Video section"
+msgstr ""
+
+#: inc/appearance-schema.php:100
+msgid "Vishesh section"
+msgstr ""
+
+#: inc/appearance-schema.php:104
+msgid "News Cards"
+msgstr ""
+
+#: inc/appearance-schema.php:105
+msgid "Card presets, spacing, borders, headlines and what each card shows."
+msgstr ""
+
+#: inc/appearance-schema.php:107
+msgid "Card style"
+msgstr ""
+
+#: inc/appearance-schema.php:108
+msgid "Headlines & card content"
+msgstr ""
+
+#: inc/appearance-schema.php:112
+msgid "Images and Media"
+msgstr ""
+
+#: inc/appearance-schema.php:113
+msgid "Image ratios, fitting, borders and effects. YouTube frames always stay complete; Facebook images are shown complete."
+msgstr ""
+
+#: inc/appearance-schema.php:115
+msgid "Image ratios"
+msgstr ""
+
+#: inc/appearance-schema.php:116
+msgid "Fit, borders & effects"
+msgstr ""
+
+#: inc/appearance-schema.php:120
+#: inc/appearance-schema.php:583
+#: inc/settings-schema.php:405
+#: sidebar.php:10
+msgid "Sidebar"
+msgstr ""
+
+#: inc/appearance-schema.php:121
+msgid "The sidebar on articles and archives (shown when it contains widgets)."
+msgstr ""
+
+#: inc/appearance-schema.php:123
+msgid "Sidebar layout"
+msgstr ""
+
+#: inc/appearance-schema.php:124
+msgid "Widgets"
+msgstr ""
+
+#: inc/appearance-schema.php:128
+msgid "Buttons and Links"
+msgstr ""
+
+#: inc/appearance-schema.php:129
+msgid "Buttons (campaign, newsletter, general) and text links."
+msgstr ""
+
+#: inc/appearance-schema.php:131
+#: inc/appearance-schema.php:862
+msgid "Buttons"
+msgstr ""
+
+#: inc/appearance-schema.php:132
+msgid "Links"
+msgstr ""
+
+#: inc/appearance-schema.php:136
+msgid "Footer"
+msgstr ""
+
+#: inc/appearance-schema.php:137
+msgid "Footer layout, colours, spacing and optional elements. Footer text and links stay in the News Portal settings and Menus."
+msgstr ""
+
+#: inc/appearance-schema.php:139
+msgid "Footer layout & spacing"
+msgstr ""
+
+#: inc/appearance-schema.php:144
+msgid "Mobile Design"
+msgstr ""
+
+#: inc/appearance-schema.php:145
+msgid "Phone-only settings (screens up to 767px). They never change the desktop design."
+msgstr ""
+
+#: inc/appearance-schema.php:147
+msgid "Mobile header & menu"
+msgstr ""
+
+#: inc/appearance-schema.php:148
+msgid "Mobile text, cards & spacing"
+msgstr ""
+
+#: inc/appearance-schema.php:149
+msgid "Bottom navigation"
+msgstr ""
+
+#: inc/appearance-schema.php:150
+msgid "Show or hide on phones"
+msgstr ""
+
+#: inc/appearance-schema.php:154
+msgid "Backgrounds and Decorations"
+msgstr ""
+
+#: inc/appearance-schema.php:155
+msgid "Page and section backgrounds, background images, gradients, dividers and decorations."
+msgstr ""
+
+#: inc/appearance-schema.php:157
+msgid "Page background"
+msgstr ""
+
+#: inc/appearance-schema.php:158
+msgid "Sections & decorations"
+msgstr ""
+
+#: inc/appearance-schema.php:162
+msgid "Global Layout"
+msgstr ""
+
+#: inc/appearance-schema.php:163
+msgid "Widths, padding and gaps for desktop, tablet and mobile."
+msgstr ""
+
+#: inc/appearance-schema.php:165
+msgid "Widths"
+msgstr ""
+
+#: inc/appearance-schema.php:166
+msgid "Spacing"
+msgstr ""
+
+#: inc/appearance-schema.php:171
+msgid "Advanced: your own CSS, loaded after the theme styles."
+msgstr ""
+
+#: inc/appearance-schema.php:173
+msgid "Custom CSS (advanced)"
+msgstr ""
+
+#: inc/appearance-schema.php:177
+msgid "Presets and Backup"
+msgstr ""
+
+#: inc/appearance-schema.php:178
+msgid "Ready-made styles for headers, navigation, cards, section headings and buttons; saved configurations; backup, import and export."
+msgstr ""
+
+#: inc/appearance-schema.php:180
+msgid "Apply a preset"
+msgstr ""
+
+#: inc/appearance-schema.php:181
+msgid "Backup, import & export"
+msgstr ""
+
+#: inc/appearance-schema.php:195
+msgid "Noto Sans Devanagari (bundled with the theme)"
+msgstr ""
+
+#: inc/appearance-schema.php:196
+msgid "System Hindi font (Nirmala UI / Mangal / Kohinoor)"
+msgstr ""
+
+#: inc/appearance-schema.php:197
+msgid "System sans-serif (Segoe UI / Roboto / San Francisco)"
+msgstr ""
+
+#: inc/appearance-schema.php:200
+msgid "Serif (Georgia / Times)"
+msgstr ""
+
+#: inc/appearance-schema.php:201
+msgid "Uploaded font file (set below)"
+msgstr ""
+
+#: inc/appearance-schema.php:213
+#: inc/appearance-schema.php:241
+msgid "Theme default"
+msgstr ""
+
+#: inc/appearance-schema.php:223
+msgid "Natural (each image keeps its own shape)"
+msgstr ""
+
+#: inc/appearance-schema.php:259
+#: inc/appearance-schema.php:548
+#: inc/class-advercio-np-widget-posts.php:201
+msgid "Show"
+msgstr ""
+
+#: inc/appearance-schema.php:260
+#: inc/appearance-schema.php:262
+msgid "Hide"
+msgstr ""
+
+#: inc/appearance-schema.php:267
+msgid "Text smaller than 12px is hard to read for many visitors."
+msgstr ""
+
+#: inc/appearance-schema.php:270
+#: inc/appearance-schema.php:624
+msgid "Link colour (article text)"
+msgstr ""
+
+#: inc/appearance-schema.php:271
+#: inc/appearance-schema.php:625
+msgid "Link hover colour"
+msgstr ""
+
+#: inc/appearance-schema.php:272
+msgid "Headline colour"
+msgstr ""
+
+#: inc/appearance-schema.php:273
+msgid "Metadata colour (dates, bylines)"
+msgstr ""
+
+#: inc/appearance-schema.php:274
+msgid "Border colour"
+msgstr ""
+
+#: inc/appearance-schema.php:275
+msgid "Column divider colour (homepage)"
+msgstr ""
+
+#: inc/appearance-schema.php:276
+msgid "Icon colour (section & shortcut icons)"
+msgstr ""
+
+#: inc/appearance-schema.php:277
+msgid "Keyboard focus outline"
+msgstr ""
+
+#: inc/appearance-schema.php:277
+msgid "Keep this clearly visible: keyboard users rely on it."
+msgstr ""
+
+#: inc/appearance-schema.php:279
+msgid "Top bar background"
+msgstr ""
+
+#: inc/appearance-schema.php:280
+#: inc/appearance-schema.php:882
+msgid "Top bar text"
+msgstr ""
+
+#: inc/appearance-schema.php:281
+msgid "Header (masthead) background"
+msgstr ""
+
+#: inc/appearance-schema.php:282
+#: inc/settings-schema.php:87
+msgid "Branding title"
+msgstr ""
+
+#: inc/appearance-schema.php:283
+#: inc/settings-schema.php:88
+msgid "Branding tagline"
+msgstr ""
+
+#: inc/appearance-schema.php:284
+msgid "Menu bar background"
+msgstr ""
+
+#: inc/appearance-schema.php:285
+msgid "Menu text"
+msgstr ""
+
+#: inc/appearance-schema.php:286
+msgid "Menu hover background"
+msgstr ""
+
+#: inc/appearance-schema.php:287
+msgid "Active menu item text"
+msgstr ""
+
+#: inc/appearance-schema.php:288
+msgid "Home button & highlighted items"
+msgstr ""
+
+#: inc/appearance-schema.php:289
+msgid "Dropdown background"
+msgstr ""
+
+#: inc/appearance-schema.php:290
+#: inc/appearance-schema.php:884
+msgid "Dropdown text"
+msgstr ""
+
+#: inc/appearance-schema.php:291
+msgid "Dropdown hover text"
+msgstr ""
+
+#: inc/appearance-schema.php:293
+msgid "Section title"
+msgstr ""
+
+#: inc/appearance-schema.php:294
+msgid "Section heading rule"
+msgstr ""
+
+#: inc/appearance-schema.php:295
+msgid "“More” link"
+msgstr ""
+
+#: inc/appearance-schema.php:296
+msgid "Ticker background"
+msgstr ""
+
+#: inc/appearance-schema.php:297
+msgid "Ticker label background"
+msgstr ""
+
+#: inc/appearance-schema.php:298
+#: inc/appearance-schema.php:806
+msgid "Ticker label text"
+msgstr ""
+
+#: inc/appearance-schema.php:299
+#: inc/appearance-schema.php:886
+msgid "Ticker headlines"
+msgstr ""
+
+#: inc/appearance-schema.php:300
+msgid "Shortcut tile background"
+msgstr ""
+
+#: inc/appearance-schema.php:301
+msgid "Shortcut tile label"
+msgstr ""
+
+#: inc/appearance-schema.php:302
+msgid "“Light grey band” section background"
+msgstr ""
+
+#: inc/appearance-schema.php:303
+msgid "“Navy band” section background"
+msgstr ""
+
+#: inc/appearance-schema.php:305
+msgid "Card background"
+msgstr ""
+
+#: inc/appearance-schema.php:306
+msgid "Card divider lines"
+msgstr ""
+
+#: inc/appearance-schema.php:307
+msgid "Category badge background"
+msgstr ""
+
+#: inc/appearance-schema.php:308
+msgid "Category label text (text badges)"
+msgstr ""
+
+#: inc/appearance-schema.php:309
+msgid "Image overlay colour (slider & video captions)"
+msgstr ""
+
+#: inc/appearance-schema.php:310
+msgid "Video play button"
+msgstr ""
+
+#: inc/appearance-schema.php:312
+#: inc/appearance-schema.php:635
+msgid "Footer background"
+msgstr ""
+
+#: inc/appearance-schema.php:313
+#: inc/appearance-schema.php:636
+#: inc/appearance-schema.php:894
+msgid "Footer text"
+msgstr ""
+
+#: inc/appearance-schema.php:314
+msgid "Footer headings & title"
+msgstr ""
+
+#: inc/appearance-schema.php:315
+#: inc/appearance-schema.php:638
+#: inc/appearance-schema.php:895
+msgid "Footer links"
+msgstr ""
+
+#: inc/appearance-schema.php:316
+msgid "Footer link hover"
+msgstr ""
+
+#: inc/appearance-schema.php:317
+#: inc/appearance-schema.php:639
+msgid "Copyright strip background"
+msgstr ""
+
+#: inc/appearance-schema.php:318
+#: inc/appearance-schema.php:640
+#: inc/appearance-schema.php:896
+msgid "Copyright strip text"
+msgstr ""
+
+#: inc/appearance-schema.php:320
+msgid "Page background — desktop only"
+msgstr ""
+
+#: inc/appearance-schema.php:321
+msgid "Header background — desktop only"
+msgstr ""
+
+#: inc/appearance-schema.php:322
+msgid "Page background — mobile only"
+msgstr ""
+
+#: inc/appearance-schema.php:323
+msgid "Header background — mobile only"
+msgstr ""
+
+#: inc/appearance-schema.php:324
+msgid "Category bar background — mobile only"
+msgstr ""
+
+#: inc/appearance-schema.php:325
+msgid "Bottom navigation background — mobile"
+msgstr ""
+
+#: inc/appearance-schema.php:326
+msgid "Bottom navigation icons & labels — mobile"
+msgstr ""
+
+#: inc/appearance-schema.php:327
+msgid "Bottom navigation active item — mobile"
+msgstr ""
+
+#: inc/appearance-schema.php:330
+msgid "Primary font (body text)"
+msgstr ""
+
+#: inc/appearance-schema.php:330
+msgid "Default: Noto Sans Devanagari, bundled with the theme. No external font service is used."
+msgstr ""
+
+#: inc/appearance-schema.php:331
+msgid "Secondary font (headlines & headings)"
+msgstr ""
+
+#: inc/appearance-schema.php:332
+msgid "Hindi font (Devanagari letters)"
+msgstr ""
+
+#: inc/appearance-schema.php:332
+msgid "Used for Devanagari text when an English font is also chosen."
+msgstr ""
+
+#: inc/appearance-schema.php:333
+msgid "English font (Latin letters)"
+msgstr ""
+
+#: inc/appearance-schema.php:333
+msgid "Placed before the Hindi font, so English words use it and Hindi falls through to the Hindi font."
+msgstr ""
+
+#: inc/appearance-schema.php:334
+msgid "Uploaded font file (.woff2 or .woff)"
+msgstr ""
+
+#: inc/appearance-schema.php:334
+msgid "Upload in the Media Library, then choose “Uploaded font file” above. Only files in this site’s uploads folder are accepted."
+msgstr ""
+
+#: inc/appearance-schema.php:335
+msgid "Body text size"
+msgstr ""
+
+#: inc/appearance-schema.php:336
+msgid "Body text weight"
+msgstr ""
+
+#: inc/appearance-schema.php:336
+msgid "Light"
+msgstr ""
+
+#: inc/appearance-schema.php:336
+#: inc/appearance-schema.php:343
+#: inc/appearance-schema.php:447
+#: inc/appearance-schema.php:615
+msgid "Regular"
+msgstr ""
+
+#: inc/appearance-schema.php:336
+#: inc/appearance-schema.php:543
+msgid "Medium"
+msgstr ""
+
+#: inc/appearance-schema.php:336
+#: inc/appearance-schema.php:343
+#: inc/appearance-schema.php:359
+#: inc/appearance-schema.php:447
+#: inc/appearance-schema.php:503
+#: inc/appearance-schema.php:545
+#: inc/appearance-schema.php:615
+msgid "Semi-bold"
+msgstr ""
+
+#: inc/appearance-schema.php:337
+msgid "Body line height"
+msgstr ""
+
+#: inc/appearance-schema.php:337
+msgid "Line heights below 1.3 make Devanagari text cramped."
+msgstr ""
+
+#: inc/appearance-schema.php:338
+msgid "Letter spacing"
+msgstr ""
+
+#: inc/appearance-schema.php:340
+msgid "Branding title size"
+msgstr ""
+
+#: inc/appearance-schema.php:341
+msgid "Tagline size"
+msgstr ""
+
+#: inc/appearance-schema.php:342
+msgid "Menu font size"
+msgstr ""
+
+#: inc/appearance-schema.php:343
+msgid "Menu font weight"
+msgstr ""
+
+#: inc/appearance-schema.php:343
+#: inc/appearance-schema.php:447
+msgid "Bold (original)"
+msgstr ""
+
+#: inc/appearance-schema.php:343
+#: inc/appearance-schema.php:615
+msgid "Extra bold"
+msgstr ""
+
+#: inc/appearance-schema.php:345
+msgid "Featured slider headline"
+msgstr ""
+
+#: inc/appearance-schema.php:346
+msgid "Supporting story headlines"
+msgstr ""
+
+#: inc/appearance-schema.php:347
+msgid "Lead story headline (category blocks)"
+msgstr ""
+
+#: inc/appearance-schema.php:348
+msgid "News card headlines"
+msgstr ""
+
+#: inc/appearance-schema.php:349
+msgid "Bullet headline list"
+msgstr ""
+
+#: inc/appearance-schema.php:350
+msgid "Headline line height"
+msgstr ""
+
+#: inc/appearance-schema.php:351
+msgid "Article title"
+msgstr ""
+
+#: inc/appearance-schema.php:352
+msgid "Article body text"
+msgstr ""
+
+#: inc/appearance-schema.php:352
+msgid "Article text below 15px is hard to read in Hindi."
+msgstr ""
+
+#: inc/appearance-schema.php:353
+msgid "Article body line height"
+msgstr ""
+
+#: inc/appearance-schema.php:354
+msgid "Category label size"
+msgstr ""
+
+#: inc/appearance-schema.php:355
+msgid "Metadata size (date, views)"
+msgstr ""
+
+#: inc/appearance-schema.php:356
+msgid "Excerpt size"
+msgstr ""
+
+#: inc/appearance-schema.php:358
+msgid "Section title size"
+msgstr ""
+
+#: inc/appearance-schema.php:359
+msgid "Section title weight"
+msgstr ""
+
+#: inc/appearance-schema.php:359
+#: inc/appearance-schema.php:545
+msgid "Bold"
+msgstr ""
+
+#: inc/appearance-schema.php:359
+#: inc/appearance-schema.php:503
+#: inc/appearance-schema.php:545
+msgid "Extra bold (original)"
+msgstr ""
+
+#: inc/appearance-schema.php:359
+msgid "Black"
+msgstr ""
+
+#: inc/appearance-schema.php:360
+msgid "Section subtitle (description) size"
+msgstr ""
+
+#: inc/appearance-schema.php:361
+msgid "“More articles” link size"
+msgstr ""
+
+#: inc/appearance-schema.php:366
+msgid "Header layout"
+msgstr ""
+
+#: inc/appearance-schema.php:368
+#: inc/appearance-schema.php:525
+#: inc/appearance-schema.php:830
+#: inc/appearance-schema.php:839
+#: inc/appearance-schema.php:847
+msgid "Compact"
+msgstr ""
+
+#: inc/appearance-schema.php:369
+#: inc/appearance-schema.php:831
+msgid "Spacious"
+msgstr ""
+
+#: inc/appearance-schema.php:370
+msgid "Centred branding"
+msgstr ""
+
+#: inc/appearance-schema.php:377
+msgid "“Theme default” is the original VSK Awadh header."
+msgstr ""
+
+#: inc/appearance-schema.php:379
+msgid "Header height"
+msgstr ""
+
+#: inc/appearance-schema.php:380
+msgid "Header padding (top & bottom)"
+msgstr ""
+
+#: inc/appearance-schema.php:381
+msgid "Logo image height"
+msgstr ""
+
+#: inc/appearance-schema.php:382
+msgid "Logo image maximum width"
+msgstr ""
+
+#: inc/appearance-schema.php:382
+msgid "The logo keeps its proportions."
+msgstr ""
+
+#: inc/appearance-schema.php:383
+msgid "Logo alignment"
+msgstr ""
+
+#: inc/appearance-schema.php:383
+#: inc/appearance-schema.php:427
+#: inc/appearance-schema.php:671
+msgid "Centre"
+msgstr ""
+
+#: inc/appearance-schema.php:383
+#: inc/appearance-schema.php:427
+#: inc/appearance-schema.php:536
+#: inc/appearance-schema.php:561
+#: inc/settings-schema.php:280
+msgid "Right"
+msgstr ""
+
+#: inc/appearance-schema.php:384
+msgid "Branding text position"
+msgstr ""
+
+#: inc/appearance-schema.php:384
+msgid "Below the logo"
+msgstr ""
+
+#: inc/appearance-schema.php:384
+msgid "Hidden (logo only)"
+msgstr ""
+
+#: inc/appearance-schema.php:385
+msgid "Divider between logo and title"
+msgstr ""
+
+#: inc/appearance-schema.php:386
+#: inc/appearance-schema.php:666
+msgid "Tagline"
+msgstr ""
+
+#: inc/appearance-schema.php:386
+#: inc/appearance-schema.php:583
+msgid "Hide everywhere"
+msgstr ""
+
+#: inc/appearance-schema.php:386
+#: inc/appearance-schema.php:584
+msgid "Hide on phones"
+msgstr ""
+
+#: inc/appearance-schema.php:387
+msgid "Search button style"
+msgstr ""
+
+#: inc/appearance-schema.php:387
+#: inc/appearance-schema.php:500
+msgid "Rounded square"
+msgstr ""
+
+#: inc/appearance-schema.php:387
+msgid "Plain icon"
+msgstr ""
+
+#: inc/appearance-schema.php:387
+msgid "Filled circle"
+msgstr ""
+
+#: inc/appearance-schema.php:388
+#: inc/appearance-schema.php:665
+#: inc/appearance-schema.php:681
+msgid "Skyline decoration on phones"
+msgstr ""
+
+#: inc/appearance-schema.php:389
+msgid "Skyline opacity"
+msgstr ""
+
+#: inc/appearance-schema.php:390
+msgid "Header background"
+msgstr ""
+
+#: inc/appearance-schema.php:391
+msgid "Header border"
+msgstr ""
+
+#: inc/appearance-schema.php:391
+msgid "Thin grey line"
+msgstr ""
+
+#: inc/appearance-schema.php:391
+msgid "Accent line (saffron)"
+msgstr ""
+
+#: inc/appearance-schema.php:391
+msgid "Accent bar above the header"
+msgstr ""
+
+#: inc/appearance-schema.php:392
+msgid "Header shadow"
+msgstr ""
+
+#: inc/appearance-schema.php:392
+#: inc/appearance-schema.php:434
+#: inc/appearance-schema.php:543
+msgid "Soft"
+msgstr ""
+
+#: inc/appearance-schema.php:392
+#: inc/appearance-schema.php:434
+msgid "Strong"
+msgstr ""
+
+#: inc/appearance-schema.php:395
+msgid "Sticky header"
+msgstr ""
+
+#: inc/appearance-schema.php:397
+msgid "Whole header stays at the top"
+msgstr ""
+
+#: inc/appearance-schema.php:398
+msgid "Nothing sticky"
+msgstr ""
+
+#: inc/appearance-schema.php:404
+msgid "Theme default: only the menu bar sticks to the top (phones: the category bar)."
+msgstr ""
+
+#: inc/appearance-schema.php:406
+msgid "On scroll"
+msgstr ""
+
+#: inc/appearance-schema.php:406
+msgid "Hide the sticky bar when scrolling down, show it when scrolling up"
+msgstr ""
+
+#: inc/appearance-schema.php:411
+msgid "Navigation style"
+msgstr ""
+
+#: inc/appearance-schema.php:413
+msgid "Standard horizontal (items from the left)"
+msgstr ""
+
+#: inc/appearance-schema.php:414
+msgid "Compact horizontal"
+msgstr ""
+
+#: inc/appearance-schema.php:415
+msgid "Centred navigation"
+msgstr ""
+
+#: inc/appearance-schema.php:422
+msgid "“Theme default” is the original VSK Awadh menu bar with items spread across it."
+msgstr ""
+
+#: inc/appearance-schema.php:424
+msgid "Menu bar height"
+msgstr ""
+
+#: inc/appearance-schema.php:424
+msgid "Menu bars lower than 36px are hard to tap."
+msgstr ""
+
+#: inc/appearance-schema.php:425
+msgid "Space inside each menu item (left & right)"
+msgstr ""
+
+#: inc/appearance-schema.php:426
+msgid "Menu bar padding (top & bottom)"
+msgstr ""
+
+#: inc/appearance-schema.php:427
+msgid "Menu item alignment"
+msgstr ""
+
+#: inc/appearance-schema.php:427
+#: inc/appearance-schema.php:561
+#: inc/appearance-schema.php:585
+msgid "Left"
+msgstr ""
+
+#: inc/appearance-schema.php:427
+msgid "Theme default spreads items across the bar."
+msgstr ""
+
+#: inc/appearance-schema.php:428
+msgid "Menu bar border"
+msgstr ""
+
+#: inc/appearance-schema.php:428
+msgid "Accent line on top"
+msgstr ""
+
+#: inc/appearance-schema.php:428
+msgid "Accent line below"
+msgstr ""
+
+#: inc/appearance-schema.php:428
+msgid "Accent lines top and bottom"
+msgstr ""
+
+#: inc/appearance-schema.php:429
+msgid "Active item indicator"
+msgstr ""
+
+#: inc/appearance-schema.php:429
+msgid "Underline"
+msgstr ""
+
+#: inc/appearance-schema.php:429
+#: inc/settings-schema.php:226
+msgid "Background"
+msgstr ""
+
+#: inc/appearance-schema.php:429
+msgid "Theme default: light orange text."
+msgstr ""
+
+#: inc/appearance-schema.php:430
+#: inc/appearance-schema.php:544
+msgid "Hover effect"
+msgstr ""
+
+#: inc/appearance-schema.php:430
+msgid "Growing underline"
+msgstr ""
+
+#: inc/appearance-schema.php:430
+msgid "Accent text colour"
+msgstr ""
+
+#: inc/appearance-schema.php:430
+#: inc/appearance-schema.php:434
+#: inc/appearance-schema.php:544
+#: inc/appearance-schema.php:564
+#: inc/appearance-schema.php:599
+#: inc/appearance-schema.php:605
+#: inc/social-admin.php:354
+msgid "None"
+msgstr ""
+
+#: inc/appearance-schema.php:431
+msgid "Sticky menu bar"
+msgstr ""
+
+#: inc/appearance-schema.php:431
+msgid "Off — scrolls with the page"
+msgstr ""
+
+#: inc/appearance-schema.php:431
+msgid "Theme default: on. See also Header → Sticky header."
+msgstr ""
+
+#: inc/appearance-schema.php:432
+msgid "Dropdown width"
+msgstr ""
+
+#: inc/appearance-schema.php:433
+msgid "Dropdown item spacing (top & bottom)"
+msgstr ""
+
+#: inc/appearance-schema.php:434
+msgid "Dropdown shadow"
+msgstr ""
+
+#: inc/appearance-schema.php:435
+msgid "Dropdown corner radius"
+msgstr ""
+
+#: inc/appearance-schema.php:436
+msgid "Dropdown arrows"
+msgstr ""
+
+#: inc/appearance-schema.php:436
+msgid "Hide (still shown for keyboard focus)"
+msgstr ""
+
+#: inc/appearance-schema.php:436
+msgid "The arrow buttons stay available to keyboard and screen-reader users."
+msgstr ""
+
+#: inc/appearance-schema.php:437
+#: inc/appearance-schema.php:646
+msgid "Mobile menu style"
+msgstr ""
+
+#: inc/appearance-schema.php:437
+msgid "Panel from the right"
+msgstr ""
+
+#: inc/appearance-schema.php:437
+msgid "Full screen"
+msgstr ""
+
+#: inc/appearance-schema.php:437
+msgid "Theme default: panel from the left."
+msgstr ""
+
+#: inc/appearance-schema.php:438
+msgid "Mobile menu icon"
+msgstr ""
+
+#: inc/appearance-schema.php:438
+msgid "Lines in a box"
+msgstr ""
+
+#: inc/appearance-schema.php:438
+msgid "Lines with the word “मेनू”"
+msgstr ""
+
+#: inc/appearance-schema.php:439
+msgid "Mobile menu animation"
+msgstr ""
+
+#: inc/appearance-schema.php:439
+msgid "Slide in"
+msgstr ""
+
+#: inc/appearance-schema.php:439
+msgid "Fade in"
+msgstr ""
+
+#: inc/appearance-schema.php:439
+msgid "Theme default: no animation. Visitors who prefer reduced motion never see it."
+msgstr ""
+
+#: inc/appearance-schema.php:442
+msgid "Ticker height"
+msgstr ""
+
+#: inc/appearance-schema.php:443
+msgid "Label minimum width"
+msgstr ""
+
+#: inc/appearance-schema.php:444
+msgid "Label padding (left)"
+msgstr ""
+
+#: inc/appearance-schema.php:445
+msgid "Label font size"
+msgstr ""
+
+#: inc/appearance-schema.php:446
+msgid "Headline font size"
+msgstr ""
+
+#: inc/appearance-schema.php:447
+#: inc/appearance-schema.php:545
+msgid "Headline weight"
+msgstr ""
+
+#: inc/appearance-schema.php:448
+msgid "Label style"
+msgstr ""
+
+#: inc/appearance-schema.php:448
+msgid "Rectangle"
+msgstr ""
+
+#: inc/appearance-schema.php:448
+msgid "Rounded pill"
+msgstr ""
+
+#: inc/appearance-schema.php:448
+msgid "Theme default: arrow-shaped label."
+msgstr ""
+
+#: inc/appearance-schema.php:449
+msgid "Ticker border"
+msgstr ""
+
+#: inc/appearance-schema.php:449
+msgid "Thin border"
+msgstr ""
+
+#: inc/appearance-schema.php:449
+#: inc/appearance-schema.php:483
+#: inc/appearance-schema.php:496
+#: inc/appearance-schema.php:509
+#: inc/appearance-schema.php:857
+#: inc/settings-schema.php:255
+msgid "Accent border"
+msgstr ""
+
+#: inc/appearance-schema.php:449
+msgid "Square corners"
+msgstr ""
+
+#: inc/appearance-schema.php:452
+msgid "Animation"
+msgstr ""
+
+#: inc/appearance-schema.php:454
+msgid "Slide downwards"
+msgstr ""
+
+#: inc/appearance-schema.php:455
+msgid "Slide from the right"
+msgstr ""
+
+#: inc/appearance-schema.php:456
+msgid "Slide from the left"
+msgstr ""
+
+#: inc/appearance-schema.php:457
+msgid "Fade"
+msgstr ""
+
+#: inc/appearance-schema.php:458
+msgid "No animation (switch instantly)"
+msgstr ""
+
+#: inc/appearance-schema.php:467
+msgid "Theme default: slide upwards. Visitors who prefer reduced motion always get an instant switch."
+msgstr ""
+
+#: inc/appearance-schema.php:469
+msgid "Animation duration"
+msgstr ""
+
+#: inc/appearance-schema.php:472
+msgid "Space between rows of sections"
+msgstr ""
+
+#: inc/appearance-schema.php:473
+msgid "Space between side-by-side sections"
+msgstr ""
+
+#: inc/appearance-schema.php:474
+msgid "Full-width band padding (top & bottom)"
+msgstr ""
+
+#: inc/appearance-schema.php:475
+msgid "Thin column dividers"
+msgstr ""
+
+#: inc/appearance-schema.php:480
+msgid "Section heading style"
+msgstr ""
+
+#: inc/appearance-schema.php:482
+#: inc/appearance-schema.php:496
+#: inc/appearance-schema.php:509
+#: inc/settings-schema.php:254
+msgid "Underlined title"
+msgstr ""
+
+#: inc/appearance-schema.php:484
+#: inc/appearance-schema.php:496
+#: inc/appearance-schema.php:509
+#: inc/appearance-schema.php:527
+#: inc/appearance-schema.php:849
+#: inc/appearance-schema.php:858
+#: inc/settings-schema.php:256
+msgid "Minimal"
+msgstr ""
+
+#: inc/appearance-schema.php:487
+msgid "“Theme default”: icon, red title and a thin rule. Individual sections can override this in the Homepage Layout manager."
+msgstr ""
+
+#: inc/appearance-schema.php:489
+msgid "Section heading icons"
+msgstr ""
+
+#: inc/appearance-schema.php:490
+msgid "“More articles” links"
+msgstr ""
+
+#: inc/appearance-schema.php:491
+msgid "Heading rule thickness"
+msgstr ""
+
+#: inc/appearance-schema.php:492
+msgid "Space below headings"
+msgstr ""
+
+#: inc/appearance-schema.php:494
+msgid "Video heading icon"
+msgstr ""
+
+#: inc/appearance-schema.php:494
+#: inc/appearance-schema.php:507
+msgid "Theme default (set per section)"
+msgstr ""
+
+#: inc/appearance-schema.php:494
+#: inc/appearance-schema.php:507
+msgid "No icon"
+msgstr ""
+
+#: inc/appearance-schema.php:495
+msgid "Video section background"
+msgstr ""
+
+#: inc/appearance-schema.php:496
+msgid "Video heading style"
+msgstr ""
+
+#: inc/appearance-schema.php:497
+msgid "Video player & thumbnail ratio"
+msgstr ""
+
+#: inc/appearance-schema.php:497
+msgid "21 : 9 (YouTube frame shown complete, with side bars)"
+msgstr ""
+
+#: inc/appearance-schema.php:497
+msgid "Theme default: 16 : 9. The YouTube frame is never cropped: with other ratios it is shown complete inside the player."
+msgstr ""
+
+#: inc/appearance-schema.php:498
+msgid "Thumbnail fit (article images)"
+msgstr ""
+
+#: inc/appearance-schema.php:498
+msgid "Fill the player (may crop non-YouTube images)"
+msgstr ""
+
+#: inc/appearance-schema.php:498
+msgid "Theme default: complete image. YouTube thumbnails always show the full frame."
+msgstr ""
+
+#: inc/appearance-schema.php:499
+msgid "Play button size"
+msgstr ""
+
+#: inc/appearance-schema.php:499
+msgid "Buttons smaller than 44px are hard to tap on phones."
+msgstr ""
+
+#: inc/appearance-schema.php:500
+msgid "Play button shape"
+msgstr ""
+
+#: inc/appearance-schema.php:500
+#: inc/appearance-schema.php:609
+#: inc/appearance-schema.php:864
+msgid "Square"
+msgstr ""
+
+#: inc/appearance-schema.php:500
+msgid "Icon only, no ring"
+msgstr ""
+
+#: inc/appearance-schema.php:501
+msgid "Play button position"
+msgstr ""
+
+#: inc/appearance-schema.php:501
+msgid "Bottom left"
+msgstr ""
+
+#: inc/appearance-schema.php:501
+msgid "Top left"
+msgstr ""
+
+#: inc/appearance-schema.php:502
+msgid "Video title size"
+msgstr ""
+
+#: inc/appearance-schema.php:503
+msgid "Video title weight"
+msgstr ""
+
+#: inc/appearance-schema.php:504
+msgid "Video dates"
+msgstr ""
+
+#: inc/appearance-schema.php:505
+msgid "Video card layout"
+msgstr ""
+
+#: inc/appearance-schema.php:505
+msgid "Title below the video"
+msgstr ""
+
+#: inc/appearance-schema.php:505
+msgid "Theme default: title over the bottom of the video."
+msgstr ""
+
+#: inc/appearance-schema.php:507
+msgid "Vishesh heading icon"
+msgstr ""
+
+#: inc/appearance-schema.php:508
+msgid "Vishesh section background"
+msgstr ""
+
+#: inc/appearance-schema.php:509
+msgid "Vishesh heading style"
+msgstr ""
+
+#: inc/appearance-schema.php:510
+msgid "Facebook image box ratio"
+msgstr ""
+
+#: inc/appearance-schema.php:510
+msgid "Theme default: 16 : 9. The complete Facebook image is always shown inside the box."
+msgstr ""
+
+#: inc/appearance-schema.php:511
+msgid "Vishesh post thumbnail ratio"
+msgstr ""
+
+#: inc/appearance-schema.php:511
+msgid "Theme default: 9 : 4 (phones 5 : 2)."
+msgstr ""
+
+#: inc/appearance-schema.php:512
+msgid "Facebook image fit"
+msgstr ""
+
+#: inc/appearance-schema.php:512
+msgid "Fill the box (may crop the image)"
+msgstr ""
+
+#: inc/appearance-schema.php:512
+msgid "Theme default: complete image on a blurred background."
+msgstr ""
+
+#: inc/appearance-schema.php:512
+msgid "With “Fill the box”, parts of Facebook images may be cut off."
+msgstr ""
+
+#: inc/appearance-schema.php:513
+msgid "Image width in Vishesh rows"
+msgstr ""
+
+#: inc/appearance-schema.php:514
+msgid "Text position"
+msgstr ""
+
+#: inc/appearance-schema.php:514
+msgid "Text left, image right"
+msgstr ""
+
+#: inc/appearance-schema.php:514
+msgid "Text below the image"
+msgstr ""
+
+#: inc/appearance-schema.php:515
+msgid "Vishesh headline size"
+msgstr ""
+
+#: inc/appearance-schema.php:516
+msgid "Vishesh dates"
+msgstr ""
+
+#: inc/appearance-schema.php:517
+msgid "“Facebook” source label"
+msgstr ""
+
+#: inc/appearance-schema.php:518
+msgid "Vishesh card layout"
+msgstr ""
+
+#: inc/appearance-schema.php:518
+msgid "Boxed cards"
+msgstr ""
+
+#: inc/appearance-schema.php:518
+msgid "Headlines only (no images)"
+msgstr ""
+
+#: inc/appearance-schema.php:523
+msgid "Card preset"
+msgstr ""
+
+#: inc/appearance-schema.php:526
+#: inc/appearance-schema.php:848
+msgid "Image-focused"
+msgstr ""
+
+#: inc/appearance-schema.php:534
+msgid "“Theme default” is the original editorial card. Presets are a starting point: the settings below still apply on top."
+msgstr ""
+
+#: inc/appearance-schema.php:536
+msgid "Thumbnail position (list cards)"
+msgstr ""
+
+#: inc/appearance-schema.php:536
+msgid "Above the text"
+msgstr ""
+
+#: inc/appearance-schema.php:536
+msgid "Theme default: left."
+msgstr ""
+
+#: inc/appearance-schema.php:537
+msgid "Thumbnail width (list cards)"
+msgstr ""
+
+#: inc/appearance-schema.php:538
+msgid "Card padding"
+msgstr ""
+
+#: inc/appearance-schema.php:538
+msgid "Space inside list cards; with a card background or border it frames the content."
+msgstr ""
+
+#: inc/appearance-schema.php:539
+msgid "Space between cards"
+msgstr ""
+
+#: inc/appearance-schema.php:540
+msgid "Corner radius"
+msgstr ""
+
+#: inc/appearance-schema.php:541
+msgid "Card border"
+msgstr ""
+
+#: inc/appearance-schema.php:541
+msgid "Thin solid border"
+msgstr ""
+
+#: inc/appearance-schema.php:541
+msgid "Dashed divider lines"
+msgstr ""
+
+#: inc/appearance-schema.php:541
+msgid "No divider lines"
+msgstr ""
+
+#: inc/appearance-schema.php:542
+msgid "Divider line thickness"
+msgstr ""
+
+#: inc/appearance-schema.php:543
+msgid "Card shadow"
+msgstr ""
+
+#: inc/appearance-schema.php:544
+msgid "Lift"
+msgstr ""
+
+#: inc/appearance-schema.php:544
+msgid "Zoom image"
+msgstr ""
+
+#: inc/appearance-schema.php:546
+msgid "Headline line limit"
+msgstr ""
+
+#: inc/appearance-schema.php:548
+msgid "Author name"
+msgstr ""
+
+#: inc/appearance-schema.php:548
+msgid "Theme default: hidden on cards (shown on articles)."
+msgstr ""
+
+#: inc/appearance-schema.php:549
+msgid "Category badge"
+msgstr ""
+
+#: inc/appearance-schema.php:550
+msgid "Excerpt"
+msgstr ""
+
+#: inc/appearance-schema.php:551
+msgid "Whole metadata line"
+msgstr ""
+
+#: inc/appearance-schema.php:552
+msgid "View counts (when a counter is configured)"
+msgstr ""
+
+#: inc/appearance-schema.php:555
+msgid "Featured slider image"
+msgstr ""
+
+#: inc/appearance-schema.php:555
+msgid "Theme default: 695 : 370 (phones 25 : 12)."
+msgstr ""
+
+#: inc/appearance-schema.php:556
+msgid "Supporting story thumbnails"
+msgstr ""
+
+#: inc/appearance-schema.php:556
+msgid "Theme default: 15 : 8."
+msgstr ""
+
+#: inc/appearance-schema.php:557
+msgid "Category lead image"
+msgstr ""
+
+#: inc/appearance-schema.php:557
+msgid "Theme default: 16 : 9 (compact lead 5 : 2)."
+msgstr ""
+
+#: inc/appearance-schema.php:558
+msgid "Category list & grid thumbnails"
+msgstr ""
+
+#: inc/appearance-schema.php:558
+msgid "Theme default: 15 : 8 (lists), 16 : 9 (grids)."
+msgstr ""
+
+#: inc/appearance-schema.php:559
+msgid "Gallery tiles"
+msgstr ""
+
+#: inc/appearance-schema.php:559
+msgid "Theme default: 16 : 9."
+msgstr ""
+
+#: inc/appearance-schema.php:560
+msgid "Editorial thumbnails: fit"
+msgstr ""
+
+#: inc/appearance-schema.php:560
+msgid "Show the complete image (may leave bars)"
+msgstr ""
+
+#: inc/appearance-schema.php:560
+msgid "Theme default: fill the card (a deliberate editorial crop). Complete media — YouTube and Facebook — always stays complete."
+msgstr ""
+
+#: inc/appearance-schema.php:561
+msgid "Editorial thumbnails: focus point"
+msgstr ""
+
+#: inc/appearance-schema.php:561
+msgid "Top (keeps faces)"
+msgstr ""
+
+#: inc/appearance-schema.php:561
+#: inc/appearance-schema.php:671
+msgid "Bottom"
+msgstr ""
+
+#: inc/appearance-schema.php:561
+msgid "Theme default: centre."
+msgstr ""
+
+#: inc/appearance-schema.php:562
+msgid "Image corner radius"
+msgstr ""
+
+#: inc/appearance-schema.php:563
+msgid "Image border"
+msgstr ""
+
+#: inc/appearance-schema.php:563
+msgid "Thin grey"
+msgstr ""
+
+#: inc/appearance-schema.php:563
+#: inc/appearance-schema.php:680
+msgid "Accent colour"
+msgstr ""
+
+#: inc/appearance-schema.php:564
+msgid "Image hover effect"
+msgstr ""
+
+#: inc/appearance-schema.php:564
+msgid "Zoom"
+msgstr ""
+
+#: inc/appearance-schema.php:564
+msgid "Brighten"
+msgstr ""
+
+#: inc/appearance-schema.php:565
+msgid "Text overlay on images (slider, gallery, video)"
+msgstr ""
+
+#: inc/appearance-schema.php:565
+msgid "Lighter"
+msgstr ""
+
+#: inc/appearance-schema.php:565
+msgid "Stronger"
+msgstr ""
+
+#: inc/appearance-schema.php:565
+msgid "A lighter overlay can reduce the contrast of white headlines."
+msgstr ""
+
+#: inc/appearance-schema.php:566
+msgid "Lazy loading"
+msgstr ""
+
+#: inc/appearance-schema.php:566
+msgid "Load all images immediately"
+msgstr ""
+
+#: inc/appearance-schema.php:566
+msgid "Theme default: WordPress lazy-loads images further down the page, which is faster for visitors."
+msgstr ""
+
+#: inc/appearance-schema.php:566
+msgid "Loading every image immediately makes the homepage slower on phones."
+msgstr ""
+
+#: inc/appearance-schema.php:582
+msgid "Sidebar design"
+msgstr ""
+
+#: inc/appearance-schema.php:582
+msgid "Classic (plain widgets, as in v1.1.1)"
+msgstr ""
+
+#: inc/appearance-schema.php:582
+msgid "Theme default: editorial widget cards with matching headings, search, video and link lists. The widget settings below apply to this design."
+msgstr ""
+
+#: inc/appearance-schema.php:583
+msgid "Hide on articles"
+msgstr ""
+
+#: inc/appearance-schema.php:583
+msgid "Hide on category & archive pages"
+msgstr ""
+
+#: inc/appearance-schema.php:583
+msgid "Theme default: shown when it contains widgets."
+msgstr ""
+
+#: inc/appearance-schema.php:584
+msgid "Sidebar on smaller screens"
+msgstr ""
+
+#: inc/appearance-schema.php:584
+msgid "Hide on tablets and phones"
+msgstr ""
+
+#: inc/appearance-schema.php:584
+msgid "Theme default: after the article (two columns on tablets, one on phones)."
+msgstr ""
+
+#: inc/appearance-schema.php:585
+msgid "Sidebar position"
+msgstr ""
+
+#: inc/appearance-schema.php:585
+msgid "Theme default: right."
+msgstr ""
+
+#: inc/appearance-schema.php:586
+msgid "Sidebar width"
+msgstr ""
+
+#: inc/appearance-schema.php:587
+msgid "Gap between content and sidebar"
+msgstr ""
+
+#: inc/appearance-schema.php:588
+msgid "Sticky sidebar"
+msgstr ""
+
+#: inc/appearance-schema.php:588
+msgid "Off: scrolls with the page"
+msgstr ""
+
+#: inc/appearance-schema.php:588
+msgid "Theme default: stays in view on computers while it fits on the screen."
+msgstr ""
+
+#: inc/appearance-schema.php:589
+msgid "Sidebar background"
+msgstr ""
+
+#: inc/appearance-schema.php:590
+msgid "YouTube videos in the sidebar"
+msgstr ""
+
+#: inc/appearance-schema.php:590
+msgid "Standard YouTube player"
+msgstr ""
+
+#: inc/appearance-schema.php:590
+msgid "Theme default: the video’s thumbnail with a play button and its title; the player loads when a visitor presses play."
+msgstr ""
+
+#: inc/appearance-schema.php:592
+msgid "Space between widgets"
+msgstr ""
+
+#: inc/appearance-schema.php:593
+msgid "Widget padding"
+msgstr ""
+
+#: inc/appearance-schema.php:594
+msgid "Widget corner radius"
+msgstr ""
+
+#: inc/appearance-schema.php:595
+msgid "Widget frame"
+msgstr ""
+
+#: inc/appearance-schema.php:595
+msgid "None (flat, no padding)"
+msgstr ""
+
+#: inc/appearance-schema.php:595
+msgid "Soft shadow"
+msgstr ""
+
+#: inc/appearance-schema.php:595
+msgid "Navy top line"
+msgstr ""
+
+#: inc/appearance-schema.php:595
+msgid "Theme default: thin border."
+msgstr ""
+
+#: inc/appearance-schema.php:596
+msgid "Widget background"
+msgstr ""
+
+#: inc/appearance-schema.php:597
+msgid "Widget border colour"
+msgstr ""
+
+#: inc/appearance-schema.php:598
+msgid "Widget heading style"
+msgstr ""
+
+#: inc/appearance-schema.php:598
+msgid "Navy line with saffron underline (v1.1.1)"
+msgstr ""
+
+#: inc/appearance-schema.php:598
+msgid "Navy box"
+msgstr ""
+
+#: inc/appearance-schema.php:598
+msgid "Simple (no lines)"
+msgstr ""
+
+#: inc/appearance-schema.php:598
+msgid "Theme default: saffron marker, thin line and a short saffron underline."
+msgstr ""
+
+#: inc/appearance-schema.php:599
+msgid "Heading marker"
+msgstr ""
+
+#: inc/appearance-schema.php:599
+msgid "Theme default: a short saffron bar before the heading."
+msgstr ""
+
+#: inc/appearance-schema.php:600
+msgid "Widget heading size"
+msgstr ""
+
+#: inc/appearance-schema.php:601
+msgid "Widget heading colour"
+msgstr ""
+
+#: inc/appearance-schema.php:602
+msgid "Widget text colour"
+msgstr ""
+
+#: inc/appearance-schema.php:603
+msgid "Widget link colour"
+msgstr ""
+
+#: inc/appearance-schema.php:604
+msgid "Widget accent colour"
+msgstr ""
+
+#: inc/appearance-schema.php:604
+msgid "Heading marker, underline and list arrows."
+msgstr ""
+
+#: inc/appearance-schema.php:605
+msgid "Arrows before links in lists"
+msgstr ""
+
+#: inc/appearance-schema.php:605
+msgid "Theme default: a small saffron arrow before menu, page and category links."
+msgstr ""
+
+#: inc/appearance-schema.php:609
+msgid "Button shape"
+msgstr ""
+
+#: inc/appearance-schema.php:609
+#: inc/appearance-schema.php:865
+msgid "Slightly rounded"
+msgstr ""
+
+#: inc/appearance-schema.php:609
+msgid "Pill-shaped"
+msgstr ""
+
+#: inc/appearance-schema.php:610
+msgid "Button height"
+msgstr ""
+
+#: inc/appearance-schema.php:610
+msgid "Buttons lower than 32px are hard to tap."
+msgstr ""
+
+#: inc/appearance-schema.php:611
+msgid "Button padding (left & right)"
+msgstr ""
+
+#: inc/appearance-schema.php:612
+msgid "Button border width"
+msgstr ""
+
+#: inc/appearance-schema.php:613
+msgid "Button border colour"
+msgstr ""
+
+#: inc/appearance-schema.php:614
+msgid "Button font size"
+msgstr ""
+
+#: inc/appearance-schema.php:615
+msgid "Button font weight"
+msgstr ""
+
+#: inc/appearance-schema.php:616
+msgid "Button background"
+msgstr ""
+
+#: inc/appearance-schema.php:617
+#: inc/appearance-schema.php:892
+#: inc/settings-schema.php:328
+msgid "Button text"
+msgstr ""
+
+#: inc/appearance-schema.php:618
+msgid "Button hover background"
+msgstr ""
+
+#: inc/appearance-schema.php:619
+msgid "Button hover text"
+msgstr ""
+
+#: inc/appearance-schema.php:620
+msgid "Transition duration"
+msgstr ""
+
+#: inc/appearance-schema.php:621
+msgid "Button icon size"
+msgstr ""
+
+#: inc/appearance-schema.php:622
+msgid "Button icon position"
+msgstr ""
+
+#: inc/appearance-schema.php:622
+msgid "Before the text"
+msgstr ""
+
+#: inc/appearance-schema.php:622
+msgid "Theme default: after the text."
+msgstr ""
+
+#: inc/appearance-schema.php:623
+msgid "Links in article text"
+msgstr ""
+
+#: inc/appearance-schema.php:623
+msgid "Underline on hover only"
+msgstr ""
+
+#: inc/appearance-schema.php:623
+msgid "Never underlined"
+msgstr ""
+
+#: inc/appearance-schema.php:623
+msgid "Theme default: always underlined (recommended for accessibility)."
+msgstr ""
+
+#: inc/appearance-schema.php:623
+msgid "Links without underline are hard to spot for colour-blind visitors."
+msgstr ""
+
+#: inc/appearance-schema.php:628
+msgid "Footer layout"
+msgstr ""
+
+#: inc/appearance-schema.php:628
+msgid "Stacked & centred"
+msgstr ""
+
+#: inc/appearance-schema.php:628
+msgid "Spacious row"
+msgstr ""
+
+#: inc/appearance-schema.php:628
+msgid "Theme default: compact navy row."
+msgstr ""
+
+#: inc/appearance-schema.php:629
+msgid "Footer padding (top & bottom)"
+msgstr ""
+
+#: inc/appearance-schema.php:630
+msgid "Space above the footer"
+msgstr ""
+
+#: inc/appearance-schema.php:631
+msgid "Footer logo height"
+msgstr ""
+
+#: inc/appearance-schema.php:632
+msgid "Social icon size"
+msgstr ""
+
+#: inc/appearance-schema.php:633
+msgid "Columns in the extended footer"
+msgstr ""
+
+#: inc/appearance-schema.php:633
+msgid "Theme default: automatic."
+msgstr ""
+
+#: inc/appearance-schema.php:634
+msgid "Footer text size"
+msgstr ""
+
+#: inc/appearance-schema.php:637
+msgid "Footer headings"
+msgstr ""
+
+#: inc/appearance-schema.php:643
+msgid "Mobile header height"
+msgstr ""
+
+#: inc/appearance-schema.php:644
+msgid "Mobile logo height"
+msgstr ""
+
+#: inc/appearance-schema.php:645
+msgid "Mobile branding title size"
+msgstr ""
+
+#: inc/appearance-schema.php:647
+msgid "Category bar height"
+msgstr ""
+
+#: inc/appearance-schema.php:648
+msgid "Mobile body text size"
+msgstr ""
+
+#: inc/appearance-schema.php:649
+msgid "Mobile card headline size"
+msgstr ""
+
+#: inc/appearance-schema.php:650
+msgid "Mobile line height"
+msgstr ""
+
+#: inc/appearance-schema.php:651
+msgid "Mobile space between sections"
+msgstr ""
+
+#: inc/appearance-schema.php:652
+msgid "Mobile card padding"
+msgstr ""
+
+#: inc/appearance-schema.php:653
+msgid "Mobile thumbnail width"
+msgstr ""
+
+#: inc/appearance-schema.php:654
+msgid "Mobile list thumbnail ratio"
+msgstr ""
+
+#: inc/appearance-schema.php:654
+msgid "Theme default: 5 : 2 rows."
+msgstr ""
+
+#: inc/appearance-schema.php:655
+msgid "Mobile side margin"
+msgstr ""
+
+#: inc/appearance-schema.php:656
+msgid "Mobile footer padding"
+msgstr ""
+
+#: inc/appearance-schema.php:657
+msgid "Bottom navigation height"
+msgstr ""
+
+#: inc/appearance-schema.php:657
+msgid "A bottom bar lower than 52px leaves little room for labels."
+msgstr ""
+
+#: inc/appearance-schema.php:658
+msgid "Bottom navigation icon size"
+msgstr ""
+
+#: inc/appearance-schema.php:659
+msgid "Bottom navigation label size"
+msgstr ""
+
+#: inc/appearance-schema.php:659
+msgid "Labels below 11px are hard to read."
+msgstr ""
+
+#: inc/appearance-schema.php:660
+msgid "Breaking-news ticker on phones"
+msgstr ""
+
+#: inc/appearance-schema.php:661
+msgid "Category shortcut tiles on phones"
+msgstr ""
+
+#: inc/appearance-schema.php:662
+msgid "Category bar on phones"
+msgstr ""
+
+#: inc/appearance-schema.php:662
+msgid "The menu button still opens the full menu."
+msgstr ""
+
+#: inc/appearance-schema.php:663
+msgid "Photo gallery on phones"
+msgstr ""
+
+#: inc/appearance-schema.php:664
+msgid "Campaign banner on phones"
+msgstr ""
+
+#: inc/appearance-schema.php:669
+msgid "Website background colour"
+msgstr ""
+
+#: inc/appearance-schema.php:670
+msgid "Background image"
+msgstr ""
+
+#: inc/appearance-schema.php:670
+msgid "Optional. An image from this site’s Media Library. Content areas stay white unless you change their colour."
+msgstr ""
+
+#: inc/appearance-schema.php:671
+msgid "Background position"
+msgstr ""
+
+#: inc/appearance-schema.php:671
+msgid "Top"
+msgstr ""
+
+#: inc/appearance-schema.php:672
+msgid "Background repeat"
+msgstr ""
+
+#: inc/appearance-schema.php:672
+msgid "No repeat"
+msgstr ""
+
+#: inc/appearance-schema.php:672
+msgid "Tile"
+msgstr ""
+
+#: inc/appearance-schema.php:672
+msgid "Repeat across"
+msgstr ""
+
+#: inc/appearance-schema.php:673
+msgid "Background size"
+msgstr ""
+
+#: inc/appearance-schema.php:673
+msgid "Cover the page"
+msgstr ""
+
+#: inc/appearance-schema.php:673
+msgid "Fit"
+msgstr ""
+
+#: inc/appearance-schema.php:673
+msgid "Original size"
+msgstr ""
+
+#: inc/appearance-schema.php:674
+msgid "Subtle gradient"
+msgstr ""
+
+#: inc/appearance-schema.php:674
+msgid "Warm (peach) from the top"
+msgstr ""
+
+#: inc/appearance-schema.php:674
+msgid "Cool (grey-blue) from the top"
+msgstr ""
+
+#: inc/appearance-schema.php:674
+msgid "Ignored when a background image is set."
+msgstr ""
+
+#: inc/appearance-schema.php:675
+msgid "Content area background (with a page background)"
+msgstr ""
+
+#: inc/appearance-schema.php:676
+msgid "“Light grey band” sections"
+msgstr ""
+
+#: inc/appearance-schema.php:677
+msgid "“Navy band” sections"
+msgstr ""
+
+#: inc/appearance-schema.php:678
+msgid "Pattern on band sections"
+msgstr ""
+
+#: inc/appearance-schema.php:678
+msgid "Fine dots"
+msgstr ""
+
+#: inc/appearance-schema.php:678
+msgid "Diagonal lines"
+msgstr ""
+
+#: inc/appearance-schema.php:679
+msgid "Decorative border"
+msgstr ""
+
+#: inc/appearance-schema.php:679
+msgid "Accent bar at the top of the page"
+msgstr ""
+
+#: inc/appearance-schema.php:679
+msgid "Saffron–white–green bar at the top"
+msgstr ""
+
+#: inc/appearance-schema.php:680
+msgid "Divider style (section rules & column dividers)"
+msgstr ""
+
+#: inc/appearance-schema.php:680
+msgid "Dashed"
+msgstr ""
+
+#: inc/appearance-schema.php:680
+msgid "Dotted"
+msgstr ""
+
+#: inc/appearance-schema.php:684
+msgid "Article text width (without sidebar)"
+msgstr ""
+
+#: inc/appearance-schema.php:685
+msgid "Side padding of the page"
+msgstr ""
+
+#: inc/appearance-schema.php:685
+msgid "Less than 6px lets text touch the screen edge on phones."
+msgstr ""
+
+#: inc/appearance-schema.php:686
+msgid "Section gap (homepage rows)"
+msgstr ""
+
+#: inc/appearance-schema.php:687
+msgid "Column gap (homepage)"
+msgstr ""
+
+#: inc/appearance-schema.php:688
+msgid "Row gap inside card grids"
+msgstr ""
+
+#: inc/appearance-schema.php:689
+msgid "Section padding (full-width bands)"
+msgstr ""
+
+#: inc/appearance-schema.php:690
+msgid "Header spacing"
+msgstr ""
+
+#: inc/appearance-schema.php:691
+msgid "Footer spacing"
+msgstr ""
+
+#: inc/appearance-schema.php:692
+msgid "Card spacing"
+msgstr ""
+
+#: inc/appearance-schema.php:693
+msgid "Space above & below page content"
+msgstr ""
+
+#: inc/appearance-schema.php:793
+#: inc/settings-schema.php:421
+msgid "Navy (primary)"
+msgstr ""
+
+#: inc/appearance-schema.php:794
+#: inc/settings-schema.php:422
+msgid "Saffron (accent)"
+msgstr ""
+
+#: inc/appearance-schema.php:795
+msgid "Deep red (titles, breaking)"
+msgstr ""
+
+#: inc/appearance-schema.php:796
+#: inc/settings-schema.php:424
+msgid "Light background"
+msgstr ""
+
+#: inc/appearance-schema.php:797
+#: inc/settings-schema.php:425
+msgid "Primary text"
+msgstr ""
+
+#: inc/appearance-schema.php:798
+#: inc/settings-schema.php:426
+msgid "Secondary text"
+msgstr ""
+
+#: inc/appearance-schema.php:799
+msgid "Website maximum content width (px)"
+msgstr ""
+
+#: inc/appearance-schema.php:800
+msgid "Show the top information bar"
+msgstr ""
+
+#: inc/appearance-schema.php:801
+msgid "Show the search button"
+msgstr ""
+
+#: inc/appearance-schema.php:802
+msgid "Show the heritage skyline decoration"
+msgstr ""
+
+#: inc/appearance-schema.php:803
+msgid "Show the breaking-news ticker"
+msgstr ""
+
+#: inc/appearance-schema.php:804
+msgid "Seconds per headline (scrolling speed)"
+msgstr ""
+
+#: inc/appearance-schema.php:805
+msgid "Show previous / next arrows"
+msgstr ""
+
+#: inc/appearance-schema.php:807
+msgid "Video section title"
+msgstr ""
+
+#: inc/appearance-schema.php:808
+msgid "Number of videos (full-width layout)"
+msgstr ""
+
+#: inc/appearance-schema.php:809
+msgid "Vishesh section title"
+msgstr ""
+
+#: inc/appearance-schema.php:810
+msgid "Number of posts (full-width layout)"
+msgstr ""
+
+#: inc/appearance-schema.php:811
+msgid "Show the newsletter form"
+msgstr ""
+
+#: inc/appearance-schema.php:812
+msgid "Show the RSS icon"
+msgstr ""
+
+#: inc/appearance-schema.php:813
+#: inc/settings-schema.php:351
+msgid "Show “Powered by Advercio”"
+msgstr ""
+
+#: inc/appearance-schema.php:814
+msgid "Show the bottom navigation on phones"
+msgstr ""
+
+#: inc/appearance-schema.php:829
+msgid "Original VSK Awadh"
+msgstr ""
+
+#: inc/appearance-schema.php:837
+#: inc/appearance-schema.php:855
+#: inc/settings-schema.php:253
+msgid "Original"
+msgstr ""
+
+#: inc/appearance-schema.php:838
+msgid "Standard"
+msgstr ""
+
+#: inc/appearance-schema.php:840
+msgid "Centred"
+msgstr ""
+
+#: inc/appearance-schema.php:844
+msgid "News cards"
+msgstr ""
+
+#: inc/appearance-schema.php:846
+msgid "Original editorial"
+msgstr ""
+
+#: inc/appearance-schema.php:856
+msgid "Underlined"
+msgstr ""
+
+#: inc/appearance-schema.php:866
+msgid "Pill"
+msgstr ""
+
+#: inc/appearance-schema.php:881
+msgid "Menu text on the menu bar"
+msgstr ""
+
+#: inc/appearance-schema.php:883
+msgid "Branding title on the header"
+msgstr ""
+
+#: inc/appearance-schema.php:885
+#: inc/settings-schema.php:118
+msgid "Ticker label"
+msgstr ""
+
+#: inc/appearance-schema.php:887
+msgid "Section titles on the page background"
+msgstr ""
+
+#: inc/appearance-schema.php:888
+msgid "Headlines on the page background"
+msgstr ""
+
+#: inc/appearance-schema.php:889
+msgid "Dates and metadata"
+msgstr ""
+
+#: inc/appearance-schema.php:890
+msgid "Links in articles"
+msgstr ""
+
+#: inc/appearance-schema.php:891
+msgid "Shortcut tile labels"
+msgstr ""
+
+#: inc/appearance-schema.php:893
+msgid "Button text on hover"
+msgstr ""
+
+#: inc/appearance-schema.php:897
+msgid "Bottom navigation labels"
+msgstr ""
+
+#: inc/appearance-schema.php:898
+msgid "Body text on the page background"
+msgstr ""
+
+#: inc/appearance-schema.php:899
+msgid "Widget headings"
+msgstr ""
+
+#: inc/appearance-schema.php:900
+msgid "Widget text"
+msgstr ""
+
+#: inc/appearance-schema.php:901
+msgid "Widget links"
+msgstr ""
+
+#: inc/appearance.php:312
+msgid "The numbers of “{” and “}” do not match: some rules may be ignored by browsers."
+msgstr ""
+
+#: inc/appearance.php:315
+msgid "A comment (/* … */) is not closed."
+msgstr ""
+
+#: inc/appearance.php:318
+msgid "@import loads another file and slows the page down; paste the CSS itself instead."
+msgstr ""
+
+#. translators: 1: what is checked, 2: contrast ratio, 3: recommended minimum.
+#: inc/appearance.php:872
+#, php-format
+msgid "%1$s: contrast %2$s : 1 is below the recommended %3$s : 1. Some visitors may not be able to read it."
+msgstr ""
+
+#: inc/class-advercio-np-customize-action-control.php:45
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: inc/class-advercio-np-customize-size-control.php:74
+msgid "default"
+msgstr ""
+
+#. translators: %s: original value(s).
+#: inc/class-advercio-np-customize-size-control.php:85
+#, php-format
+msgid "Original: %s"
+msgstr ""
+
+#: inc/class-advercio-np-customize-size-control.php:89
+#: inc/settings-schema.php:229
+msgid "Default"
+msgstr ""
+
+#: inc/class-advercio-np-widget-posts.php:28
+msgid "Advercio: News list"
+msgstr ""
+
+#: inc/class-advercio-np-widget-posts.php:31
+msgid "Latest, related, category or popular articles with thumbnails."
+msgstr ""
+
+#: inc/class-advercio-np-widget-posts.php:190
+msgid "Latest articles"
+msgstr ""
+
+#: inc/class-advercio-np-widget-posts.php:191
+msgid "Related articles (same category; on articles only)"
+msgstr ""
+
+#: inc/class-advercio-np-widget-posts.php:192
+msgid "Articles from a category"
+msgstr ""
+
+#: inc/class-advercio-np-widget-posts.php:193
+msgid "Popular articles (needs a real view counter)"
+msgstr ""
+
+#: inc/class-advercio-np-widget-posts.php:197
+#: inc/class-advercio-np-widget-social.php:82
+#: inc/class-advercio-np-widget-video.php:191
+msgid "Title"
+msgstr ""
+
+#: inc/class-advercio-np-widget-posts.php:209
+msgid "Category (for “Articles from a category”)"
+msgstr ""
+
+#: inc/class-advercio-np-widget-posts.php:213
+msgid "— Select —"
+msgstr ""
+
+#: inc/class-advercio-np-widget-posts.php:225
+msgid "Number of articles"
+msgstr ""
+
+#: inc/class-advercio-np-widget-posts.php:232
+msgid "Show thumbnails"
+msgstr ""
+
+#: inc/class-advercio-np-widget-posts.php:233
+msgid "Show the date"
+msgstr ""
+
+#: inc/class-advercio-np-widget-posts.php:234
+msgid "Numbered list (no thumbnails)"
+msgstr ""
+
+#: inc/class-advercio-np-widget-posts.php:243
+msgid "No view counter supplies popular articles yet, so this widget is hidden. Install Post Views Counter and choose it in News Portal → General, or use the advercio_np_popular_post_ids filter."
+msgstr ""
+
+#: inc/class-advercio-np-widget-social.php:24
+msgid "Advercio: Social links"
+msgstr ""
+
+#: inc/class-advercio-np-widget-social.php:27
+msgid "Links to the social profiles set in News Portal settings."
+msgstr ""
+
+#: inc/class-advercio-np-widget-social.php:44
+#: inc/class-advercio-np-widget-social.php:79
+msgid "हमसे जुड़ें"
+msgstr ""
+
+#: inc/class-advercio-np-widget-social.php:86
+msgid "Short text (optional)"
+msgstr ""
+
+#: inc/class-advercio-np-widget-social.php:90
+msgid "No social profiles are set yet (News Portal → Social), so this widget is hidden."
+msgstr ""
+
+#: inc/class-advercio-np-widget-video.php:32
+msgid "Advercio: Video"
+msgstr ""
+
+#: inc/class-advercio-np-widget-video.php:35
+msgid "The newest video (YouTube channel or video posts) with a play button."
+msgstr ""
+
+#: inc/class-advercio-np-widget-video.php:49
+msgid "वीडियो"
+msgstr ""
+
+#: inc/class-advercio-np-widget-video.php:82
+msgid "सभी वीडियो"
+msgstr ""
+
+#: inc/class-advercio-np-widget-video.php:105
+#: inc/sidebar.php:195
+msgid "YouTube वीडियो"
+msgstr ""
+
+#: inc/class-advercio-np-widget-video.php:184
+msgid "Newest YouTube video, else newest video post"
+msgstr ""
+
+#: inc/class-advercio-np-widget-video.php:185
+msgid "Newest YouTube video (Social Media Feeds)"
+msgstr ""
+
+#: inc/class-advercio-np-widget-video.php:186
+msgid "Newest video post"
+msgstr ""
+
+#: inc/class-advercio-np-widget-video.php:187
+msgid "A YouTube video (enter the URL)"
+msgstr ""
+
+#: inc/class-advercio-np-widget-video.php:195
+#: inc/icons.php:35
+msgid "Video"
+msgstr ""
+
+#: inc/class-advercio-np-widget-video.php:203
+msgid "YouTube URL (only for “A YouTube video”)"
+msgstr ""
+
+#: inc/class-advercio-np-widget-video.php:207
+msgid "Video title (optional; otherwise YouTube’s title)"
+msgstr ""
+
+#: inc/class-advercio-np-widget-video.php:212
+msgid "Show the publication date (when known)"
+msgstr ""
+
+#: inc/class-advercio-np-widget-video.php:214
+msgid "Link to all videos"
+msgstr ""
+
+#: inc/class-advercio-np-widget-video.php:216
+msgid "Nothing is shown when there is no video. The video plays only when a visitor presses play."
+msgstr ""
+
 #: inc/enqueue.php:69
-#: template-parts/header/masthead.php:66
+#: template-parts/header/masthead.php:69
 msgid "Open menu"
 msgstr ""
 
@@ -119,7 +3255,7 @@ msgid "Loading video…"
 msgstr ""
 
 #: inc/enqueue.php:182
-#: inc/theme-settings.php:221
+#: inc/theme-settings.php:225
 msgid "Choose image"
 msgstr ""
 
@@ -128,8 +3264,8 @@ msgid "Use this image"
 msgstr ""
 
 #: inc/enqueue.php:184
-#: inc/theme-settings.php:222
-#: inc/theme-settings.php:305
+#: inc/theme-settings.php:226
+#: inc/theme-settings.php:309
 msgid "Remove"
 msgstr ""
 
@@ -179,10 +3315,6 @@ msgstr ""
 
 #: inc/icons.php:34
 msgid "Microphone (Media)"
-msgstr ""
-
-#: inc/icons.php:35
-msgid "Video"
 msgstr ""
 
 #: inc/icons.php:36
@@ -262,7 +3394,7 @@ msgid "Play button (Video)"
 msgstr ""
 
 #: inc/icons.php:56
-#: inc/template-functions.php:519
+#: inc/template-functions.php:534
 msgid "RSS feed"
 msgstr ""
 
@@ -314,13 +3446,8 @@ msgstr ""
 msgid "User"
 msgstr ""
 
-#: inc/icons.php:70
-#: inc/settings-schema.php:289
-msgid "Phone"
-msgstr ""
-
 #: inc/icons.php:71
-#: inc/settings-schema.php:290
+#: inc/settings-schema.php:340
 msgid "Email"
 msgstr ""
 
@@ -343,7 +3470,7 @@ msgid "%s submenu"
 msgstr ""
 
 #: inc/navigation.php:147
-#: inc/template-functions.php:557
+#: inc/template-functions.php:572
 msgid "होम"
 msgstr ""
 
@@ -395,10 +3522,6 @@ msgstr ""
 msgid "Latest news list"
 msgstr ""
 
-#: inc/settings-schema.php:27
-msgid "Video section"
-msgstr ""
-
 #: inc/settings-schema.php:28
 msgid "Special content"
 msgstr ""
@@ -442,10 +3565,14 @@ msgid "Enabled"
 msgstr ""
 
 #: inc/settings-schema.php:71
+#: inc/settings-schema.php:239
+#: inc/sidebar.php:231
 msgid "Show on"
 msgstr ""
 
 #: inc/settings-schema.php:74
+#: inc/settings-schema.php:242
+#: inc/sidebar.php:215
 msgid "All devices"
 msgstr ""
 
@@ -474,15 +3601,7 @@ msgid "General & Header"
 msgstr ""
 
 #: inc/settings-schema.php:87
-msgid "Branding title"
-msgstr ""
-
-#: inc/settings-schema.php:87
 msgid "Shown beside the logo. Leave empty to use the site title."
-msgstr ""
-
-#: inc/settings-schema.php:88
-msgid "Branding tagline"
 msgstr ""
 
 #: inc/settings-schema.php:89
@@ -573,16 +3692,8 @@ msgstr ""
 msgid "0 disables caching. The cache is cleared automatically whenever posts, categories or these settings change."
 msgstr ""
 
-#: inc/settings-schema.php:115
-msgid "Breaking News"
-msgstr ""
-
 #: inc/settings-schema.php:117
 msgid "Show breaking-news ticker"
-msgstr ""
-
-#: inc/settings-schema.php:118
-msgid "Ticker label"
 msgstr ""
 
 #: inc/settings-schema.php:119
@@ -697,16 +3808,12 @@ msgid "Label (empty = category name)"
 msgstr ""
 
 #: inc/settings-schema.php:166
-#: inc/settings-schema.php:329
+#: inc/settings-schema.php:379
 msgid "Icon"
 msgstr ""
 
 #: inc/settings-schema.php:167
 msgid "Custom link (optional)"
-msgstr ""
-
-#: inc/settings-schema.php:173
-msgid "Homepage Layout"
 msgstr ""
 
 #: inc/settings-schema.php:174
@@ -809,14 +3916,6 @@ msgstr ""
 msgid "Excerpt on lead story"
 msgstr ""
 
-#: inc/settings-schema.php:226
-msgid "Background"
-msgstr ""
-
-#: inc/settings-schema.php:229
-msgid "Default"
-msgstr ""
-
 #: inc/settings-schema.php:230
 msgid "Light grey band"
 msgstr ""
@@ -829,332 +3928,356 @@ msgstr ""
 msgid "“More” link text (empty = default)"
 msgstr ""
 
-#: inc/settings-schema.php:240
-msgid "Video, Gallery & Special"
-msgstr ""
-
-#: inc/settings-schema.php:242
-msgid "Video section heading"
+#: inc/settings-schema.php:236
+msgid "Subtitle under the heading (optional)"
 msgstr ""
 
 #: inc/settings-schema.php:243
-msgid "Video posts source"
-msgstr ""
-
-#: inc/settings-schema.php:243
-msgid "Posts that have a video (video URL or video format)"
+msgid "Desktop & tablet only"
 msgstr ""
 
 #: inc/settings-schema.php:244
-#: inc/settings-schema.php:336
-msgid "Video category"
-msgstr ""
-
-#: inc/settings-schema.php:244
-msgid "Also used for the “View all” link and the mobile “Videos” tab."
-msgstr ""
-
-#: inc/settings-schema.php:245
-msgid "Selected video posts"
-msgstr ""
-
-#: inc/settings-schema.php:246
-msgid "Number of videos"
+#: inc/sidebar.php:217
+msgid "Phones only"
 msgstr ""
 
 #: inc/settings-schema.php:249
-msgid "Play button action"
+msgid "Heading style"
 msgstr ""
 
 #: inc/settings-schema.php:252
-msgid "Play inline on the homepage"
-msgstr ""
-
-#: inc/settings-schema.php:253
-msgid "Open the video article"
-msgstr ""
-
-#: inc/settings-schema.php:256
-msgid "Gallery section heading"
-msgstr ""
-
-#: inc/settings-schema.php:257
-msgid "Gallery posts source"
-msgstr ""
-
-#: inc/settings-schema.php:257
-msgid "Posts with gallery / image format"
-msgstr ""
-
-#: inc/settings-schema.php:258
-#: inc/settings-schema.php:337
-msgid "Gallery category"
+msgid "Same as all sections"
 msgstr ""
 
 #: inc/settings-schema.php:259
-msgid "Selected gallery posts"
+msgid "Background colour (optional)"
 msgstr ""
 
 #: inc/settings-schema.php:260
-msgid "Number of gallery items"
+msgid "Extra space above (px, empty = default)"
 msgstr ""
 
 #: inc/settings-schema.php:261
-msgid "Special section heading"
-msgstr ""
-
-#: inc/settings-schema.php:262
-msgid "Special posts source"
-msgstr ""
-
-#: inc/settings-schema.php:263
-#: inc/settings-schema.php:338
-msgid "Special category"
+msgid "Extra space below (px, empty = default)"
 msgstr ""
 
 #: inc/settings-schema.php:264
-msgid "Selected special posts"
+msgid "Grid columns on desktop"
 msgstr ""
 
-#: inc/settings-schema.php:265
-msgid "Number of special items"
-msgstr ""
-
-#: inc/settings-schema.php:269
-msgid "Campaign Banner"
-msgstr ""
-
-#: inc/settings-schema.php:271
-msgid "Show campaign banner"
-msgstr ""
-
-#: inc/settings-schema.php:272
-msgid "Desktop image"
-msgstr ""
-
-#: inc/settings-schema.php:273
-msgid "Mobile image (optional)"
-msgstr ""
-
-#: inc/settings-schema.php:274
-msgid "Headline"
-msgstr ""
-
-#: inc/settings-schema.php:275
-msgid "Sub-heading / description"
-msgstr ""
-
-#: inc/settings-schema.php:275
-msgid "Second line, e.g. a date range."
+#: inc/settings-schema.php:267
+msgid "Automatic"
 msgstr ""
 
 #: inc/settings-schema.php:276
-msgid "Tagline (accent colour)"
-msgstr ""
-
-#: inc/settings-schema.php:277
-msgid "Show flag decoration on the text banner"
-msgstr ""
-
-#: inc/settings-schema.php:278
-msgid "Button text"
+msgid "Thumbnail position in lists"
 msgstr ""
 
 #: inc/settings-schema.php:279
-msgid "Destination URL"
+msgid "Default (left)"
 msgstr ""
 
-#: inc/settings-schema.php:280
-msgid "Open in new tab"
+#: inc/settings-schema.php:281
+msgid "No thumbnails"
 msgstr ""
 
 #: inc/settings-schema.php:284
-msgid "Footer & Contact"
+msgid "Maximum content width of full-width sections (px, empty = site width)"
 msgstr ""
 
-#: inc/settings-schema.php:286
-msgid "Footer logo (empty = header logo)"
-msgstr ""
-
-#: inc/settings-schema.php:287
-msgid "About text"
-msgstr ""
-
-#: inc/settings-schema.php:288
-msgid "Address"
-msgstr ""
-
-#: inc/settings-schema.php:291
-msgid "Quick links heading"
+#: inc/settings-schema.php:290
+msgid "Video, Gallery & Special"
 msgstr ""
 
 #: inc/settings-schema.php:292
-msgid "Important links heading"
+msgid "Video section heading"
 msgstr ""
 
 #: inc/settings-schema.php:293
-msgid "Contact heading"
+msgid "Video posts source"
+msgstr ""
+
+#: inc/settings-schema.php:293
+msgid "Posts that have a video (video URL or video format)"
 msgstr ""
 
 #: inc/settings-schema.php:294
-msgid "Social links heading"
+#: inc/settings-schema.php:386
+msgid "Video category"
+msgstr ""
+
+#: inc/settings-schema.php:294
+msgid "Also used for the “View all” link and the mobile “Videos” tab."
 msgstr ""
 
 #: inc/settings-schema.php:295
-msgid "Show RSS feed icon with social links"
+msgid "Selected video posts"
 msgstr ""
 
 #: inc/settings-schema.php:296
-msgid "Show newsletter form"
-msgstr ""
-
-#: inc/settings-schema.php:297
-msgid "Newsletter heading"
-msgstr ""
-
-#: inc/settings-schema.php:298
-msgid "Newsletter form shortcode"
-msgstr ""
-
-#: inc/settings-schema.php:298
-msgid "Shortcode from your newsletter / forms plugin, e.g. [mc4wp_form]. Takes priority over the action URL."
+msgid "Number of videos"
 msgstr ""
 
 #: inc/settings-schema.php:299
-msgid "Newsletter form action URL"
+msgid "Play button action"
 msgstr ""
 
-#: inc/settings-schema.php:299
-msgid "Used for a simple email form that posts to an external provider."
+#: inc/settings-schema.php:302
+msgid "Play inline on the homepage"
 msgstr ""
 
-#: inc/settings-schema.php:300
-msgid "Copyright text"
+#: inc/settings-schema.php:303
+msgid "Open the video article"
 msgstr ""
 
-#: inc/settings-schema.php:300
-msgid "Use {year} for the current year. Empty = “© {year} Site name”."
+#: inc/settings-schema.php:306
+msgid "Gallery section heading"
 msgstr ""
 
-#: inc/settings-schema.php:301
-msgid "Show “Powered by Advercio”"
+#: inc/settings-schema.php:307
+msgid "Gallery posts source"
 msgstr ""
 
-#: inc/settings-schema.php:305
-msgid "Social Media"
+#: inc/settings-schema.php:307
+msgid "Posts with gallery / image format"
+msgstr ""
+
+#: inc/settings-schema.php:308
+#: inc/settings-schema.php:387
+msgid "Gallery category"
+msgstr ""
+
+#: inc/settings-schema.php:309
+msgid "Selected gallery posts"
+msgstr ""
+
+#: inc/settings-schema.php:310
+msgid "Number of gallery items"
+msgstr ""
+
+#: inc/settings-schema.php:311
+msgid "Special section heading"
+msgstr ""
+
+#: inc/settings-schema.php:312
+msgid "Special posts source"
+msgstr ""
+
+#: inc/settings-schema.php:313
+#: inc/settings-schema.php:388
+msgid "Special category"
+msgstr ""
+
+#: inc/settings-schema.php:314
+msgid "Selected special posts"
 msgstr ""
 
 #: inc/settings-schema.php:315
-msgid "Show share buttons on articles"
+msgid "Number of special items"
 msgstr ""
 
 #: inc/settings-schema.php:319
-msgid "Mobile Navigation"
+msgid "Campaign Banner"
 msgstr ""
 
 #: inc/settings-schema.php:321
-msgid "Show fixed bottom navigation on mobile"
+msgid "Show campaign banner"
+msgstr ""
+
+#: inc/settings-schema.php:322
+msgid "Desktop image"
+msgstr ""
+
+#: inc/settings-schema.php:323
+msgid "Mobile image (optional)"
 msgstr ""
 
 #: inc/settings-schema.php:324
-msgid "Bottom navigation items (max 5)"
+msgid "Headline"
 msgstr ""
 
-#: inc/settings-schema.php:328
-msgid "Label"
+#: inc/settings-schema.php:325
+msgid "Sub-heading / description"
 msgstr ""
 
-#: inc/settings-schema.php:332
-msgid "Destination"
+#: inc/settings-schema.php:325
+msgid "Second line, e.g. a date range."
 msgstr ""
 
-#: inc/settings-schema.php:335
-msgid "Homepage"
+#: inc/settings-schema.php:326
+msgid "Tagline (accent colour)"
 msgstr ""
 
-#: inc/settings-schema.php:339
-msgid "Latest updates (posts page)"
+#: inc/settings-schema.php:327
+msgid "Show flag decoration on the text banner"
 msgstr ""
 
-#: inc/settings-schema.php:340
+#: inc/settings-schema.php:329
+msgid "Destination URL"
+msgstr ""
+
+#: inc/settings-schema.php:330
+msgid "Open in new tab"
+msgstr ""
+
+#: inc/settings-schema.php:334
+msgid "Footer & Contact"
+msgstr ""
+
+#: inc/settings-schema.php:336
+msgid "Footer logo (empty = header logo)"
+msgstr ""
+
+#: inc/settings-schema.php:337
+msgid "About text"
+msgstr ""
+
+#: inc/settings-schema.php:338
+msgid "Address"
+msgstr ""
+
+#: inc/settings-schema.php:341
+msgid "Quick links heading"
+msgstr ""
+
+#: inc/settings-schema.php:342
+msgid "Important links heading"
+msgstr ""
+
 #: inc/settings-schema.php:343
-msgid "Custom URL"
+msgid "Contact heading"
+msgstr ""
+
+#: inc/settings-schema.php:344
+msgid "Social links heading"
+msgstr ""
+
+#: inc/settings-schema.php:345
+msgid "Show RSS feed icon with social links"
+msgstr ""
+
+#: inc/settings-schema.php:346
+msgid "Show newsletter form"
+msgstr ""
+
+#: inc/settings-schema.php:347
+msgid "Newsletter heading"
+msgstr ""
+
+#: inc/settings-schema.php:348
+msgid "Newsletter form shortcode"
+msgstr ""
+
+#: inc/settings-schema.php:348
+msgid "Shortcode from your newsletter / forms plugin, e.g. [mc4wp_form]. Takes priority over the action URL."
 msgstr ""
 
 #: inc/settings-schema.php:349
-msgid "Advertisements"
+msgid "Newsletter form action URL"
+msgstr ""
+
+#: inc/settings-schema.php:349
+msgid "Used for a simple email form that posts to an external provider."
 msgstr ""
 
 #: inc/settings-schema.php:350
-msgid "Each placement renders only in its own location. Leave disabled or empty to render nothing (no empty boxes)."
+msgid "Copyright text"
 msgstr ""
 
-#: inc/settings-schema.php:352
-msgid "Header (beside branding)"
-msgstr ""
-
-#: inc/settings-schema.php:353
-msgid "Homepage top (below ticker)"
-msgstr ""
-
-#: inc/settings-schema.php:354
-msgid "Homepage between sections (add “Advertisement” sections in Homepage Layout)"
+#: inc/settings-schema.php:350
+msgid "Use {year} for the current year. Empty = “© {year} Site name”."
 msgstr ""
 
 #: inc/settings-schema.php:355
-#: sidebar.php:10
-msgid "Sidebar"
-msgstr ""
-
-#: inc/settings-schema.php:356
-msgid "Article top"
-msgstr ""
-
-#: inc/settings-schema.php:359
-msgid "Article middle"
-msgstr ""
-
-#: inc/settings-schema.php:361
-msgid "Insert after paragraph"
-msgstr ""
-
-#: inc/settings-schema.php:364
-msgid "Article bottom"
+msgid "Social Media"
 msgstr ""
 
 #: inc/settings-schema.php:365
-msgid "Mobile (below mobile header)"
+msgid "Show share buttons on articles"
 msgstr ""
 
 #: inc/settings-schema.php:369
-msgid "Design Tokens"
+msgid "Mobile Navigation"
 msgstr ""
 
 #: inc/settings-schema.php:371
-msgid "Navy (primary)"
-msgstr ""
-
-#: inc/settings-schema.php:372
-msgid "Saffron (accent)"
-msgstr ""
-
-#: inc/settings-schema.php:373
-msgid "Deep red (breaking)"
+msgid "Show fixed bottom navigation on mobile"
 msgstr ""
 
 #: inc/settings-schema.php:374
-msgid "Light background"
+msgid "Bottom navigation items (max 5)"
 msgstr ""
 
-#: inc/settings-schema.php:375
-msgid "Primary text"
+#: inc/settings-schema.php:378
+msgid "Label"
 msgstr ""
 
-#: inc/settings-schema.php:376
-msgid "Secondary text"
+#: inc/settings-schema.php:382
+msgid "Destination"
 msgstr ""
 
-#: inc/settings-schema.php:377
+#: inc/settings-schema.php:385
+msgid "Homepage"
+msgstr ""
+
+#: inc/settings-schema.php:389
+msgid "Latest updates (posts page)"
+msgstr ""
+
+#: inc/settings-schema.php:390
+#: inc/settings-schema.php:393
+msgid "Custom URL"
+msgstr ""
+
+#: inc/settings-schema.php:399
+msgid "Advertisements"
+msgstr ""
+
+#: inc/settings-schema.php:400
+msgid "Each placement renders only in its own location. Leave disabled or empty to render nothing (no empty boxes)."
+msgstr ""
+
+#: inc/settings-schema.php:402
+msgid "Header (beside branding)"
+msgstr ""
+
+#: inc/settings-schema.php:403
+msgid "Homepage top (below ticker)"
+msgstr ""
+
+#: inc/settings-schema.php:404
+msgid "Homepage between sections (add “Advertisement” sections in Homepage Layout)"
+msgstr ""
+
+#: inc/settings-schema.php:406
+msgid "Article top"
+msgstr ""
+
+#: inc/settings-schema.php:409
+msgid "Article middle"
+msgstr ""
+
+#: inc/settings-schema.php:411
+msgid "Insert after paragraph"
+msgstr ""
+
+#: inc/settings-schema.php:414
+msgid "Article bottom"
+msgstr ""
+
+#: inc/settings-schema.php:415
+msgid "Mobile (below mobile header)"
+msgstr ""
+
+#: inc/settings-schema.php:419
+msgid "Design Tokens"
+msgstr ""
+
+#: inc/settings-schema.php:423
+msgid "Deep red (breaking)"
+msgstr ""
+
+#: inc/settings-schema.php:427
 msgid "Content width (px)"
 msgstr ""
 
@@ -1198,13 +4321,18 @@ msgstr ""
 msgid "Optional extra footer column."
 msgstr ""
 
+#: inc/sidebar.php:103
+#: searchform.php:15
+msgid "समाचार खोजें…"
+msgstr ""
+
+#: inc/sidebar.php:216
+msgid "Tablets and computers only"
+msgstr ""
+
 #: inc/social-admin.php:44
 #: inc/social-admin.php:449
 msgid "Advercio Social Media Feeds"
-msgstr ""
-
-#: inc/social-admin.php:45
-msgid "Social Media Feeds"
 msgstr ""
 
 #: inc/social-admin.php:87
@@ -1315,7 +4443,7 @@ msgid "Channel"
 msgstr ""
 
 #: inc/social-admin.php:271
-#: inc/template-functions.php:617
+#: inc/template-functions.php:632
 msgid "Page"
 msgstr ""
 
@@ -1366,10 +4494,6 @@ msgstr ""
 #: inc/social-admin.php:349
 #, php-format
 msgid "%d failed attempts in a row."
-msgstr ""
-
-#: inc/social-admin.php:354
-msgid "None"
 msgstr ""
 
 #: inc/social-admin.php:361
@@ -1438,7 +4562,7 @@ msgid "Activity log"
 msgstr ""
 
 #: inc/social-admin.php:449
-#: inc/theme-settings.php:86
+#: inc/theme-settings.php:90
 msgid "Powered by Advercio"
 msgstr ""
 
@@ -1798,32 +4922,28 @@ msgid_plural "%s views"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/template-functions.php:391
+#: inc/template-functions.php:406
 msgid "और पढ़ें"
 msgstr ""
 
-#: inc/template-functions.php:546
-#: inc/template-functions.php:550
-#: inc/template-functions.php:596
+#: inc/template-functions.php:561
+#: inc/template-functions.php:565
+#: inc/template-functions.php:611
 msgid "Breadcrumb"
 msgstr ""
 
 #. translators: %s: search query.
-#: inc/template-functions.php:587
+#: inc/template-functions.php:602
 #, php-format
 msgid "खोज: %s"
 msgstr ""
 
-#: inc/template-functions.php:615
+#: inc/template-functions.php:630
 msgid "Previous page"
 msgstr ""
 
-#: inc/template-functions.php:616
+#: inc/template-functions.php:631
 msgid "Next page"
-msgstr ""
-
-#: inc/theme-settings.php:46
-msgid "News Portal Settings"
 msgstr ""
 
 #: inc/theme-settings.php:47
@@ -1831,44 +4951,44 @@ msgid "News Portal"
 msgstr ""
 
 #. translators: 1: Menus screen URL, 2: Customizer logo URL.
-#: inc/theme-settings.php:92
+#: inc/theme-settings.php:96
 #, php-format
 msgid "Homepage content is drawn from your published posts. Menus are managed under <a href=\"%1$s\">Appearance → Menus</a>; the logo under <a href=\"%2$s\">Customize → Site Identity</a>."
 msgstr ""
 
-#: inc/theme-settings.php:120
+#: inc/theme-settings.php:124
 msgid "Save settings"
 msgstr ""
 
-#: inc/theme-settings.php:203
+#: inc/theme-settings.php:207
 msgid "— Select category —"
 msgstr ""
 
-#: inc/theme-settings.php:237
+#: inc/theme-settings.php:241
 msgid "Your account cannot save scripts; code will be filtered to safe HTML."
 msgstr ""
 
-#: inc/theme-settings.php:289
+#: inc/theme-settings.php:293
 msgid "+ Add row"
 msgstr ""
 
-#: inc/theme-settings.php:304
+#: inc/theme-settings.php:308
 msgid "Collapse"
 msgstr ""
 
-#: inc/theme-settings.php:334
+#: inc/theme-settings.php:338
 msgid "Remove post"
 msgstr ""
 
-#: inc/theme-settings.php:341
+#: inc/theme-settings.php:345
 msgid "Search posts to add…"
 msgstr ""
 
-#: inc/theme-settings.php:356
+#: inc/theme-settings.php:360
 msgid "Advercio News Portal Theme is active."
 msgstr ""
 
-#: inc/theme-settings.php:358
+#: inc/theme-settings.php:362
 msgid "Configure the homepage →"
 msgstr ""
 
@@ -1888,10 +5008,6 @@ msgstr[1] ""
 
 #: searchform.php:14
 msgid "Search for:"
-msgstr ""
-
-#: searchform.php:15
-msgid "समाचार खोजें…"
 msgstr ""
 
 #: single.php:33
@@ -1999,6 +5115,11 @@ msgstr ""
 
 #: template-parts/footer/site-footer.php:106
 msgid "Advercio News Portal Theme — Powered by Advercio"
+msgstr ""
+
+#: template-parts/header/masthead.php:67
+msgctxt "mobile menu button text"
+msgid "मेनू"
 msgstr ""
 
 #: template-parts/header/topbar.php:44

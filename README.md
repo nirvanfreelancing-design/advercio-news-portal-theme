@@ -4,7 +4,7 @@
 
 A Hindi-first WordPress news portal theme built for **VSK Awadh** (विश्व संवाद केंद्र, अवध). Every headline, image, date, link and video on the homepage comes from published WordPress content; the layout is managed from an admin dashboard without editing PHP.
 
-> **Status: 1.1.1.** 1.1.0 added automatic YouTube and Facebook feeds (see [Social media feeds](#social-media-feeds-v110)); 1.1.1 shows complete video frames and Facebook images without cropping. The 1.0.0 layout is kept (except the video card, now 16:9) and is measured against the VSK Awadh desktop and mobile reference designs (`design-references/`) by automated visual tests. Open checks are listed in [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md).
+> **Status: 1.2.0 release candidate.** 1.2.0 adds an advanced appearance & layout customizer (see [Appearance customizer](#appearance-customizer-v120)). 1.1.0 added automatic YouTube and Facebook feeds (see [Social media feeds](#social-media-feeds-v110)); 1.1.1 shows complete video frames and Facebook images without cropping. The original VSK Awadh design stays the default: nothing changes until a setting is customised. The 1.0.0 layout is kept (except the video card, now 16:9) and is measured against the VSK Awadh desktop and mobile reference designs (`design-references/`) by automated visual tests. Open checks are listed in [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md).
 
 ## Requirements
 
@@ -37,7 +37,9 @@ A Hindi-first WordPress news portal theme built for **VSK Awadh** (विश्�
 | Social profiles, share buttons | News Portal → **Social Media** |
 | Mobile bottom navigation (5 items) | News Portal → **Mobile Navigation** |
 | Advertisements (8 placements) | News Portal → **Advertisements** |
-| Colours and content width | News Portal → **Design Tokens** |
+| Colours and content width | News Portal → **Design Tokens** (also editable in Advercio Theme → Theme Customizer → Colors / Global Layout; same stored value) |
+| Look and layout: colours, fonts, sizes, spacing, header, menu, ticker, cards, media, sidebar, buttons, footer, mobile, backgrounds, custom CSS | **Advercio Theme → Theme Customizer** (v1.2.0) |
+| Backup, export / import of the look, saved presets | **Advercio Theme → Presets & Backup** (v1.2.0) |
 | Admin language (Hindi) | Settings → General → Site Language → हिन्दी. The theme ships `languages/hi_IN.mo`. A user can also choose हिन्दी under Users → Profile. |
 
 ### Per-post options (post editor sidebar → “Homepage & article options”)
@@ -56,6 +58,72 @@ Flags only apply when the matching source is set to *Posts flagged in the editor
 3. **Campaign Banner**: headline, sub-heading, tagline, button text and URL (no image → peach campaign box with flag decoration).
 4. **Footer & Contact**: footer menu (quick links), newsletter form URL or shortcode; social profiles under *Social Media* (top bar shows them in brand colours).
 5. **General & Header → View count source**: choose *Post Views Counter* (plugin) to show the eye/views figure; with *None* the figure is hidden.
+
+## Article sidebar (v1.2.0)
+
+The sidebar beside articles and archives is the **Article & archive sidebar** widget area (Appearance → Widgets). It is shown only when it contains widgets; on tablets it follows the article in two columns, on phones in one.
+
+From v1.2.0 every widget in it shares one editorial design: a white card with a thin border, a navy heading with a saffron marker and underline, and consistent spacing. WordPress's own widgets and blocks are styled, not replaced:
+
+- **Search** (Search block or classic Search widget): one 44px field with an attached navy button and a visible focus ring. When no placeholder is set, “समाचार खोजें…” is used. It submits a normal WordPress search.
+- **YouTube** (Embed block): shown as the theme's video card: the complete 16:9 thumbnail, a centred play button and the video's title. The player loads only when a visitor presses play. With inline playback off (News Portal → Media), the button opens YouTube. To keep the standard YouTube player, choose it in Customizer → Sidebar.
+- **Link lists** (Navigation Menu widget, Navigation, Page List, Categories, Archives): each link gets a saffron arrow, separators and a hover colour. Use an ordinary menu (Appearance → Menus) for links such as Home, About Us, Privacy Policy, Web Stories and Contact; the theme does not add links of its own.
+- **Latest posts, recent comments, tag cloud, social icons, text, custom HTML, images and the sidebar ad slot**: matching spacing. Images and ads never exceed the column, and tall image ads are limited to 60% of the screen height on phones.
+
+Theme widgets (Appearance → Widgets → *Legacy Widget* in the block editor):
+
+| Widget | Shows | When nothing is shown |
+|---|---|---|
+| Advercio: Video | The newest YouTube channel video (Social Media Feeds) or video post, or a YouTube URL you enter; thumbnail, play button, title, date when known, “all videos” link | No video available |
+| Advercio: News list | Latest, related (same category, on articles), category or popular articles, with thumbnails or numbers | Popular needs a real view counter (Post Views Counter or the `advercio_np_popular_post_ids` filter); related is hidden outside articles |
+| Advercio: Social links | The profiles set in News Portal → Social | No profiles set |
+
+Classic widgets also get a **Show on** field (all devices, tablets and computers, phones only). For block widgets, add the class `anp-only-desktop` or `anp-only-mobile` under *Advanced → Additional CSS class(es)*.
+
+The sidebar is sticky on computers only while all of it fits on the screen. Customizer → Advercio → **Sidebar** has the settings listed in the table below; **Sidebar design → Classic** brings back the v1.1.1 look.
+
+## Appearance customizer (v1.2.0)
+
+A structured way to change the theme's look without code. It is not a page builder: it edits the existing design through validated settings and never changes content.
+
+**Where:** WordPress admin → **Advercio Theme → Theme Customizer**. The dashboard shows the 17 panels, how many settings are customised in each, readability warnings, and a *Reset panel* button. **Customize** opens the panel in the WordPress Customizer with a live preview; use the Desktop / Tablet / Phone buttons at the bottom of the Customizer to preview each device. Nothing reaches visitors until you press **Publish**.
+
+| Panel | What it changes |
+|---|---|
+| Colors | Brand colours (the existing Design Tokens), text, links, hover, borders, dividers, icons, focus outline, header and menu, dropdowns, ticker, section titles, shortcut tiles, bands, cards, badges, overlays, footer and copyright strip, and desktop-only / phone-only colours |
+| Typography | Primary, secondary, Hindi and English fonts (bundled or system fonts; optional uploaded `.woff2`/`.woff` from your Media Library — no external font service), body size / weight / line height / letter spacing, branding, menu, headlines, article title and body, labels, metadata, excerpts, section headings |
+| Header | Layout preset (original, compact, spacious, centred), height, padding, logo size and alignment, branding text position, tagline, search style, skyline, top bar, background, border, shadow, sticky behaviour and hide-on-scroll |
+| Navigation | Style preset (original, standard, compact, centred), height, item spacing, alignment, border, active indicator, hover effect, sticky, dropdown width / spacing / shadow / radius / arrows, mobile menu style, icon and animation |
+| Breaking News | Height, label width / padding / size / style, headline size and weight, border, animation (direction, fade, none) and speed, arrows. Headlines still come from *News Portal → Breaking News* |
+| Homepage Layout | Gaps between rows and columns, band padding, column dividers, and a link to the Homepage Layout manager, where each section now also has a subtitle, *Show on* (all / desktop & tablet / phones), extra spacing, background colour, heading style, grid columns, thumbnail position and maximum width |
+| News Sections | Section heading style (original, underlined, accent border, minimal), icons, “more” links; **Video**: title, icon, background, heading style, player/thumbnail ratio, fit, play button size / shape / position, title size and weight, dates, layout, count; **Vishesh**: title, icon, background, heading style, Facebook image ratio and fit, post thumbnail ratio, image width, text position, headline size, dates, source label, layout, count |
+| News Cards | Preset (original editorial, compact, image-focused, minimal), thumbnail position and width, padding, spacing, corner radius, border, shadow, hover, headline weight and line limit, date, author, badge, excerpt, metadata, view counts |
+| Images and Media | Ratios for featured, supporting, category, gallery images; editorial fit and focus point; radius, border, hover, overlay strength, lazy loading. YouTube frames are never cropped (other player ratios show the complete frame), Facebook images stay complete unless you choose otherwise |
+| Sidebar | Design (editorial or classic), visibility per page type and on tablets/phones, position, width, gap, sticky, background, how YouTube videos appear; widget spacing, padding, corner radius, frame, background, border colour, heading style / marker / size / colour, text, link and accent colours, list arrows (no new sidebars) |
+| Buttons and Links | Shape (square, slightly rounded, pill), height, padding, border, font size and weight, colours, hover colours, transition, icon size and position, link underline |
+| Footer | Layout preset, padding, spacing, logo size, social icon size, columns, text size, colours, copyright strip; newsletter, RSS and “Powered by” visibility. Footer text and links stay in News Portal and Menus |
+| Mobile Design | Phone-only header height, logo, branding size, menu style, category bar, body and headline sizes, line height, section gap, card padding, thumbnail width and ratio, side margin, footer padding, bottom navigation height / icon / label size, and hiding the ticker, shortcuts, category bar, gallery, banner, skyline or tagline on phones. Never affects desktop |
+| Backgrounds and Decorations | Page background colour, image (from your Media Library) with position / repeat / size, subtle gradients, content-area background, band colours and patterns, decorative top border, divider style |
+| Global Layout | Maximum width, article text width, side padding, section / column / row gaps, band, header, footer and card spacing, page padding — per device |
+| Custom CSS | Advanced CSS loaded after the theme styles (users with the *edit CSS* capability only). HTML and scripts are removed; there is no JavaScript field |
+| Presets and Backup | Component presets (header, navigation, cards, section headings, buttons) and a link to Presets & Backup |
+
+**Devices.** Sizes have separate Desktop (1024px and wider), Tablet (768–1023px) and Phone (up to 767px) values; an empty value keeps the original. The field for the device being previewed is highlighted, and clicking a device label switches the preview.
+
+**Resets.** Every size field has a *Default* link, every Customizer section has *Reset this section*, and the dashboard has *Reset panel* and *Reset everything to the original design* (a backup is saved first).
+
+**Presets.** A component preset changes only that component's settings and asks before replacing values you customised. You can keep editing afterwards.
+
+**Warnings.** Low colour contrast (WCAG ratios), very small text, small tap targets, cropped Facebook images, removed link underlines and disabled lazy loading are reported in the Customizer and on the dashboard. Your choice is always kept.
+
+**Presets & Backup** (Advercio Theme → Presets & Backup):
+
+- **Export** downloads the appearance settings, brand colours and custom CSS as JSON. It holds no content, passwords or tokens.
+- **Import** shows a summary (including how many unknown or invalid values were rejected) and changes nothing until you press *Import now*; choose *Replace* or *Merge*. Only known appearance keys are accepted, every value is validated, and no other WordPress setting is touched.
+- **Backups**: the ten newest are kept; one is taken automatically before every reset, import, restore and preset. Restore, download, delete, or save a backup as a preset.
+- **My presets**: save the current look under a name and apply it later.
+
+**Performance.** Only customised settings produce CSS. It is generated once, cached, and printed as one small inline `<style>` after the theme styles; the cache is rebuilt automatically when a setting, a homepage section option or the theme version changes. With nothing customised, no extra CSS is printed. The Customizer scripts load only in the admin.
 
 ## Social media feeds (v1.1.0)
 
@@ -131,6 +199,7 @@ or `wp cron event run --due-now` from WP-CLI. If outgoing requests are restricte
 - View counts only from a real provider (Post Views Counter or the `advercio_np_post_views` filter). Never estimated.
 - Bundled Noto Sans Devanagari (variable, OFL) — no external font requests.
 - Automatic YouTube video and Facebook Page post in the Video and Vishesh sections (v1.1.0), cached and refreshed in the background.
+- Appearance & layout customizer (v1.2.0): 17 panels with live preview per device, presets, backups and JSON import/export.
 - Advercio Visual Builder / Story Studio / SEO integration points (see [ARCHITECTURE.md](ARCHITECTURE.md)).
 
 ## Development

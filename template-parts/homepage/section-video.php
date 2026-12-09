@@ -41,9 +41,9 @@ if ( ! empty( $args['partial'] ) ) :
 	<section class="anp-block anp-block--video anp-col--<?php echo esc_attr( $advercio_np_s['width'] ); ?><?php echo ! empty( $args['divider'] ) ? ' anp-has-divider' : ''; ?> anp-video" aria-labelledby="<?php echo esc_attr( $advercio_np_id ); ?>">
 		<?php advercio_np_section_heading( $advercio_np_title, $advercio_np_icon, advercio_np_media_archive_url( 'video' ), $advercio_np_more, $advercio_np_id ); ?>
 		<?php if ( $advercio_np_yt ) : ?>
-			<?php get_template_part( 'template-parts/cards/card-social-video', null, array( 'item' => $advercio_np_yt, 'lead' => true, 'overlay' => true ) ); ?>
+			<?php get_template_part( 'template-parts/cards/card-social-video', null, array( 'item' => $advercio_np_yt, 'lead' => true, 'overlay' => advercio_np_ap_video_overlay() ) ); ?>
 		<?php elseif ( $advercio_np_posts ) : ?>
-			<?php advercio_np_card( $advercio_np_posts[0], 'video', array( 'size' => 'anp-card', 'lead' => true, 'overlay' => true ) ); ?>
+			<?php advercio_np_card( $advercio_np_posts[0], 'video', array( 'size' => 'anp-card', 'lead' => true, 'overlay' => advercio_np_ap_video_overlay() ) ); ?>
 		<?php else : ?>
 			<p class="anp-empty"><?php esc_html_e( 'अभी कोई वीडियो उपलब्ध नहीं है।', 'advercio-news-portal-theme' ); ?></p>
 		<?php endif; ?>
@@ -68,9 +68,9 @@ if ( $advercio_np_yt ) {
 		<div class="anp-video__grid<?php echo $advercio_np_posts ? '' : ' anp-video__grid--solo'; ?>">
 			<?php
 			if ( $advercio_np_yt ) {
-				get_template_part( 'template-parts/cards/card-social-video', null, array( 'item' => $advercio_np_yt, 'lead' => true, 'overlay' => true ) );
+				get_template_part( 'template-parts/cards/card-social-video', null, array( 'item' => $advercio_np_yt, 'lead' => true, 'overlay' => advercio_np_ap_video_overlay() ) );
 			} else {
-				advercio_np_card( $advercio_np_lead, 'video', array( 'size' => 'anp-hero', 'lead' => true, 'overlay' => true ) );
+				advercio_np_card( $advercio_np_lead, 'video', array( 'size' => 'anp-hero', 'lead' => true, 'overlay' => advercio_np_ap_video_overlay() ) );
 			}
 			?>
 			<?php if ( $advercio_np_posts ) : ?>

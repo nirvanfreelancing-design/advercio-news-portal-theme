@@ -192,4 +192,65 @@
 			}
 		} );
 	} );
+
+	/* Hide the sticky bar while scrolling down (Appearance → Header → On scroll). */
+	if ( document.body.classList.contains( 'anp-hide-on-scroll' ) && window.requestAnimationFrame ) {
+		var lastY = window.pageYOffset;
+		var ticking = false;
+		window.addEventListener( 'scroll', function () {
+			if ( ticking ) {
+				return;
+			}
+			ticking = true;
+			window.requestAnimationFrame( function () {
+				var y = window.pageYOffset;
+				var down = y > lastY && y > 200;
+				// Never hide while focus is inside the header (keyboard users).
+				var header = document.getElementById( 'anp-header' );
+				if ( header && header.contains( document.activeElement ) ) {
+					down = false;
+				}
+				if ( Math.abs( y - lastY ) > 4 ) {
+					document.body.classList.toggle( 'anp-scrolled-down', down );
+					lastY = y;
+				}
+				ticking = false;
+			} );
+		}, { passive: true } );
+	}
+
+	/* Inline video players (homepage video section, sidebar video cards). The
+	   player is loaded only when the visitor presses play. */
+	document.querySelectorAll( '[data-anp-player]' ).forEach( function ( player ) {
+		var btn = player.querySelector( 'button[data-anp-play]' );
+		var tpl = player.querySelector( 'template[data-anp-embed]' );
+		if ( ! btn || ! tpl ) {
+			return;
+		}
+		btn.addEventListener( 'click', function () {
+			if ( player.classList.contains( 'is-playing' ) ) {
+				return;
+			}
+			var frag = tpl.content.cloneNode( true );
+			player.classList.add( 'is-playing' );
+			player.appendChild( frag );
+			var media = player.querySelector( 'iframe, video' );
+			if ( media ) {
+				media.setAttribute( 'tabindex', '0' );
+				media.focus();
+			}
+		} );
+	} );
+
+	/* Keep the sidebar sticky only while all of it fits on screen; a taller
+	   sidebar scrolls with the page so no widget becomes unreachable. */
+	var sidebar = document.querySelector( '.anp-sidebar' );
+	if ( sidebar && window.ResizeObserver ) {
+		var fitSidebar = function () {
+			var top = parseFloat( window.getComputedStyle( sidebar ).top ) || 0;
+			sidebar.classList.toggle( 'anp-sidebar--tall', sidebar.offsetHeight + top > window.innerHeight );
+		};
+		new window.ResizeObserver( fitSidebar ).observe( sidebar );
+		window.addEventListener( 'resize', fitSidebar, { passive: true } );
+	}
 }() );
