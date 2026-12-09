@@ -4,14 +4,15 @@ _Last updated: 2026-12-09 — session 7 (1.2.1: homepage Video & Vishesh row)_
 
 ## Current phase
 
-**1.2.1 release candidate: homepage Video & Vishesh row.** 1.2.0 (appearance & layout customizer, article sidebar) is tagged and published.
+**1.2.2 release candidate: sidebar Video widget shows different and shuffled videos.** 1.2.0 and 1.2.1 (homepage Video & Vishesh row) are tagged and published.
 
 - New modules: `inc/appearance-schema.php` (panels, settings, presets), `inc/appearance.php` (values, sanitising, CSS generation and cache, markup hooks, warnings), `inc/appearance-customizer.php` (+ three control/setting classes) and `inc/appearance-admin.php` (Advercio Theme menu, dashboard, presets, backups, import/export).
 - Small template edits: section subtitle and icon filter, card author, keyed homepage sections, menu icon text, lazy-loading helper, video overlay.
 - Default output is unchanged from 1.1.1 except for the redesigned sidebar (session 6), which “Classic” turns off. An upgrade from the 1.1.1 ZIP to the 1.2.0 ZIP on a fresh site was tested.
 - **Article sidebar (session 6):** the sidebar was plain WordPress widget output styled by six CSS rules. It now has one editorial widget design (`assets/css/sidebar.css`) for core widgets, blocks, ads and three new theme widgets (Video, News list, Social links). YouTube embeds show as the theme's video card, search gets a Hindi placeholder, and link lists get arrows. Sticky applies only while the sidebar fits on screen, and tablets and phones stack it after the article. Customizer → Sidebar has the new controls, and “Classic” keeps the v1.1.1 look. New module `inc/sidebar.php`.
 - **Homepage Video & Vishesh row (session 7, 1.2.1):** when the two share a row on their own, they now fill it as two balanced columns. Vishesh shows the latest Facebook post as a featured card: the complete image, headline, date, source and a “Facebook पर देखें” link. Text-only posts get a text card, and without Facebook the first article takes that place. The paired video keeps its 16:9 thumbnail and shows its title below. Rows with a third section are unchanged. Customizer → News Sections → Video & Vishesh row has the new controls.
-- The version is 1.2.1 and its ZIP is built locally. The v1.2.1 tag and GitHub release wait for the owner's approval after the pull request is merged.
+- **Sidebar Video widget (1.2.2):** several Video widgets never show the same video, and “Which video → Shuffle” picks a random recent video in the browser on each visit.
+- The version is 1.2.2 and its ZIP is built locally. The v1.2.2 tag and GitHub release follow after the pull request is merged.
 
 ### 1.1.1
 
@@ -219,4 +220,7 @@ Fixed during testing:
 - The default layout (Video + Vishesh + banner) is measured identical to before.
 - Fixed during testing: a lone text-only card left a blank area (it now fills the column); with the banner in the row the featured card made Vishesh much taller than Video, so the card is now automatic only for pairs.
 - New tests: `tests/integration/homepage-pair.php` (30) and `tests/e2e/homepage-pair.test.js` (10). All earlier suites still pass.
+
+**Session 7, continued (1.2.2):**
+
 - Owner request: two Advercio: Video widgets showed the same video. Video widgets now never repeat a video on a page, and the new **Which video → Shuffle** setting picks a random recent video in the browser on each visit (works behind a page cache). Checked on staging; `sidebar.php` is now 47/47 and all suites still pass.

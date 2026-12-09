@@ -219,7 +219,7 @@
 		}, { passive: true } );
 	}
 
-	/* Shuffling sidebar Video widgets (v1.2.1): pick one of the offered recent
+	/* Shuffling sidebar Video widgets (v1.2.2): pick one of the offered recent
 	   videos at random, never one that another Video widget on the page shows.
 	   Runs here, not on the server, so it varies even behind a page cache. */
 	var shuffles = document.querySelectorAll( '[data-anp-shuffle]' );

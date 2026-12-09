@@ -183,7 +183,7 @@ if ( $video_posts ) {
 	anp_sb_assert( 'SB06 post source without video posts → nothing', false === strpos( $aside, 'anp-card--video' ) );
 }
 
-/* 06b Two Video widgets never show the same video; “shuffle” offers the rest (v1.2.1). */
+/* 06b Two Video widgets never show the same video; “shuffle” offers the rest (v1.2.2). */
 $anp_vw = static function ( $order ) {
 	return array( 'title' => 'V', 'source' => 'post', 'url' => '', 'video_title' => '', 'show_date' => 1, 'more' => 0, 'order' => $order );
 };

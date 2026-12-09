@@ -3,7 +3,7 @@ Contributors: advercio
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,10 +20,12 @@ Noto Sans Devanagari, (C) 2022 The Noto Project Authors, SIL Open Font License 1
 Icons: original to this theme, GPLv2 or later.
 
 == Changelog ==
+= 1.2.2 =
+* Advercio: Video widget: several Video widgets never show the same video, and the new “Shuffle” setting shows a different recent video on each visit.
+
 = 1.2.1 =
 * Balanced homepage Video & Vishesh row: when the two share a row on their own, they fill it as two equal columns. The latest Facebook post becomes a featured card (complete image, headline, date, source, “Facebook पर देखें” link); text-only posts get a text card. New Customizer → News Sections → Video & Vishesh row settings.
 * Rows with a third section (such as the campaign banner) are unchanged; the YouTube and Facebook fetching is unchanged.
-* Advercio: Video widget: several Video widgets never show the same video, and the new “Shuffle” setting shows a different recent video on each visit.
 
 = 1.2.0 =
 * Advanced appearance & layout customizer: 17 panels in the WordPress Customizer with live preview and separate desktop, tablet and phone values (colours, typography, header, navigation, breaking news, homepage layout, sections, cards, media, sidebar, buttons, footer, mobile, backgrounds, layout, custom CSS, presets).

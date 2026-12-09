@@ -4,7 +4,7 @@
 
 A Hindi-first WordPress news portal theme built for **VSK Awadh** (विश्व संवाद केंद्र, अवध). Every headline, image, date, link and video on the homepage comes from published WordPress content; the layout is managed from an admin dashboard without editing PHP.
 
-> **Status: 1.2.1 release candidate.** 1.2.0 added an advanced appearance & layout customizer (see [Appearance customizer](#appearance-customizer-v120)) and a redesigned article sidebar; 1.2.1 balances the homepage Video & Vishesh row. 1.1.0 added automatic YouTube and Facebook feeds (see [Social media feeds](#social-media-feeds-v110)); 1.1.1 shows complete video frames and Facebook images without cropping. The original VSK Awadh design stays the default: nothing changes until a setting is customised. The 1.0.0 layout is kept (except the video card, now 16:9) and is measured against the VSK Awadh desktop and mobile reference designs (`design-references/`) by automated visual tests. Open checks are listed in [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md).
+> **Status: 1.2.2 release candidate.** 1.2.0 added an advanced appearance & layout customizer (see [Appearance customizer](#appearance-customizer-v120)) and a redesigned article sidebar; 1.2.1 balances the homepage Video & Vishesh row; 1.2.2 lets sidebar Video widgets show different and shuffled videos. 1.1.0 added automatic YouTube and Facebook feeds (see [Social media feeds](#social-media-feeds-v110)); 1.1.1 shows complete video frames and Facebook images without cropping. The original VSK Awadh design stays the default: nothing changes until a setting is customised. The 1.0.0 layout is kept (except the video card, now 16:9) and is measured against the VSK Awadh desktop and mobile reference designs (`design-references/`) by automated visual tests. Open checks are listed in [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md).
 
 ## Requirements
 
@@ -74,7 +74,7 @@ Theme widgets (Appearance → Widgets → *Legacy Widget* in the block editor):
 
 | Widget | Shows | When nothing is shown |
 |---|---|---|
-| Advercio: Video | The newest YouTube channel video (Social Media Feeds) or video post, or a YouTube URL you enter; thumbnail, play button, title, date when known, “all videos” link. **Which video** (v1.2.1): *Newest*, or *Shuffle* for a different recent video on each visit. Several Video widgets never show the same video: each takes the next one. | No video (left) to show |
+| Advercio: Video | The newest YouTube channel video (Social Media Feeds) or video post, or a YouTube URL you enter; thumbnail, play button, title, date when known, “all videos” link. **Which video** (v1.2.2): *Newest*, or *Shuffle* for a different recent video on each visit. Several Video widgets never show the same video: each takes the next one. | No video (left) to show |
 | Advercio: News list | Latest, related (same category, on articles), category or popular articles, with thumbnails or numbers | Popular needs a real view counter (Post Views Counter or the `advercio_np_popular_post_ids` filter); related is hidden outside articles |
 | Advercio: Social links | The profiles set in News Portal → Social | No profiles set |
 

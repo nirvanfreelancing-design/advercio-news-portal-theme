@@ -13,7 +13,7 @@
  *
  * Nothing is printed when the source has no video.
  *
- * v1.2.1: Video widgets on one page never repeat a video (each takes the
+ * v1.2.2: Video widgets on one page never repeat a video (each takes the
  * next newest one), and “Shuffle” lets the browser pick a random recent
  * video on each visit (so it also varies behind a full-page cache). Only
  * the stored feed items (up to 15) and video posts are used.

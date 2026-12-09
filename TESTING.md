@@ -152,7 +152,7 @@ Runs in this session on the staging site (Apache 2.4 + mod_php, MariaDB, headles
 | social + media | 28/28 |
 | PHPCS | 0 errors, 0 warnings |
 
-`run.php` is run with the social feeds off: with the seeded YouTube item, its test 09 (WordPress video duration) finds the YouTube card in the Video section instead. The sidebar Video widget's shuffle was also checked in Chromium on staging: over 12 visits the shuffle widget showed both remaining videos, never the first widget's video, and its play button loaded the player.
+`run.php` is run with the social feeds off: with the seeded YouTube item, its test 09 (WordPress video duration) finds the YouTube card in the Video section instead. 1.2.2: the sidebar Video widget's shuffle was also checked in Chromium on staging: over 12 visits the shuffle widget showed both remaining videos, never the first widget's video, and its play button loaded the player.
 
 The Video & Vishesh tests cover:
 
