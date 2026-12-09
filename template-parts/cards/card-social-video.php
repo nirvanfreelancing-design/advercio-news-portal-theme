@@ -65,7 +65,9 @@ $advercio_np_title   = $advercio_np_item['title'];
 	<?php if ( ! $advercio_np_overlay ) : ?>
 		<div class="anp-card__body">
 			<h3 class="anp-card__title"><a href="<?php echo esc_url( $advercio_np_item['url'] ); ?>"><?php echo esc_html( $advercio_np_title ); ?><span class="screen-reader-text"> (YouTube)</span></a></h3>
-			<?php advercio_np_social_meta( $advercio_np_item['published'] ); ?>
+			<?php if ( ! empty( $advercio_np_item['published'] ) ) : ?>
+				<?php advercio_np_social_meta( $advercio_np_item['published'] ); ?>
+			<?php endif; ?>
 		</div>
 	<?php endif; ?>
 </article>

@@ -33,6 +33,7 @@ $advercio_np_modules = array(
 	'appearance-schema',
 	'appearance',
 	'appearance-customizer',
+	'sidebar',
 );
 
 foreach ( $advercio_np_modules as $advercio_np_module ) {

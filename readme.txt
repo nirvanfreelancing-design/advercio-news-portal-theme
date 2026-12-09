@@ -25,7 +25,8 @@ Icons: original to this theme, GPLv2 or later.
 * New admin menu Advercio Theme → Theme Customizer and Presets & Backup (JSON export/import with confirmation, backups, restore, saved presets).
 * Component presets for header, navigation, cards, section headings and buttons; accessibility warnings for low contrast and very small text.
 * Homepage sections gain subtitle, device visibility, spacing, background, heading style, columns and thumbnail options.
-* The original VSK Awadh design remains the default: nothing changes until a setting is customised.
+* Redesigned article sidebar: editorial widget cards, matching headings, search with a Hindi placeholder, YouTube videos as a thumbnail with a play button, link lists with arrows, and new Video, News list and Social links widgets. Customizer → Sidebar → Classic keeps the previous look.
+* Apart from the sidebar, the original VSK Awadh design remains the default: nothing changes until a setting is customised.
 
 = 1.1.1 =
 * Video section shows the complete 16:9 video frame (YouTube thumbnails, Shorts and the inline player) on desktop and mobile.

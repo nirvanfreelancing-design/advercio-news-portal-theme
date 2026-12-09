@@ -59,6 +59,29 @@ Flags only apply when the matching source is set to *Posts flagged in the editor
 4. **Footer & Contact**: footer menu (quick links), newsletter form URL or shortcode; social profiles under *Social Media* (top bar shows them in brand colours).
 5. **General & Header → View count source**: choose *Post Views Counter* (plugin) to show the eye/views figure; with *None* the figure is hidden.
 
+## Article sidebar (v1.2.0)
+
+The sidebar beside articles and archives is the **Article & archive sidebar** widget area (Appearance → Widgets). It is shown only when it contains widgets; on tablets it follows the article in two columns, on phones in one.
+
+From v1.2.0 every widget in it shares one editorial design: a white card with a thin border, a navy heading with a saffron marker and underline, and consistent spacing. WordPress's own widgets and blocks are styled, not replaced:
+
+- **Search** (Search block or classic Search widget): one 44px field with an attached navy button and a visible focus ring. When no placeholder is set, “समाचार खोजें…” is used. It submits a normal WordPress search.
+- **YouTube** (Embed block): shown as the theme's video card: the complete 16:9 thumbnail, a centred play button and the video's title. The player loads only when a visitor presses play. With inline playback off (News Portal → Media), the button opens YouTube. To keep the standard YouTube player, choose it in Customizer → Sidebar.
+- **Link lists** (Navigation Menu widget, Navigation, Page List, Categories, Archives): each link gets a saffron arrow, separators and a hover colour. Use an ordinary menu (Appearance → Menus) for links such as Home, About Us, Privacy Policy, Web Stories and Contact; the theme does not add links of its own.
+- **Latest posts, recent comments, tag cloud, social icons, text, custom HTML, images and the sidebar ad slot**: matching spacing. Images and ads never exceed the column, and tall image ads are limited to 60% of the screen height on phones.
+
+Theme widgets (Appearance → Widgets → *Legacy Widget* in the block editor):
+
+| Widget | Shows | When nothing is shown |
+|---|---|---|
+| Advercio: Video | The newest YouTube channel video (Social Media Feeds) or video post, or a YouTube URL you enter; thumbnail, play button, title, date when known, “all videos” link | No video available |
+| Advercio: News list | Latest, related (same category, on articles), category or popular articles, with thumbnails or numbers | Popular needs a real view counter (Post Views Counter or the `advercio_np_popular_post_ids` filter); related is hidden outside articles |
+| Advercio: Social links | The profiles set in News Portal → Social | No profiles set |
+
+Classic widgets also get a **Show on** field (all devices, tablets and computers, phones only). For block widgets, add the class `anp-only-desktop` or `anp-only-mobile` under *Advanced → Additional CSS class(es)*.
+
+The sidebar is sticky on computers only while all of it fits on the screen. Customizer → Advercio → **Sidebar** has the settings listed in the table below; **Sidebar design → Classic** brings back the v1.1.1 look.
+
 ## Appearance customizer (v1.2.0)
 
 A structured way to change the theme's look without code. It is not a page builder: it edits the existing design through validated settings and never changes content.
@@ -76,7 +99,7 @@ A structured way to change the theme's look without code. It is not a page build
 | News Sections | Section heading style (original, underlined, accent border, minimal), icons, “more” links; **Video**: title, icon, background, heading style, player/thumbnail ratio, fit, play button size / shape / position, title size and weight, dates, layout, count; **Vishesh**: title, icon, background, heading style, Facebook image ratio and fit, post thumbnail ratio, image width, text position, headline size, dates, source label, layout, count |
 | News Cards | Preset (original editorial, compact, image-focused, minimal), thumbnail position and width, padding, spacing, corner radius, border, shadow, hover, headline weight and line limit, date, author, badge, excerpt, metadata, view counts |
 | Images and Media | Ratios for featured, supporting, category, gallery images; editorial fit and focus point; radius, border, hover, overlay strength, lazy loading. YouTube frames are never cropped (other player ratios show the complete frame), Facebook images stay complete unless you choose otherwise |
-| Sidebar | Visibility per page type, position, width, gap, widget spacing, title style, background, border, padding, heading size and colour (no new sidebars) |
+| Sidebar | Design (editorial or classic), visibility per page type and on tablets/phones, position, width, gap, sticky, background, how YouTube videos appear; widget spacing, padding, corner radius, frame, background, border colour, heading style / marker / size / colour, text, link and accent colours, list arrows (no new sidebars) |
 | Buttons and Links | Shape (square, slightly rounded, pill), height, padding, border, font size and weight, colours, hover colours, transition, icon size and position, link underline |
 | Footer | Layout preset, padding, spacing, logo size, social icon size, columns, text size, colours, copyright strip; newsletter, RSS and “Powered by” visibility. Footer text and links stay in News Portal and Menus |
 | Mobile Design | Phone-only header height, logo, branding size, menu style, category bar, body and headline sizes, line height, section gap, card padding, thumbnail width and ratio, side margin, footer padding, bottom navigation height / icon / label size, and hiding the ticker, shortcuts, category bar, gallery, banner, skyline or tagline on phones. Never affects desktop |

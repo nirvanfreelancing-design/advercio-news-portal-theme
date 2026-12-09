@@ -1,8 +1,8 @@
 # Changelog
 
-## 1.2.0 — 2026-12-09 (appearance & layout customizer)
+## 1.2.0 — 2026-12-09 (appearance & layout customizer, article sidebar)
 
-Release candidate. Adds a design customizer. With nothing customized, the front end is byte-identical to 1.1.1 (checked on home, article, category and search pages).
+Release candidate. Adds a design customizer and redesigns the article sidebar. With nothing customized, the homepage and pages without sidebar widgets are byte-identical to 1.1.1. Pages with sidebar widgets get the new sidebar design; Customizer → Sidebar → Classic restores the 1.1.1 sidebar styling and output.
 
 ### Added
 - **Advercio Theme** admin menu with a **Theme Customizer** dashboard (17 panel cards, status, warnings, per-panel and full reset) and a **Presets & Backup** screen.
@@ -17,6 +17,18 @@ Release candidate. Adds a design customizer. With nothing customized, the front 
 - **Accessibility warnings:** text/background contrast below 4.5:1 and small font or tap sizes. Warnings never change saved values.
 - Optional uploaded WOFF/WOFF2 font, hide-header-on-scroll, menu text label, card author, lazy-loading toggle and video overlay strength.
 
+### Article sidebar
+- The sidebar beside articles and archives has a consistent editorial design: widget cards, matching headings with a saffron marker, and even spacing. It replaces the plain default-WordPress look.
+- Search: one 44px field with an attached button, a focus ring and a Hindi placeholder when none is set. It still submits a normal WordPress search.
+- YouTube embeds in the sidebar are shown as the theme's video card: the complete 16:9 thumbnail, a centred play button and the video's title. The player loads only after a click.
+- Link lists (menus, pages, categories, archives, Navigation block) get arrows, separators and hover states. The Navigation block always stays a vertical list in the sidebar.
+- Styles for latest posts, comments, tag cloud, social icons, text, custom HTML, images and ads. Media never exceeds the column, and tall image ads are capped on phones.
+- New widgets: **Advercio: Video**, **Advercio: News list** (latest, related, category, popular) and **Advercio: Social links**. Each shows nothing when it has no real content. “Popular” needs a real view counter.
+- A **Show on** field (all / tablets and computers / phones) for classic widgets.
+- Layout: the sidebar is sticky only while it fits on the screen. On tablets it follows the article in two columns, and on phones in one.
+- Customizer → Sidebar: design (editorial or classic), visibility on smaller screens, sticky, sidebar background, YouTube display; widget spacing, padding, radius, frame, background, border colour, heading style / marker / size / colour, text, link and accent colours, list arrows.
+- `assets/css/sidebar.css` loads only on pages that show the sidebar. The YouTube player script moved from `home.js` to `theme.js` so the sidebar can use it.
+
 ### Performance
 - The generated CSS is cached in one option and rebuilt only when the values, the version or the sections change. It is printed inline only when something is customized.
 - Customizer scripts and styles load only in the Customizer and the theme's admin screens.
@@ -27,6 +39,7 @@ Release candidate. Adds a design customizer. With nothing customized, the front 
 
 ### Tests
 - `tests/integration/appearance.php` (94 assertions) and `tests/e2e/appearance.test.js` (11 tests, including a maximum-value overflow test at 390, 820 and 1440 px).
+- `tests/integration/sidebar.php` (43 assertions) and `tests/e2e/sidebar.test.js` (9 tests), with the fixtures `tests/seed/seed-sidebar.php` and `tests/seed/mu-anp-test-oembed.php`.
 
 ## 1.1.1 — 2026-12-09 (media cropping fix)
 

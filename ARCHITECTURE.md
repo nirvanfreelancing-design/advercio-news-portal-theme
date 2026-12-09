@@ -28,6 +28,8 @@ inc/
   appearance-customizer.php  Customizer panels/sections/controls, live preview, selective refresh
   appearance-admin.php     Advercio Theme menu: dashboard, resets, presets, backups, import/export (admin only)
   class-advercio-np-customize-*.php  Bound setting, size control, action control
+  sidebar.php              Article sidebar: sidebar.css loading, search placeholder, YouTube embed → video card, “Show on” field, theme widgets
+  class-advercio-np-widget-*.php     Widgets: Video, News list (posts), Social links
 header.php / footer.php    Chrome; fire layout hooks
 front-page.php             Homepage composer: iterates Homepage Layout rows → template-parts/homepage/section-{type}.php
 single.php, page.php, archive.php, search.php, 404.php, index.php, sidebar.php, comments.php, searchform.php
@@ -39,7 +41,7 @@ template-parts/
   article/                 header, share, footer, author, post-nav, related
   archive/                 loop, none
   footer/                  site-footer, newsletter
-assets/css/                main.css (global), home.css (front page), single.css (singular), admin.css, editor.css, customizer.css
+assets/css/                main.css (global), home.css (front page), single.css (singular), admin.css, editor.css, customizer.css, sidebar.css (only where the sidebar is shown)
 assets/js/                 theme.js (global), home.js (front page), admin.js (settings page), customizer-controls.js
 ```
 
@@ -106,6 +108,9 @@ front-page.php ─ reads sections.items ─▶ section-{type}.php ─▶ data pr
 | `advercio_np_custom_css` | Adjust custom CSS before output |
 | `advercio_np_appearance_backups_max` | Number of backups kept (default 10) |
 | `advercio_np_section_heading_icon` ($icon, $title, $id) | Icon before a section heading |
+| `advercio_np_sidebar_enhanced` | Turn the v1.2.0 sidebar design off (or on) regardless of the Customizer |
+| `advercio_np_popular_post_ids` ($ids, $count) | Supply popular post IDs from a real analytics source (null = not available) |
+| `advercio_np_youtube_thumbnail` ($src, $id) | YouTube thumbnail URL |
 | `advercio_np_shortcut_items`, `advercio_np_bottom_nav_items`, `advercio_np_related_count`, `advercio_np_content_width` | Misc |
 
 ## Social feeds (v1.1.0)
@@ -155,6 +160,18 @@ In the Customizer, appearance settings are option settings `advercio_np_appearan
 
 Snapshots (export, backup, preset) contain generator, type, version, created, appearance, design and custom_css. Imports keep only known keys with valid values.
 
+## Article sidebar (v1.2.0)
+
+`sidebar.php` prints the sidebar ad slot, then `dynamic_sidebar( 'sidebar-1' )`. `single.php`, `archive.php` and `index.php` include it only when the area has widgets; Story Studio posts never show it. The theme does not replace widget output with static HTML:
+
+- `assets/css/sidebar.css` styles core widgets and blocks, the theme widgets and the ad slot. Every rule is scoped to `.anp-sidebar`, so the footer widget area is not affected. Customizer settings set the `--anp-sb-*` variables on `.anp-sidebar`.
+- `dynamic_sidebar_before` / `_after` mark when `sidebar-1` is being rendered (`advercio_np_in_sidebar()`). Only then:
+  - `render_block_core/search` adds a placeholder when none is set;
+  - `widget_block_content` (priority 20, after WordPress's autoembed at 8) replaces each YouTube embed `<figure>` that holds an iframe with `card-social-video.php`. The title comes from the iframe or the caption. The date is the feed's date when the channel feed has the same video, otherwise none.
+- `in_widget_form`, `widget_update_callback` and `dynamic_sidebar_params` add the “Show on” field and the `anp-only-desktop` / `anp-only-mobile` wrapper class.
+- `theme.js` binds the inline players (`[data-anp-player]`) on every page and adds `anp-sidebar--tall` when the sidebar is taller than the viewport, which turns sticky off.
+- With Customizer → Sidebar → Sidebar design → Classic (`advercio_np_ap( 'sidebar_style' )`), none of the above runs and the v1.1.1 output is unchanged.
+
 ## Media display modes
 
 | Mode | Where | Rule |
@@ -200,4 +217,5 @@ No undocumented plugin internals are called; the only third-party function used 
   - Every value is sanitised against its schema type. Images must be local attachments; fonts must be .woff or .woff2.
   - Backup actions go through `admin-post.php` with a nonce and a capability check. Imports are limited to 512 KB of JSON and need a confirm step.
   - Custom CSS has tags and script vectors removed. There is no JavaScript field.
+- Sidebar widgets: settings are sanitised in `update()` (choices whitelisted, counts clamped, only YouTube URLs kept, categories verified). Output is escaped, and nothing is shown without real content.
 - No direct SQL. Queries exclude non-published and password-protected posts.

@@ -218,4 +218,39 @@
 			} );
 		}, { passive: true } );
 	}
+
+	/* Inline video players (homepage video section, sidebar video cards). The
+	   player is loaded only when the visitor presses play. */
+	document.querySelectorAll( '[data-anp-player]' ).forEach( function ( player ) {
+		var btn = player.querySelector( 'button[data-anp-play]' );
+		var tpl = player.querySelector( 'template[data-anp-embed]' );
+		if ( ! btn || ! tpl ) {
+			return;
+		}
+		btn.addEventListener( 'click', function () {
+			if ( player.classList.contains( 'is-playing' ) ) {
+				return;
+			}
+			var frag = tpl.content.cloneNode( true );
+			player.classList.add( 'is-playing' );
+			player.appendChild( frag );
+			var media = player.querySelector( 'iframe, video' );
+			if ( media ) {
+				media.setAttribute( 'tabindex', '0' );
+				media.focus();
+			}
+		} );
+	} );
+
+	/* Keep the sidebar sticky only while all of it fits on screen; a taller
+	   sidebar scrolls with the page so no widget becomes unreachable. */
+	var sidebar = document.querySelector( '.anp-sidebar' );
+	if ( sidebar && window.ResizeObserver ) {
+		var fitSidebar = function () {
+			var top = parseFloat( window.getComputedStyle( sidebar ).top ) || 0;
+			sidebar.classList.toggle( 'anp-sidebar--tall', sidebar.offsetHeight + top > window.innerHeight );
+		};
+		new window.ResizeObserver( fitSidebar ).observe( sidebar );
+		window.addEventListener( 'resize', fitSidebar, { passive: true } );
+	}
 }() );

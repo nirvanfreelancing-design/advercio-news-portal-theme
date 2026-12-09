@@ -196,23 +196,4 @@
 		// Expose for debugging/tests without globals leaking state.
 		ticker.anpTimer = timer;
 	} );
-
-	/* Inline video players ------------------------------------------------------ */
-	document.querySelectorAll( '[data-anp-player]' ).forEach( function ( player ) {
-		var btn = player.querySelector( 'button[data-anp-play]' );
-		var tpl = player.querySelector( 'template[data-anp-embed]' );
-		if ( ! btn || ! tpl ) {
-			return;
-		}
-		btn.addEventListener( 'click', function () {
-			var frag = tpl.content.cloneNode( true );
-			player.classList.add( 'is-playing' );
-			player.appendChild( frag );
-			var media = player.querySelector( 'iframe, video' );
-			if ( media ) {
-				media.setAttribute( 'tabindex', '0' );
-				media.focus();
-			}
-		} );
-	} );
 }() );

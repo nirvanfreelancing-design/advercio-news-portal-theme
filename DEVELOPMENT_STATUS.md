@@ -1,6 +1,6 @@
 # Development Status
 
-_Last updated: 2026-12-09 — session 5 (1.2.0 release candidate: appearance & layout customizer)_
+_Last updated: 2026-12-09 — session 6 (1.2.0: article sidebar redesign)_
 
 ## Current phase
 
@@ -8,8 +8,9 @@ _Last updated: 2026-12-09 — session 5 (1.2.0 release candidate: appearance & l
 
 - New modules: `inc/appearance-schema.php` (panels, settings, presets), `inc/appearance.php` (values, sanitising, CSS generation and cache, markup hooks, warnings), `inc/appearance-customizer.php` (+ three control/setting classes) and `inc/appearance-admin.php` (Advercio Theme menu, dashboard, presets, backups, import/export).
 - Small template edits: section subtitle and icon filter, card author, keyed homepage sections, menu icon text, lazy-loading helper, video overlay.
-- Default output is unchanged from 1.1.1. An upgrade from the 1.1.1 ZIP to the 1.2.0 ZIP on a fresh site was tested.
-- The version is 1.2.0 and the ZIP is built locally. Nothing is pushed or published; that waits for the owner's approval.
+- Default output is unchanged from 1.1.1 except for the redesigned sidebar (session 6), which “Classic” turns off. An upgrade from the 1.1.1 ZIP to the 1.2.0 ZIP on a fresh site was tested.
+- **Article sidebar (session 6):** the sidebar was plain WordPress widget output styled by six CSS rules. It now has one editorial widget design (`assets/css/sidebar.css`) for core widgets, blocks, ads and three new theme widgets (Video, News list, Social links). YouTube embeds show as the theme's video card, search gets a Hindi placeholder, and link lists get arrows. Sticky applies only while the sidebar fits on screen, and tablets and phones stack it after the article. Customizer → Sidebar has the new controls, and “Classic” keeps the v1.1.1 look. New module `inc/sidebar.php`.
+- The version is 1.2.0 and the ZIP is built locally. Nothing new is pushed or published; that waits for the owner's approval.
 
 ### 1.1.1
 
@@ -138,8 +139,10 @@ Integration 94/94 · browser 33/33 · admin 6/6 · visual 2/2 · devices 7/7 · 
 
 **1.2.0:**
 
+- The VSK Awadh sidebar screenshot was not available in the development session. The defects were reproduced on staging from its description (search, YouTube video and important-links widgets as on the live site) and checked there, not against the screenshot itself.
+- The live site's actual widget configuration (block or classic widgets, plugin widgets) was not inspected. Plugin widgets get the shared card, heading and list styles; their own inner markup is not restyled.
 - Live preview is tested in Chromium only. The tablet preview is an 820px-wide frame, not a device.
-- New admin and Customizer strings are English in `hi_IN` (846 untranslated in total).
+- New admin and Customizer strings are English in `hi_IN` (909 untranslated in total).
 - Uploaded fonts are not checked for glyph coverage of Hindi text; the Hindi stack is kept as a fallback.
 - Custom CSS is sanitised for known script vectors but can still break the layout; only users with `edit_css` can save it.
 
@@ -193,3 +196,11 @@ Fixed during testing:
   - Horizontal overflow at maximum values on the 390px masthead, 820px dropdown, article page and the 1440px home grid; fixed with guard CSS and capped gaps.
   - PHPCS: one class per file, reserved parameter names.
 - Compared default HTML with 1.1.1 (identical) and tested an upgrade from the 1.1.1 ZIP on a fresh site.
+
+**Session 6 (2026-12-09):** Article sidebar redesign.
+
+- Inspected the sidebar: `sidebar.php` → sidebar ad slot + `dynamic_sidebar( 'sidebar-1' )`; core block widgets; no theme widgets; six CSS rules in `main.css`.
+- Reproduced the reported layout on staging (Search block, YouTube Embed block, Navigation Menu widget) with an offline oEmbed stand-in, and built a full fixture with every widget type (`tests/seed/seed-sidebar.php`).
+- Added `inc/sidebar.php`, `assets/css/sidebar.css` and three widget classes; moved the inline player script to `theme.js`; replaced the sidebar Customizer settings with variable-based controls.
+- Fixed during testing: two-column tablet grid left gaps (now CSS columns); a 9:16 image ad filled the phone screen (capped at 60vh); the Video widget's title lookup now uses the oEmbed player markup.
+- New tests: `tests/integration/sidebar.php` (43) and `tests/e2e/sidebar.test.js` (9). All earlier suites still pass.

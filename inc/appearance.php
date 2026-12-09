@@ -414,7 +414,7 @@ function advercio_np_ap_generate_css( $values = null ) {
 	}
 	if ( $second ) {
 		$head = $english && 'custom' !== $second ? advercio_np_ap_stack_lead( $stack( $english ) ) . ', ' . $stack( $second ) : $stack( $second );
-		advercio_np_ap_add( $buckets, 'all', '.anp-card__title, .anp-slide__title, .anp-section-head__title, .anp-article__title, .anp-brand__title, .anp-widget__title, .entry-content h2, .entry-content h3', 'font-family:' . $head );
+		advercio_np_ap_add( $buckets, 'all', '.anp-card__title, .anp-slide__title, .anp-section-head__title, .anp-article__title, .anp-brand__title, .anp-widget__title, .anp-sidebar .wp-block-heading, .anp-sidebar .wp-block-search__label, .entry-content h2, .entry-content h3', 'font-family:' . $head );
 	}
 	$uses_custom = in_array( 'custom', array( $primary, $hindi, $english, $second ), true );
 	if ( $uses_custom && ! empty( $values['font_file'] ) ) {
