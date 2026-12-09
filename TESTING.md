@@ -25,7 +25,7 @@ composer require aaemnnosttv/wp-sqlite-db                        # SQLite drop-i
 
 `wp-config.php` sets `DB_DIR`, `WP_DEBUG_LOG`, and `WP_HTTP_BLOCK_EXTERNAL` (update checks off). Served with `php -S localhost:8890 router.php` (a 10-line router that maps pretty permalinks to `index.php`). The theme directory is symlinked into `wp-content/themes/`.
 
-**Caveat:** SQLite (via a third-party drop-in) is not MySQL. The full suite was therefore re-run on MariaDB (see “MariaDB run” below). Apache/Nginx and real hosting are still untested. On Windows, LocalWP or XAMPP is the simplest equivalent.
+**Caveat:** SQLite (via a third-party drop-in) is not MySQL. The full suite was therefore re-run on MariaDB, under `php -S` and under Nginx with PHP-FPM (see below). Real hosting is still untested. On Windows, LocalWP or XAMPP is the simplest equivalent.
 
 ### MariaDB run (2026-12-09)
 
@@ -33,30 +33,40 @@ A second copy of WordPress 7.2 with no SQLite drop-in, connected to MariaDB 10.1
 
 | Suite | Result |
 |---|---|
-| Integration (`ANP_BASE_URL=http://localhost:8892`) | 89 / 89 |
+| Integration (`ANP_BASE_URL=http://localhost:8892`) | 89 / 89 (94 / 94 after the i18n tests were added) |
 | Browser | 32 / 32 |
 | Admin | 6 / 6 |
 | Visual geometry | 2 / 2 |
 | `debug.log` (WP_DEBUG on) | empty |
 
+### Nginx + PHP-FPM run (2026-12-09)
+
+The same MariaDB site served by Nginx 1.24 and PHP-FPM 8.3 (Ubuntu packages) with the standard WordPress `try_files $uri $uri/ /index.php?$args` rule and pretty permalinks. Re-seeded, then: integration 94 / 94, browser 32 / 32, admin 6 / 6, visual 2 / 2. `debug.log` and the Nginx error log stayed empty. Apache was not tested.
+
+### Hindi translation (hi_IN)
+
+`languages/hi_IN.po` and `hi_IN.mo` are compiled with `msgfmt --check` (365 entries, 327 translated). The untranslated entries are strings that are already Hindi in the source, plus brand names and URLs. Integration tests `I18N …` check that the `.mo` loads and that plain, plural and context strings translate. The admin screen was also checked in a browser with the site language set to हिन्दी: tabs, labels, help text and the save button all showed in Hindi. A WordPress core Hindi language pack must be installed (Settings → General → Site Language). Without it WordPress will not accept `hi_IN` as the site language.
 ### Lighthouse 12 (headless Chromium, local `php -S`, MariaDB site)
 
 | Page | Form factor | Performance | Accessibility | Best practices | SEO |
 |---|---|---|---|---|---|
-| Homepage | mobile | 86–88 | 93 | 100 | 92 |
-| Homepage | desktop | 100 | 93 | 100 | 92 |
+| Homepage | mobile | 95 | 96 | 100 | 92 |
+| Homepage | desktop | 100 | 96 | 100 | 92 |
 | Single post | mobile | 91 | 97 | 96 | 92 |
 | Single post | desktop | 100 | 93 | 96 | 92 |
 
 The audits that still fail:
 - **SEO, meta description:** the theme deliberately emits none and leaves it to an SEO plugin (see ARCHITECTURE.md).
 - **Best practices, console errors:** Gravatar avatars cannot load because the sandbox has no outbound network. This is not a theme fault.
-- **Accessibility, contrast:** white text on the reference saffron `#ED7015` (the highlighted “वीडियो” menu item, the campaign button, the newsletter button) is 3.03:1. The logo wordmark “Awadh” is also flagged; logos are exempt from WCAG. These are kept to match the reference. A darker accent colour can be set under Appearance → Theme Settings → Design.
-- **Accessibility, target size:** sub-menu toggle buttons and slider dots.
+- **Accessibility, contrast:** white text on the reference saffron `#ED7015` (the highlighted “वीडियो” menu item, the campaign button, the newsletter button) is 3.03:1. The logo wordmark “Awadh” is also flagged; logos are exempt from WCAG. These are kept to match the reference. A darker accent colour can be set under Appearance → News Portal → Design Tokens.
 
 The local server has no compression or HTTP caching, so the performance figures are indicative only.
 
-Fixed after the first Lighthouse run: small saffron text on light backgrounds (campaign tagline, previous/next post label, active mobile tab label) now uses `--anp-saffron-text`, the accent darkened 28% (5.4:1 on white).
+Fixed after the first Lighthouse run:
+- Small saffron text on light backgrounds (campaign tagline, previous/next post label, active mobile tab label) now uses `--anp-saffron-text`, the accent darkened 28% (5.4:1 on white).
+- Slider dots and sub-menu toggles are now at least 24×24px (WCAG 2.5.8), so Lighthouse no longer flags target size. The visible dot size is unchanged.
+
+The homepage figures above are from after these fixes. The single-post figures are from the first run.
 
 ## Commands
 
@@ -93,7 +103,7 @@ Admin tests use `admin` / `admin` (override with `ANP_ADMIN_USER` / `ANP_ADMIN_P
 | PHP lint (all files) | pass |
 | PHPCS WordPress-Extra + PHPCompatibilityWP | **0 errors, 0 warnings** |
 | JS syntax | pass |
-| Integration (`run.php`) | **89 / 89 pass** |
+| Integration (`run.php`) | **94 / 94 pass** |
 | Browser (`browser.test.js`) | **32 / 32 pass** |
 | Admin E2E (`admin.test.js`) | **6 / 6 pass** |
 | Visual reference (`visual.test.js`) | **2 / 2 pass** (desktop 21 geometry checks, mobile 12) |

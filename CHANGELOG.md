@@ -5,7 +5,11 @@
 Release candidate built against the supplied design references
 (`design-references/desktop-homepage.webp`, `design-references/mobile-homepage.webp`).
 
+### Added
+- Hindi (hi_IN) translation of all theme strings, including the admin settings screen: `languages/hi_IN.po` / `.mo`.
+
 ### Accessibility
+- Slider dots and sub-menu toggles have 24×24px tap targets (WCAG 2.5.8).
 - Small saffron text on light backgrounds (campaign tagline, previous/next post label, active mobile tab label) uses the new `--anp-saffron-text` token, the accent darkened 28%, to meet WCAG AA contrast.
 
 ### Changed (reference match)

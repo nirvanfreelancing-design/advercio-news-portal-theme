@@ -1,0 +1,1562 @@
+# Hindi (India) translation of Advercio News Portal Theme.
+# Copyright (C) 2026 Advercio
+# This file is distributed under the GNU General Public License v2 or later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: hi_IN\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Language-Team: Hindi\n"
+"Last-Translator: Advercio\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-09 00:00+0000\n"
+"POT-Creation-Date: 2026-12-09T05:43:55+00:00\n"
+"Project-Id-Version: Advercio News Portal Theme 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/advercio-news-portal-theme\n"
+"X-Domain: advercio-news-portal-theme\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Theme Name of the theme
+#: style.css:2
+#: inc/theme-settings.php:86
+msgid "Advercio News Portal Theme"
+msgstr ""
+
+#. Theme URI of the theme
+#. Author URI of the theme
+#: style.css:3
+#: style.css:5
+msgid "https://advercio.com/"
+msgstr ""
+
+#. Description of the theme
+#: style.css:6
+msgid "Advercio News Portal Theme — Powered by Advercio. A Hindi-first WordPress news portal theme built for VSK Awadh, with a configurable homepage (featured slider, breaking ticker, category shortcuts, category sections, video, gallery, special content and campaign banner), complete article and archive templates, advertisement placements and documented integration points for the Advercio plugin ecosystem."
+msgstr "Advercio News Portal Theme — Powered by Advercio. VSK Awadh के लिए बनी हिंदी-प्रथम वर्डप्रेस समाचार पोर्टल थीम, जिसमें विन्यास-योग्य मुखपृष्ठ (मुख्य समाचार स्लाइडर, ताज़ा ख़बर टिकर, श्रेणी शॉर्टकट, श्रेणी अनुभाग, वीडियो, फोटो गैलरी, विशेष सामग्री और अभियान बैनर), पूर्ण लेख व आर्काइव टेम्पलेट, विज्ञापन स्थान और Advercio प्लगइन इकोसिस्टम के लिए प्रलेखित एकीकरण बिंदु शामिल हैं।"
+
+#. Author of the theme
+#: style.css:4
+msgid "Advercio"
+msgstr ""
+
+#: 404.php:15
+#: inc/template-functions.php:591
+msgid "पृष्ठ नहीं मिला"
+msgstr ""
+
+#: 404.php:16
+msgid "आप जिस पृष्ठ को खोज रहे हैं वह हटाया गया है या उपलब्ध नहीं है।"
+msgstr ""
+
+#: 404.php:18
+#: template-parts/archive/none.php:30
+msgid "मुखपृष्ठ पर जाएं"
+msgstr ""
+
+#: 404.php:24
+#: index.php:21
+#: template-parts/homepage/section-category.php:19
+msgid "ताज़ा ख़बरें"
+msgstr ""
+
+#. translators: %s: comment count.
+#: comments.php:19
+#, php-format
+msgid "%s टिप्पणी"
+msgid_plural "%s टिप्पणियाँ"
+msgstr[0] "%s टिप्पणी"
+msgstr[1] "%s टिप्पणियाँ"
+
+#: front-page.php:46
+msgid "मुख्य समाचार"
+msgstr ""
+
+#: header.php:18
+msgid "सामग्री पर जाएं"
+msgstr ""
+
+#: inc/ads.php:64
+msgid "विज्ञापन"
+msgstr ""
+
+#: inc/ads.php:71
+msgid "Advertisement"
+msgstr "विज्ञापन"
+
+#: inc/enqueue.php:69
+#: template-parts/header/masthead.php:66
+msgid "Open menu"
+msgstr "मेन्यू खोलें"
+
+#: inc/enqueue.php:70
+#: template-parts/navigation/drawer.php:17
+msgid "Close menu"
+msgstr "मेन्यू बंद करें"
+
+#: inc/enqueue.php:71
+msgid "Show submenu"
+msgstr "उप-मेन्यू दिखाएँ"
+
+#: inc/enqueue.php:72
+msgid "Link copied"
+msgstr "लिंक कॉपी हो गया"
+
+#: inc/enqueue.php:85
+msgid "Pause"
+msgstr "रोकें"
+
+#: inc/enqueue.php:86
+#: inc/icons.php:63
+msgid "Play"
+msgstr "चलाएँ"
+
+#. translators: %d: slide number.
+#: inc/enqueue.php:88
+#, php-format
+msgid "Go to slide %d"
+msgstr "स्लाइड %d पर जाएँ"
+
+#: inc/enqueue.php:89
+msgid "Loading video…"
+msgstr "वीडियो लोड हो रहा है…"
+
+#: inc/enqueue.php:178
+#: inc/theme-settings.php:221
+msgid "Choose image"
+msgstr "चित्र चुनें"
+
+#: inc/enqueue.php:179
+msgid "Use this image"
+msgstr "यह चित्र उपयोग करें"
+
+#: inc/enqueue.php:180
+#: inc/theme-settings.php:222
+#: inc/theme-settings.php:305
+msgid "Remove"
+msgstr "हटाएँ"
+
+#: inc/enqueue.php:181
+msgid "Remove this row?"
+msgstr "यह पंक्ति हटाएँ?"
+
+#: inc/enqueue.php:182
+msgid "No posts found"
+msgstr "कोई पोस्ट नहीं मिली"
+
+#: inc/enqueue.php:183
+msgid "Maximum number of rows reached."
+msgstr "पंक्तियों की अधिकतम संख्या पूरी हो गई।"
+
+#: inc/icons.php:26
+msgid "Flag (Nation)"
+msgstr "ध्वज (राष्ट्र)"
+
+#: inc/icons.php:27
+msgid "People (Society)"
+msgstr "लोग (समाज)"
+
+#: inc/icons.php:28
+msgid "Lamp (Culture)"
+msgstr "दीपक (संस्कृति)"
+
+#: inc/icons.php:29
+msgid "Book (Education)"
+msgstr "पुस्तक (शिक्षा)"
+
+#: inc/icons.php:30
+msgid "Temple (Religion)"
+msgstr "मंदिर (धर्म)"
+
+#: inc/icons.php:31
+msgid "Map pin (State)"
+msgstr "मानचित्र पिन (प्रदेश)"
+
+#: inc/icons.php:32
+msgid "Bulb (Opinion)"
+msgstr "बल्ब (विचार)"
+
+#: inc/icons.php:33
+msgid "Star (Special)"
+msgstr "तारा (विशेष)"
+
+#: inc/icons.php:34
+msgid "Microphone (Media)"
+msgstr "माइक्रोफ़ोन (मीडिया)"
+
+#: inc/icons.php:35
+msgid "Video"
+msgstr "वीडियो"
+
+#: inc/icons.php:36
+msgid "Camera (Gallery)"
+msgstr "कैमरा (गैलरी)"
+
+#: inc/icons.php:37
+msgid "Newspaper"
+msgstr "समाचार पत्र"
+
+#: inc/icons.php:38
+msgid "Heart (Service)"
+msgstr "हृदय (सेवा)"
+
+#: inc/icons.php:39
+msgid "Leaf (Environment)"
+msgstr "पत्ती (पर्यावरण)"
+
+#: inc/icons.php:40
+msgid "Globe (World)"
+msgstr "ग्लोब (विश्व)"
+
+#: inc/icons.php:41
+msgid "Calendar (Events)"
+msgstr "कैलेंडर (कार्यक्रम)"
+
+#: inc/icons.php:43
+msgid "Flag, solid (Nation)"
+msgstr "ध्वज, ठोस (राष्ट्र)"
+
+#: inc/icons.php:44
+msgid "People, solid (Society)"
+msgstr "लोग, ठोस (समाज)"
+
+#: inc/icons.php:45
+msgid "Temple, solid (Culture)"
+msgstr "मंदिर, ठोस (संस्कृति)"
+
+#: inc/icons.php:46
+msgid "Graduation cap (Education)"
+msgstr "दीक्षांत टोपी (शिक्षा)"
+
+#: inc/icons.php:47
+msgid "Om (Religion)"
+msgstr "ॐ (धर्म)"
+
+#: inc/icons.php:48
+msgid "State map, solid (State)"
+msgstr "प्रदेश मानचित्र, ठोस (प्रदेश)"
+
+#: inc/icons.php:49
+msgid "Open book, solid (Opinion)"
+msgstr "खुली पुस्तक, ठोस (विचार)"
+
+#: inc/icons.php:50
+msgid "Picture, solid (Gallery / Special)"
+msgstr "चित्र, ठोस (गैलरी / विशेष)"
+
+#: inc/icons.php:51
+msgid "Play button, solid (Video)"
+msgstr "प्ले बटन, ठोस (वीडियो)"
+
+#: inc/icons.php:52
+msgid "Home, solid"
+msgstr "होम, ठोस"
+
+#: inc/icons.php:53
+msgid "Video, solid"
+msgstr "वीडियो, ठोस"
+
+#: inc/icons.php:54
+msgid "Picture (Gallery)"
+msgstr "चित्र (गैलरी)"
+
+#: inc/icons.php:55
+msgid "Play button (Video)"
+msgstr "प्ले बटन (वीडियो)"
+
+#: inc/icons.php:56
+#: inc/template-functions.php:519
+msgid "RSS feed"
+msgstr "RSS फ़ीड"
+
+#: inc/icons.php:58
+msgid "Home"
+msgstr "होम"
+
+#: inc/icons.php:59
+msgid "Bell (Updates)"
+msgstr "घंटी (अपडेट)"
+
+#: inc/icons.php:60
+#: searchform.php:11
+#: searchform.php:18
+#: template-parts/header/masthead.php:61
+msgid "Search"
+msgstr "खोजें"
+
+#: inc/icons.php:61
+#: template-parts/navigation/drawer.php:12
+msgid "Menu"
+msgstr "मेन्यू"
+
+#: inc/icons.php:62
+msgid "Close"
+msgstr "बंद करें"
+
+#: inc/icons.php:64
+msgid "Previous"
+msgstr "पिछला"
+
+#: inc/icons.php:65
+msgid "Next"
+msgstr "अगला"
+
+#: inc/icons.php:66
+msgid "Expand"
+msgstr "विस्तार करें"
+
+#: inc/icons.php:67
+msgid "Clock"
+msgstr "घड़ी"
+
+#: inc/icons.php:68
+msgid "Views"
+msgstr "व्यूज़"
+
+#: inc/icons.php:69
+msgid "User"
+msgstr "उपयोगकर्ता"
+
+#: inc/icons.php:70
+#: inc/settings-schema.php:289
+msgid "Phone"
+msgstr "फ़ोन"
+
+#: inc/icons.php:71
+#: inc/settings-schema.php:290
+msgid "Email"
+msgstr "ईमेल"
+
+#: inc/icons.php:72
+msgid "Link"
+msgstr "लिंक"
+
+#: inc/icons.php:73
+msgid "Arrow"
+msgstr "तीर"
+
+#: inc/icons.php:214
+msgid "— No icon —"
+msgstr "— कोई आइकन नहीं —"
+
+#. translators: %s: menu item title.
+#: inc/navigation.php:28
+#, php-format
+msgid "%s submenu"
+msgstr "%s उप-मेन्यू"
+
+#: inc/navigation.php:147
+#: inc/template-functions.php:557
+msgid "होम"
+msgstr ""
+
+#: inc/post-meta.php:21
+msgid "Show in homepage featured slider"
+msgstr "मुखपृष्ठ के मुख्य समाचार स्लाइडर में दिखाएँ"
+
+#: inc/post-meta.php:22
+msgid "Slider priority (1 = first)"
+msgstr "स्लाइडर प्राथमिकता (1 = पहला)"
+
+#: inc/post-meta.php:23
+msgid "Show in breaking-news ticker"
+msgstr "ताज़ा ख़बर टिकर में दिखाएँ"
+
+#: inc/post-meta.php:24
+msgid "Subtitle / standfirst"
+msgstr "उपशीर्षक / सार"
+
+#: inc/post-meta.php:25
+msgid "Video URL (YouTube, Vimeo, or .mp4)"
+msgstr "वीडियो URL (YouTube, Vimeo या .mp4)"
+
+#: inc/post-meta.php:26
+msgid "Video duration (e.g. 4:35)"
+msgstr "वीडियो अवधि (जैसे 4:35)"
+
+#: inc/post-meta.php:83
+msgid "Homepage & article options"
+msgstr "मुखपृष्ठ व लेख विकल्प"
+
+#: inc/post-meta.php:128
+msgid "Flags only apply when the matching homepage source is set to “Posts flagged in the editor” (Appearance → News Portal)."
+msgstr "ये चिह्न तभी लागू होते हैं जब संबंधित मुखपृष्ठ स्रोत “संपादक में चिह्नित पोस्ट” पर सेट हो (रूप-रंग → न्यूज़ पोर्टल)।"
+
+#: inc/settings-schema.php:23
+msgid "Featured news slider"
+msgstr "मुख्य समाचार स्लाइडर"
+
+#: inc/settings-schema.php:24
+msgid "Category shortcuts"
+msgstr "श्रेणी शॉर्टकट"
+
+#: inc/settings-schema.php:25
+msgid "Category news block"
+msgstr "श्रेणी समाचार खंड"
+
+#: inc/settings-schema.php:26
+msgid "Latest news list"
+msgstr "ताज़ा समाचार सूची"
+
+#: inc/settings-schema.php:27
+msgid "Video section"
+msgstr "वीडियो अनुभाग"
+
+#: inc/settings-schema.php:28
+msgid "Special content"
+msgstr "विशेष सामग्री"
+
+#: inc/settings-schema.php:29
+msgid "Photo gallery"
+msgstr "फोटो गैलरी"
+
+#: inc/settings-schema.php:30
+msgid "Campaign banner"
+msgstr "अभियान बैनर"
+
+#: inc/settings-schema.php:31
+msgid "Advertisement (between sections)"
+msgstr "विज्ञापन (अनुभागों के बीच)"
+
+#: inc/settings-schema.php:45
+msgid "Posts flagged in the editor"
+msgstr "संपादक में चिह्नित पोस्ट"
+
+#: inc/settings-schema.php:47
+msgid "Manually selected posts (in order)"
+msgstr "हाथ से चुनी गई पोस्ट (क्रम में)"
+
+#: inc/settings-schema.php:48
+msgid "Latest from a category"
+msgstr "किसी श्रेणी की नवीनतम"
+
+#: inc/settings-schema.php:49
+msgid "Sticky posts"
+msgstr "स्टिकी पोस्ट"
+
+#: inc/settings-schema.php:50
+msgid "Latest posts"
+msgstr "नवीनतम पोस्ट"
+
+#: inc/settings-schema.php:68
+#: inc/settings-schema.php:163
+#: inc/settings-schema.php:181
+msgid "Enabled"
+msgstr "सक्रिय"
+
+#: inc/settings-schema.php:71
+msgid "Show on"
+msgstr "कहाँ दिखाएँ"
+
+#: inc/settings-schema.php:74
+msgid "All devices"
+msgstr "सभी डिवाइस"
+
+#: inc/settings-schema.php:75
+msgid "Desktop only"
+msgstr "केवल डेस्कटॉप"
+
+#: inc/settings-schema.php:76
+msgid "Mobile only"
+msgstr "केवल मोबाइल"
+
+#: inc/settings-schema.php:79
+msgid "Show “Advertisement” label"
+msgstr "“विज्ञापन” लेबल दिखाएँ"
+
+#: inc/settings-schema.php:80
+msgid "Ad code / HTML"
+msgstr "विज्ञापन कोड / HTML"
+
+#: inc/settings-schema.php:80
+msgid "Scripts are only kept for users with the unfiltered_html capability; otherwise the code is filtered to safe HTML."
+msgstr "स्क्रिप्ट केवल unfiltered_html क्षमता वाले उपयोगकर्ताओं के लिए रखी जाती हैं; अन्यथा कोड को सुरक्षित HTML में फ़िल्टर कर दिया जाता है।"
+
+#: inc/settings-schema.php:85
+msgid "General & Header"
+msgstr "सामान्य व हेडर"
+
+#: inc/settings-schema.php:87
+msgid "Branding title"
+msgstr "ब्रांडिंग शीर्षक"
+
+#: inc/settings-schema.php:87
+msgid "Shown beside the logo. Leave empty to use the site title."
+msgstr "लोगो के पास दिखता है। साइट शीर्षक उपयोग करने के लिए खाली छोड़ें।"
+
+#: inc/settings-schema.php:88
+msgid "Branding tagline"
+msgstr "ब्रांडिंग टैगलाइन"
+
+#: inc/settings-schema.php:89
+msgid "Text logo — first line"
+msgstr "टेक्स्ट लोगो — पहली पंक्ति"
+
+#: inc/settings-schema.php:89
+msgid "Shown as a text wordmark only when no custom logo image is set (Appearance → Customize → Site Identity). Leave both lines empty to show no wordmark."
+msgstr "टेक्स्ट वर्डमार्क केवल तभी दिखता है जब कोई कस्टम लोगो चित्र सेट न हो (रूप-रंग → कस्टमाइज़ → साइट पहचान)। वर्डमार्क न दिखाने के लिए दोनों पंक्तियाँ खाली छोड़ें।"
+
+#: inc/settings-schema.php:90
+msgid "Text logo — second line"
+msgstr "टेक्स्ट लोगो — दूसरी पंक्ति"
+
+#: inc/settings-schema.php:91
+msgid "Show heritage skyline decoration"
+msgstr "विरासत स्काईलाइन सजावट दिखाएँ"
+
+#: inc/settings-schema.php:92
+msgid "Custom skyline image"
+msgstr "कस्टम स्काईलाइन चित्र"
+
+#: inc/settings-schema.php:92
+msgid "Optional. Transparent PNG/SVG/WebP replaces the built-in skyline graphic."
+msgstr "वैकल्पिक। पारदर्शी PNG/SVG/WebP अंतर्निहित स्काईलाइन ग्राफ़िक की जगह लेता है।"
+
+#: inc/settings-schema.php:93
+msgid "Show top information bar"
+msgstr "शीर्ष सूचना पट्टी दिखाएँ"
+
+#: inc/settings-schema.php:94
+msgid "Show current date in top bar"
+msgstr "शीर्ष पट्टी में आज की तिथि दिखाएँ"
+
+#: inc/settings-schema.php:95
+msgid "Panchang / Vikram Samvat text"
+msgstr "पंचांग / विक्रम संवत पाठ"
+
+#: inc/settings-schema.php:95
+msgid "Optional, entered by the editor (e.g. from a verified Panchang). Leave empty to hide. The theme never generates Panchang data itself; developers may supply it via the advercio_np_panchang_text filter."
+msgstr "वैकल्पिक, संपादक द्वारा दर्ज (जैसे किसी प्रामाणिक पंचांग से)। छिपाने के लिए खाली छोड़ें। थीम स्वयं कभी पंचांग जानकारी नहीं बनाती; डेवलपर इसे advercio_np_panchang_text फ़िल्टर से दे सकते हैं।"
+
+#: inc/settings-schema.php:96
+msgid "Show search control"
+msgstr "खोज नियंत्रण दिखाएँ"
+
+#: inc/settings-schema.php:97
+msgid "Show dates in Hindi"
+msgstr "तिथियाँ हिंदी में दिखाएँ"
+
+#: inc/settings-schema.php:97
+msgid "Uses Hindi month and weekday names even if the site language is English."
+msgstr "साइट की भाषा अंग्रेज़ी होने पर भी हिंदी महीने और वार के नाम उपयोग करता है।"
+
+#: inc/settings-schema.php:98
+msgid "Use Devanagari digits in dates"
+msgstr "तिथियों में देवनागरी अंक उपयोग करें"
+
+#: inc/settings-schema.php:101
+msgid "View count source"
+msgstr "व्यू संख्या का स्रोत"
+
+#: inc/settings-schema.php:104
+msgid "None — do not show view counts"
+msgstr "कोई नहीं — व्यू संख्या न दिखाएँ"
+
+#: inc/settings-schema.php:105
+msgid "Post Views Counter plugin"
+msgstr "Post Views Counter प्लगइन"
+
+#: inc/settings-schema.php:106
+msgid "Custom provider (advercio_np_post_views filter)"
+msgstr "कस्टम प्रदाता (advercio_np_post_views फ़िल्टर)"
+
+#: inc/settings-schema.php:108
+msgid "View counts are only displayed when a genuine counter is configured and returns a value."
+msgstr "व्यू संख्या तभी दिखती है जब कोई वास्तविक काउंटर विन्यस्त हो और मान लौटाए।"
+
+#: inc/settings-schema.php:110
+msgid "Avoid repeating the same story across homepage sections"
+msgstr "मुखपृष्ठ के अनुभागों में एक ही ख़बर दोहराने से बचें"
+
+#: inc/settings-schema.php:111
+msgid "Homepage query cache (minutes)"
+msgstr "मुखपृष्ठ क्वेरी कैश (मिनट)"
+
+#: inc/settings-schema.php:111
+msgid "0 disables caching. The cache is cleared automatically whenever posts, categories or these settings change."
+msgstr "0 से कैशिंग बंद होती है। पोस्ट, श्रेणियाँ या ये सेटिंग बदलने पर कैश अपने-आप साफ़ हो जाता है।"
+
+#: inc/settings-schema.php:115
+msgid "Breaking News"
+msgstr "ताज़ा ख़बर"
+
+#: inc/settings-schema.php:117
+msgid "Show breaking-news ticker"
+msgstr "ताज़ा ख़बर टिकर दिखाएँ"
+
+#: inc/settings-schema.php:118
+msgid "Ticker label"
+msgstr "टिकर लेबल"
+
+#: inc/settings-schema.php:119
+msgid "Headline source"
+msgstr "शीर्षकों का स्रोत"
+
+#: inc/settings-schema.php:120
+#: inc/settings-schema.php:132
+msgid "Category (for “category” source)"
+msgstr "श्रेणी (“श्रेणी” स्रोत के लिए)"
+
+#: inc/settings-schema.php:121
+#: inc/settings-schema.php:133
+msgid "Selected posts (for “manual” source)"
+msgstr "चुनी गई पोस्ट (“हाथ से चुनी” स्रोत के लिए)"
+
+#: inc/settings-schema.php:122
+msgid "Number of headlines"
+msgstr "शीर्षकों की संख्या"
+
+#: inc/settings-schema.php:123
+msgid "Only headlines from the last N days (0 = no limit)"
+msgstr "केवल पिछले N दिनों के शीर्षक (0 = कोई सीमा नहीं)"
+
+#: inc/settings-schema.php:124
+msgid "Seconds per headline"
+msgstr "प्रति शीर्षक सेकंड"
+
+#: inc/settings-schema.php:125
+msgid "Show previous / next controls (a pause control is always included for accessibility)"
+msgstr "पिछला / अगला नियंत्रण दिखाएँ (सुगम्यता के लिए रोकने का नियंत्रण हमेशा रहता है)"
+
+#: inc/settings-schema.php:129
+msgid "Featured Slider"
+msgstr "मुख्य समाचार स्लाइडर"
+
+#: inc/settings-schema.php:131
+msgid "Slide source"
+msgstr "स्लाइड का स्रोत"
+
+#: inc/settings-schema.php:131
+msgid "“Posts flagged in the editor” uses the “Show in featured slider” box on each post. If no source returns posts, the slider falls back to the latest posts with a featured image."
+msgstr "“संपादक में चिह्नित पोस्ट” हर पोस्ट के “मुख्य समाचार स्लाइडर में दिखाएँ” बॉक्स का उपयोग करता है। यदि किसी स्रोत से पोस्ट न मिलें, तो स्लाइडर फ़ीचर्ड चित्र वाली नवीनतम पोस्ट दिखाता है।"
+
+#: inc/settings-schema.php:134
+msgid "Number of slides"
+msgstr "स्लाइडों की संख्या"
+
+#: inc/settings-schema.php:135
+msgid "Supporting stories beside the slider"
+msgstr "स्लाइडर के पास सहायक ख़बरें"
+
+#: inc/settings-schema.php:136
+msgid "Supporting stories source"
+msgstr "सहायक ख़बरों का स्रोत"
+
+#: inc/settings-schema.php:137
+msgid "Supporting stories category"
+msgstr "सहायक ख़बरों की श्रेणी"
+
+#: inc/settings-schema.php:138
+msgid "Selected supporting posts"
+msgstr "चुनी गई सहायक पोस्ट"
+
+#: inc/settings-schema.php:141
+msgid "Slide order"
+msgstr "स्लाइड क्रम"
+
+#: inc/settings-schema.php:144
+msgid "Editor priority, then newest"
+msgstr "संपादक प्राथमिकता, फिर नवीनतम"
+
+#: inc/settings-schema.php:145
+msgid "Newest first"
+msgstr "नवीनतम पहले"
+
+#: inc/settings-schema.php:146
+msgid "Recently updated first"
+msgstr "हाल में अपडेट पहले"
+
+#: inc/settings-schema.php:148
+msgid "Manual selections always keep the order entered."
+msgstr "हाथ से चुनी गई पोस्ट हमेशा दर्ज किए गए क्रम में रहती हैं।"
+
+#: inc/settings-schema.php:150
+msgid "Autoplay slides"
+msgstr "स्लाइड अपने-आप चलाएँ"
+
+#: inc/settings-schema.php:151
+msgid "Seconds per slide"
+msgstr "प्रति स्लाइड सेकंड"
+
+#: inc/settings-schema.php:152
+msgid "Show excerpt on main slide"
+msgstr "मुख्य स्लाइड पर सार दिखाएँ"
+
+#: inc/settings-schema.php:156
+msgid "Category Shortcuts"
+msgstr "श्रेणी शॉर्टकट"
+
+#: inc/settings-schema.php:160
+msgid "Shortcuts (drag to reorder)"
+msgstr "शॉर्टकट (क्रम बदलने के लिए खींचें)"
+
+#: inc/settings-schema.php:164
+#: inc/settings-schema.php:184
+msgid "Category"
+msgstr "श्रेणी"
+
+#: inc/settings-schema.php:165
+msgid "Label (empty = category name)"
+msgstr "लेबल (खाली = श्रेणी का नाम)"
+
+#: inc/settings-schema.php:166
+#: inc/settings-schema.php:329
+msgid "Icon"
+msgstr "आइकन"
+
+#: inc/settings-schema.php:167
+msgid "Custom link (optional)"
+msgstr "कस्टम लिंक (वैकल्पिक)"
+
+#: inc/settings-schema.php:173
+msgid "Homepage Layout"
+msgstr "मुखपृष्ठ लेआउट"
+
+#: inc/settings-schema.php:174
+msgid "Add, remove and drag sections to control the homepage order. Consecutive category, latest, video, special and banner sections that are not full width sit side by side on desktop (24-column grid: quarter = 6, narrow third = 7, third = 8, wide third = 9, half = 12, two thirds = 16)."
+msgstr "मुखपृष्ठ का क्रम तय करने के लिए अनुभाग जोड़ें, हटाएँ और खींचें। लगातार आने वाले श्रेणी, नवीनतम, वीडियो, विशेष और बैनर अनुभाग जो पूर्ण चौड़ाई के नहीं हैं, डेस्कटॉप पर साथ-साथ दिखते हैं (24-कॉलम ग्रिड: एक-चौथाई = 6, संकरा तिहाई = 7, एक-तिहाई = 8, चौड़ा तिहाई = 9, आधा = 12, दो-तिहाई = 16)।"
+
+#: inc/settings-schema.php:178
+msgid "Sections"
+msgstr "अनुभाग"
+
+#: inc/settings-schema.php:182
+msgid "Section type"
+msgstr "अनुभाग का प्रकार"
+
+#: inc/settings-schema.php:183
+msgid "Heading (empty = category name / default)"
+msgstr "शीर्षक (खाली = श्रेणी का नाम / डिफ़ॉल्ट)"
+
+#: inc/settings-schema.php:187
+msgid "Posts"
+msgstr "पोस्ट"
+
+#: inc/settings-schema.php:190
+msgid "Latest from category"
+msgstr "श्रेणी की नवीनतम"
+
+#: inc/settings-schema.php:191
+msgid "Manually selected"
+msgstr "हाथ से चुनी गई"
+
+#: inc/settings-schema.php:194
+msgid "Selected posts"
+msgstr "चुनी गई पोस्ट"
+
+#: inc/settings-schema.php:195
+msgid "Heading icon"
+msgstr "शीर्षक आइकन"
+
+#: inc/settings-schema.php:196
+msgid "Number of posts"
+msgstr "पोस्टों की संख्या"
+
+#: inc/settings-schema.php:199
+msgid "Layout"
+msgstr "लेआउट"
+
+#: inc/settings-schema.php:202
+msgid "Lead story + bullet headlines (mobile: thumbnail rows)"
+msgstr "मुख्य ख़बर + बुलेट शीर्षक (मोबाइल: थंबनेल पंक्तियाँ)"
+
+#: inc/settings-schema.php:203
+msgid "Lead story + headline list"
+msgstr "मुख्य ख़बर + शीर्षक सूची"
+
+#: inc/settings-schema.php:204
+msgid "Lead story + thumbnail grid"
+msgstr "मुख्य ख़बर + थंबनेल ग्रिड"
+
+#: inc/settings-schema.php:205
+msgid "Thumbnail grid"
+msgstr "थंबनेल ग्रिड"
+
+#: inc/settings-schema.php:206
+msgid "Thumbnail list"
+msgstr "थंबनेल सूची"
+
+#: inc/settings-schema.php:211
+msgid "Desktop width"
+msgstr "डेस्कटॉप चौड़ाई"
+
+#: inc/settings-schema.php:214
+msgid "Full width"
+msgstr "पूर्ण चौड़ाई"
+
+#: inc/settings-schema.php:215
+msgid "Two thirds"
+msgstr "दो-तिहाई"
+
+#: inc/settings-schema.php:216
+msgid "Half"
+msgstr "आधा"
+
+#: inc/settings-schema.php:217
+msgid "Wide third (9/24)"
+msgstr "चौड़ा तिहाई (9/24)"
+
+#: inc/settings-schema.php:218
+msgid "One third"
+msgstr "एक-तिहाई"
+
+#: inc/settings-schema.php:219
+msgid "Narrow third (7/24)"
+msgstr "संकरा तिहाई (7/24)"
+
+#: inc/settings-schema.php:220
+msgid "One quarter"
+msgstr "एक-चौथाई"
+
+#: inc/settings-schema.php:223
+msgid "Excerpt on lead story"
+msgstr "मुख्य ख़बर पर सार"
+
+#: inc/settings-schema.php:226
+msgid "Background"
+msgstr "पृष्ठभूमि"
+
+#: inc/settings-schema.php:229
+msgid "Default"
+msgstr "डिफ़ॉल्ट"
+
+#: inc/settings-schema.php:230
+msgid "Light grey band"
+msgstr "हल्की धूसर पट्टी"
+
+#: inc/settings-schema.php:231
+msgid "Navy band"
+msgstr "नेवी पट्टी"
+
+#: inc/settings-schema.php:234
+msgid "“More” link text (empty = default)"
+msgstr "“और” लिंक का पाठ (खाली = डिफ़ॉल्ट)"
+
+#: inc/settings-schema.php:240
+msgid "Video, Gallery & Special"
+msgstr "वीडियो, गैलरी व विशेष"
+
+#: inc/settings-schema.php:242
+msgid "Video section heading"
+msgstr "वीडियो अनुभाग शीर्षक"
+
+#: inc/settings-schema.php:243
+msgid "Video posts source"
+msgstr "वीडियो पोस्ट का स्रोत"
+
+#: inc/settings-schema.php:243
+msgid "Posts that have a video (video URL or video format)"
+msgstr "वीडियो वाली पोस्ट (वीडियो URL या वीडियो फ़ॉर्मेट)"
+
+#: inc/settings-schema.php:244
+#: inc/settings-schema.php:336
+msgid "Video category"
+msgstr "वीडियो श्रेणी"
+
+#: inc/settings-schema.php:244
+msgid "Also used for the “View all” link and the mobile “Videos” tab."
+msgstr "“सभी देखें” लिंक और मोबाइल “वीडियो” टैब के लिए भी उपयोग होती है।"
+
+#: inc/settings-schema.php:245
+msgid "Selected video posts"
+msgstr "चुनी गई वीडियो पोस्ट"
+
+#: inc/settings-schema.php:246
+msgid "Number of videos"
+msgstr "वीडियो की संख्या"
+
+#: inc/settings-schema.php:249
+msgid "Play button action"
+msgstr "प्ले बटन की क्रिया"
+
+#: inc/settings-schema.php:252
+msgid "Play inline on the homepage"
+msgstr "मुखपृष्ठ पर ही चलाएँ"
+
+#: inc/settings-schema.php:253
+msgid "Open the video article"
+msgstr "वीडियो लेख खोलें"
+
+#: inc/settings-schema.php:256
+msgid "Gallery section heading"
+msgstr "गैलरी अनुभाग शीर्षक"
+
+#: inc/settings-schema.php:257
+msgid "Gallery posts source"
+msgstr "गैलरी पोस्ट का स्रोत"
+
+#: inc/settings-schema.php:257
+msgid "Posts with gallery / image format"
+msgstr "गैलरी / चित्र फ़ॉर्मेट वाली पोस्ट"
+
+#: inc/settings-schema.php:258
+#: inc/settings-schema.php:337
+msgid "Gallery category"
+msgstr "गैलरी श्रेणी"
+
+#: inc/settings-schema.php:259
+msgid "Selected gallery posts"
+msgstr "चुनी गई गैलरी पोस्ट"
+
+#: inc/settings-schema.php:260
+msgid "Number of gallery items"
+msgstr "गैलरी आइटमों की संख्या"
+
+#: inc/settings-schema.php:261
+msgid "Special section heading"
+msgstr "विशेष अनुभाग शीर्षक"
+
+#: inc/settings-schema.php:262
+msgid "Special posts source"
+msgstr "विशेष पोस्ट का स्रोत"
+
+#: inc/settings-schema.php:263
+#: inc/settings-schema.php:338
+msgid "Special category"
+msgstr "विशेष श्रेणी"
+
+#: inc/settings-schema.php:264
+msgid "Selected special posts"
+msgstr "चुनी गई विशेष पोस्ट"
+
+#: inc/settings-schema.php:265
+msgid "Number of special items"
+msgstr "विशेष आइटमों की संख्या"
+
+#: inc/settings-schema.php:269
+msgid "Campaign Banner"
+msgstr "अभियान बैनर"
+
+#: inc/settings-schema.php:271
+msgid "Show campaign banner"
+msgstr "अभियान बैनर दिखाएँ"
+
+#: inc/settings-schema.php:272
+msgid "Desktop image"
+msgstr "डेस्कटॉप चित्र"
+
+#: inc/settings-schema.php:273
+msgid "Mobile image (optional)"
+msgstr "मोबाइल चित्र (वैकल्पिक)"
+
+#: inc/settings-schema.php:274
+msgid "Headline"
+msgstr "शीर्षक"
+
+#: inc/settings-schema.php:275
+msgid "Sub-heading / description"
+msgstr "उपशीर्षक / विवरण"
+
+#: inc/settings-schema.php:275
+msgid "Second line, e.g. a date range."
+msgstr "दूसरी पंक्ति, जैसे तिथि-सीमा।"
+
+#: inc/settings-schema.php:276
+msgid "Tagline (accent colour)"
+msgstr "टैगलाइन (एक्सेंट रंग)"
+
+#: inc/settings-schema.php:277
+msgid "Show flag decoration on the text banner"
+msgstr "टेक्स्ट बैनर पर ध्वज सजावट दिखाएँ"
+
+#: inc/settings-schema.php:278
+msgid "Button text"
+msgstr "बटन का पाठ"
+
+#: inc/settings-schema.php:279
+msgid "Destination URL"
+msgstr "गंतव्य URL"
+
+#: inc/settings-schema.php:280
+msgid "Open in new tab"
+msgstr "नए टैब में खोलें"
+
+#: inc/settings-schema.php:284
+msgid "Footer & Contact"
+msgstr "फ़ुटर व संपर्क"
+
+#: inc/settings-schema.php:286
+msgid "Footer logo (empty = header logo)"
+msgstr "फ़ुटर लोगो (खाली = हेडर लोगो)"
+
+#: inc/settings-schema.php:287
+msgid "About text"
+msgstr "परिचय पाठ"
+
+#: inc/settings-schema.php:288
+msgid "Address"
+msgstr "पता"
+
+#: inc/settings-schema.php:291
+msgid "Quick links heading"
+msgstr "त्वरित लिंक शीर्षक"
+
+#: inc/settings-schema.php:292
+msgid "Important links heading"
+msgstr "महत्वपूर्ण लिंक शीर्षक"
+
+#: inc/settings-schema.php:293
+msgid "Contact heading"
+msgstr "संपर्क शीर्षक"
+
+#: inc/settings-schema.php:294
+msgid "Social links heading"
+msgstr "सोशल लिंक शीर्षक"
+
+#: inc/settings-schema.php:295
+msgid "Show RSS feed icon with social links"
+msgstr "सोशल लिंक के साथ RSS फ़ीड आइकन दिखाएँ"
+
+#: inc/settings-schema.php:296
+msgid "Show newsletter form"
+msgstr "न्यूज़लेटर फ़ॉर्म दिखाएँ"
+
+#: inc/settings-schema.php:297
+msgid "Newsletter heading"
+msgstr "न्यूज़लेटर शीर्षक"
+
+#: inc/settings-schema.php:298
+msgid "Newsletter form shortcode"
+msgstr "न्यूज़लेटर फ़ॉर्म शॉर्टकोड"
+
+#: inc/settings-schema.php:298
+msgid "Shortcode from your newsletter / forms plugin, e.g. [mc4wp_form]. Takes priority over the action URL."
+msgstr "आपके न्यूज़लेटर / फ़ॉर्म प्लगइन का शॉर्टकोड, जैसे [mc4wp_form]। यह एक्शन URL से ऊपर प्राथमिकता लेता है।"
+
+#: inc/settings-schema.php:299
+msgid "Newsletter form action URL"
+msgstr "न्यूज़लेटर फ़ॉर्म एक्शन URL"
+
+#: inc/settings-schema.php:299
+msgid "Used for a simple email form that posts to an external provider."
+msgstr "किसी बाहरी प्रदाता को भेजने वाले साधारण ईमेल फ़ॉर्म के लिए।"
+
+#: inc/settings-schema.php:300
+msgid "Copyright text"
+msgstr "कॉपीराइट पाठ"
+
+#: inc/settings-schema.php:300
+msgid "Use {year} for the current year. Empty = “© {year} Site name”."
+msgstr "वर्तमान वर्ष के लिए {year} लिखें। खाली = “© {year} साइट का नाम”।"
+
+#: inc/settings-schema.php:301
+msgid "Show “Powered by Advercio”"
+msgstr "“Powered by Advercio” दिखाएँ"
+
+#: inc/settings-schema.php:305
+msgid "Social Media"
+msgstr "सोशल मीडिया"
+
+#: inc/settings-schema.php:315
+msgid "Show share buttons on articles"
+msgstr "लेखों पर शेयर बटन दिखाएँ"
+
+#: inc/settings-schema.php:319
+msgid "Mobile Navigation"
+msgstr "मोबाइल नेविगेशन"
+
+#: inc/settings-schema.php:321
+msgid "Show fixed bottom navigation on mobile"
+msgstr "मोबाइल पर नीचे स्थिर नेविगेशन दिखाएँ"
+
+#: inc/settings-schema.php:324
+msgid "Bottom navigation items (max 5)"
+msgstr "निचले नेविगेशन के आइटम (अधिकतम 5)"
+
+#: inc/settings-schema.php:328
+msgid "Label"
+msgstr "लेबल"
+
+#: inc/settings-schema.php:332
+msgid "Destination"
+msgstr "गंतव्य"
+
+#: inc/settings-schema.php:335
+msgid "Homepage"
+msgstr "मुखपृष्ठ"
+
+#: inc/settings-schema.php:339
+msgid "Latest updates (posts page)"
+msgstr "ताज़ा अपडेट (पोस्ट पृष्ठ)"
+
+#: inc/settings-schema.php:340
+#: inc/settings-schema.php:343
+msgid "Custom URL"
+msgstr "कस्टम URL"
+
+#: inc/settings-schema.php:349
+msgid "Advertisements"
+msgstr "विज्ञापन"
+
+#: inc/settings-schema.php:350
+msgid "Each placement renders only in its own location. Leave disabled or empty to render nothing (no empty boxes)."
+msgstr "हर स्थान केवल अपनी जगह पर दिखता है। कुछ न दिखाने के लिए निष्क्रिय या खाली छोड़ें (कोई खाली बॉक्स नहीं)।"
+
+#: inc/settings-schema.php:352
+msgid "Header (beside branding)"
+msgstr "हेडर (ब्रांडिंग के पास)"
+
+#: inc/settings-schema.php:353
+msgid "Homepage top (below ticker)"
+msgstr "मुखपृष्ठ ऊपर (टिकर के नीचे)"
+
+#: inc/settings-schema.php:354
+msgid "Homepage between sections (add “Advertisement” sections in Homepage Layout)"
+msgstr "मुखपृष्ठ अनुभागों के बीच (मुखपृष्ठ लेआउट में “विज्ञापन” अनुभाग जोड़ें)"
+
+#: inc/settings-schema.php:355
+#: sidebar.php:10
+msgid "Sidebar"
+msgstr "साइडबार"
+
+#: inc/settings-schema.php:356
+msgid "Article top"
+msgstr "लेख ऊपर"
+
+#: inc/settings-schema.php:359
+msgid "Article middle"
+msgstr "लेख मध्य"
+
+#: inc/settings-schema.php:361
+msgid "Insert after paragraph"
+msgstr "इस अनुच्छेद के बाद डालें"
+
+#: inc/settings-schema.php:364
+msgid "Article bottom"
+msgstr "लेख नीचे"
+
+#: inc/settings-schema.php:365
+msgid "Mobile (below mobile header)"
+msgstr "मोबाइल (मोबाइल हेडर के नीचे)"
+
+#: inc/settings-schema.php:369
+msgid "Design Tokens"
+msgstr "डिज़ाइन टोकन"
+
+#: inc/settings-schema.php:371
+msgid "Navy (primary)"
+msgstr "नेवी (प्राथमिक)"
+
+#: inc/settings-schema.php:372
+msgid "Saffron (accent)"
+msgstr "केसरिया (एक्सेंट)"
+
+#: inc/settings-schema.php:373
+msgid "Deep red (breaking)"
+msgstr "गहरा लाल (ताज़ा ख़बर)"
+
+#: inc/settings-schema.php:374
+msgid "Light background"
+msgstr "हल्की पृष्ठभूमि"
+
+#: inc/settings-schema.php:375
+msgid "Primary text"
+msgstr "प्राथमिक पाठ"
+
+#: inc/settings-schema.php:376
+msgid "Secondary text"
+msgstr "द्वितीयक पाठ"
+
+#: inc/settings-schema.php:377
+msgid "Content width (px)"
+msgstr "सामग्री चौड़ाई (px)"
+
+#: inc/setup.php:48
+msgid "Primary navigation"
+msgstr "प्राथमिक नेविगेशन"
+
+#: inc/setup.php:49
+msgid "Top bar links (About, Contact, Media Kit…)"
+msgstr "शीर्ष पट्टी लिंक (परिचय, संपर्क, मीडिया किट…)"
+
+#: inc/setup.php:50
+msgid "Mobile horizontal category bar"
+msgstr "मोबाइल क्षैतिज श्रेणी पट्टी"
+
+#: inc/setup.php:51
+msgid "Footer: quick links"
+msgstr "फ़ुटर: त्वरित लिंक"
+
+#: inc/setup.php:52
+msgid "Footer: important links"
+msgstr "फ़ुटर: महत्वपूर्ण लिंक"
+
+#: inc/setup.php:53
+msgid "Footer bottom: privacy, terms"
+msgstr "फ़ुटर नीचे: गोपनीयता, शर्तें"
+
+#: inc/setup.php:89
+msgid "Article & archive sidebar"
+msgstr "लेख व आर्काइव साइडबार"
+
+#: inc/setup.php:91
+msgid "Shown beside articles and archives when it contains widgets."
+msgstr "विजेट होने पर लेखों और आर्काइव के पास दिखता है।"
+
+#: inc/setup.php:100
+msgid "Footer extra column"
+msgstr "फ़ुटर अतिरिक्त कॉलम"
+
+#: inc/setup.php:102
+msgid "Optional extra footer column."
+msgstr "वैकल्पिक अतिरिक्त फ़ुटर कॉलम।"
+
+#. translators: %s: number of views.
+#: inc/template-functions.php:160
+#, php-format
+msgid "%s view"
+msgid_plural "%s views"
+msgstr[0] "%s व्यू"
+msgstr[1] "%s व्यूज़"
+
+#: inc/template-functions.php:391
+msgid "और पढ़ें"
+msgstr ""
+
+#: inc/template-functions.php:546
+#: inc/template-functions.php:550
+#: inc/template-functions.php:596
+msgid "Breadcrumb"
+msgstr "ब्रेडक्रंब"
+
+#. translators: %s: search query.
+#: inc/template-functions.php:587
+#, php-format
+msgid "खोज: %s"
+msgstr ""
+
+#: inc/template-functions.php:615
+msgid "Previous page"
+msgstr "पिछला पृष्ठ"
+
+#: inc/template-functions.php:616
+msgid "Next page"
+msgstr "अगला पृष्ठ"
+
+#: inc/template-functions.php:617
+msgid "Page"
+msgstr "पृष्ठ"
+
+#: inc/theme-settings.php:46
+msgid "News Portal Settings"
+msgstr "न्यूज़ पोर्टल सेटिंग"
+
+#: inc/theme-settings.php:47
+msgid "News Portal"
+msgstr "न्यूज़ पोर्टल"
+
+#: inc/theme-settings.php:86
+msgid "Powered by Advercio"
+msgstr ""
+
+#. translators: 1: Menus screen URL, 2: Customizer logo URL.
+#: inc/theme-settings.php:92
+#, php-format
+msgid "Homepage content is drawn from your published posts. Menus are managed under <a href=\"%1$s\">Appearance → Menus</a>; the logo under <a href=\"%2$s\">Customize → Site Identity</a>."
+msgstr "मुखपृष्ठ की सामग्री आपकी प्रकाशित पोस्ट से ली जाती है। मेन्यू <a href=\"%1$s\">रूप-रंग → मेन्यू</a> में और लोगो <a href=\"%2$s\">कस्टमाइज़ → साइट पहचान</a> में प्रबंधित होते हैं।"
+
+#: inc/theme-settings.php:120
+msgid "Save settings"
+msgstr "सेटिंग सहेजें"
+
+#: inc/theme-settings.php:203
+msgid "— Select category —"
+msgstr "— श्रेणी चुनें —"
+
+#: inc/theme-settings.php:237
+msgid "Your account cannot save scripts; code will be filtered to safe HTML."
+msgstr "आपका खाता स्क्रिप्ट सहेज नहीं सकता; कोड सुरक्षित HTML में फ़िल्टर किया जाएगा।"
+
+#: inc/theme-settings.php:289
+msgid "+ Add row"
+msgstr "+ पंक्ति जोड़ें"
+
+#: inc/theme-settings.php:304
+msgid "Collapse"
+msgstr "समेटें"
+
+#: inc/theme-settings.php:334
+msgid "Remove post"
+msgstr "पोस्ट हटाएँ"
+
+#: inc/theme-settings.php:341
+msgid "Search posts to add…"
+msgstr "जोड़ने के लिए पोस्ट खोजें…"
+
+#: inc/theme-settings.php:356
+msgid "Advercio News Portal Theme is active."
+msgstr "Advercio News Portal Theme सक्रिय है।"
+
+#: inc/theme-settings.php:358
+msgid "Configure the homepage →"
+msgstr "मुखपृष्ठ विन्यस्त करें →"
+
+#. translators: %s: search query.
+#: search.php:20
+#, php-format
+msgid "“%s” के लिए खोज परिणाम"
+msgstr ""
+
+#. translators: %s: number of results.
+#: search.php:27
+#, php-format
+msgid "%s परिणाम"
+msgid_plural "%s परिणाम"
+msgstr[0] "%s परिणाम"
+msgstr[1] "%s परिणाम"
+
+#: searchform.php:14
+msgid "Search for:"
+msgstr "इसके लिए खोजें:"
+
+#: searchform.php:15
+msgid "समाचार खोजें…"
+msgstr ""
+
+#: single.php:33
+msgid "Article pages"
+msgstr "लेख पृष्ठ"
+
+#: template-parts/archive/none.php:14
+msgid "कोई परिणाम नहीं मिला"
+msgstr ""
+
+#: template-parts/archive/none.php:16
+msgid "अभी यहाँ कोई समाचार नहीं है"
+msgstr ""
+
+#: template-parts/archive/none.php:23
+msgid "कृपया अन्य शब्दों से खोजें।"
+msgstr ""
+
+#: template-parts/archive/none.php:25
+msgid "नई ख़बरें प्रकाशित होते ही यहाँ दिखाई देंगी।"
+msgstr ""
+
+#: template-parts/article/author.php:16
+msgid "लेखक के बारे में"
+msgstr ""
+
+#: template-parts/article/footer.php:16
+msgid "टैग:"
+msgstr ""
+
+#: template-parts/article/header.php:27
+msgid "प्रकाशित:"
+msgstr ""
+
+#: template-parts/article/header.php:29
+msgid "अपडेट:"
+msgstr ""
+
+#. translators: %s: minutes.
+#: template-parts/article/header.php:35
+#, php-format
+msgid "%s मिनट पढ़ें"
+msgstr ""
+
+#: template-parts/article/post-nav.php:12
+msgid "पिछली ख़बर"
+msgstr ""
+
+#: template-parts/article/post-nav.php:13
+msgid "अगली ख़बर"
+msgstr ""
+
+#: template-parts/article/post-nav.php:15
+msgid "Article navigation"
+msgstr "लेख नेविगेशन"
+
+#: template-parts/article/related.php:38
+msgid "संबंधित ख़बरें"
+msgstr ""
+
+#: template-parts/article/share.php:25
+msgid "शेयर करें:"
+msgstr ""
+
+#. translators: %s: network.
+#: template-parts/article/share.php:34
+#, php-format
+msgid "Share on %s"
+msgstr "%s पर शेयर करें"
+
+#: template-parts/article/share.php:43
+msgid "Copy link"
+msgstr "लिंक कॉपी करें"
+
+#. translators: %s: video title.
+#: template-parts/cards/card-video.php:36
+#, php-format
+msgid "Play video: %s"
+msgstr "वीडियो चलाएँ: %s"
+
+#. translators: %s: video title.
+#: template-parts/cards/card-video.php:47
+#, php-format
+msgid "Watch video: %s"
+msgstr "वीडियो देखें: %s"
+
+#: template-parts/footer/newsletter.php:22
+msgid "Email address"
+msgstr "ईमेल पता"
+
+#: template-parts/footer/newsletter.php:23
+msgid "अपना ईमेल दर्ज करें"
+msgstr ""
+
+#: template-parts/footer/newsletter.php:24
+msgid "सब्सक्राइब"
+msgstr ""
+
+#: template-parts/footer/site-footer.php:100
+#: template-parts/footer/site-footer.php:102
+msgid "Legal"
+msgstr "कानूनी"
+
+#: template-parts/footer/site-footer.php:106
+msgid "Advercio News Portal Theme — Powered by Advercio"
+msgstr ""
+
+#: template-parts/header/topbar.php:32
+msgid "Utility"
+msgstr "उपयोगिता"
+
+#: template-parts/homepage/section-banner.php:26
+msgid "Campaign"
+msgstr "अभियान"
+
+#: template-parts/homepage/section-category.php:48
+#: template-parts/homepage/section-special.php:35
+msgid "इस श्रेणी में अभी कोई समाचार नहीं है।"
+msgstr ""
+
+#: template-parts/homepage/section-featured.php:17
+msgid "प्रमुख समाचार"
+msgstr ""
+
+#: template-parts/homepage/section-featured.php:20
+msgid "Featured stories"
+msgstr "प्रमुख ख़बरें"
+
+#: template-parts/homepage/section-featured.php:36
+msgid "Previous story"
+msgstr "पिछली ख़बर"
+
+#: template-parts/homepage/section-featured.php:37
+msgid "Next story"
+msgstr "अगली ख़बर"
+
+#: template-parts/homepage/section-featured.php:38
+msgid "Choose story"
+msgstr "ख़बर चुनें"
+
+#. translators: %d: slide number.
+#: template-parts/homepage/section-featured.php:44
+#, php-format
+msgid "Story %d"
+msgstr "ख़बर %d"
+
+#: template-parts/homepage/section-shortcuts.php:15
+msgid "श्रेणियाँ"
+msgstr ""
+
+#: template-parts/homepage/section-video.php:21
+msgid "सभी देखें"
+msgstr ""
+
+#: template-parts/homepage/section-video.php:30
+msgid "अभी कोई वीडियो उपलब्ध नहीं है।"
+msgstr ""
+
+#: template-parts/homepage/ticker.php:32
+msgid "Previous headline"
+msgstr "पिछला शीर्षक"
+
+#: template-parts/homepage/ticker.php:33
+msgid "Pause headlines"
+msgstr "शीर्षक रोकें"
+
+#: template-parts/homepage/ticker.php:34
+msgid "Next headline"
+msgstr "अगला शीर्षक"
+
+#: template-parts/navigation/bottom-nav.php:15
+msgid "Quick navigation"
+msgstr "त्वरित नेविगेशन"
+
+#: template-parts/navigation/catbar.php:14
+msgid "Categories"
+msgstr "श्रेणियाँ"
+
+#: template-parts/navigation/drawer.php:20
+msgid "Mobile search"
+msgstr "मोबाइल खोज"
+
+#: template-parts/navigation/drawer.php:21
+msgid "Mobile"
+msgstr "मोबाइल"
+
+#: template-parts/navigation/primary.php:10
+msgid "Primary"
+msgstr "प्राथमिक"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Navy"
+msgstr "नेवी"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Saffron"
+msgstr "केसरिया"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Deep red"
+msgstr "गहरा लाल"
+
+#: theme.json
+msgctxt "Color name"
+msgid "White"
+msgstr "सफ़ेद"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Light background"
+msgstr "हल्की पृष्ठभूमि"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Primary text"
+msgstr "प्राथमिक पाठ"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Secondary text"
+msgstr "द्वितीयक पाठ"
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Noto Sans Devanagari"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Small"
+msgstr "छोटा"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Medium"
+msgstr "मध्यम"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Large"
+msgstr "बड़ा"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Extra large"
+msgstr "बहुत बड़ा"

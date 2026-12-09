@@ -77,15 +77,14 @@ Side-by-side sheets: run `tests/e2e/visual.test.js`, then `python3 tests/visual/
 
 ## Test results (1.0.0)
 
-Integration 89/89 · browser 32/32 · admin 6/6 · visual 2/2 · PHPCS 0 errors / 0 warnings · ZIP install on a fresh WordPress 7.2 site · no theme notices in `debug.log`. The same suites also pass on MariaDB 10.11 (89 / 32 / 6 / 2). Lighthouse, local: mobile homepage performance 86–88, accessibility 93–97, best practices 96–100, SEO 92. The open audits are explained in TESTING.md. Details in TESTING.md.
+Integration 94/94 · browser 32/32 · admin 6/6 · visual 2/2 · PHPCS 0 errors / 0 warnings · ZIP install on a fresh WordPress 7.2 site · no theme notices in `debug.log`. The same suites also pass on MariaDB 10.11 under both `php -S` and Nginx with PHP-FPM 8.3. Lighthouse, local: homepage performance 95 (mobile) and 100 (desktop), accessibility 96, best practices 100, SEO 92. The open audits are explained in TESTING.md. Details in TESTING.md.
 
 ## Not yet verified (known limitations)
 
-- Apache/Nginx production hosting and page-cache plugins. MariaDB 10.11 is verified; staging also used SQLite.
+- Apache and real production hosting, and page-cache plugins. Nginx + PHP-FPM + MariaDB 10.11 is verified locally.
 - Real browsers other than headless Chromium; real iOS/Android devices and font rendering.
-- Yoast / Rank Math / Post Views Counter / Advercio plugins installed (code paths guarded, not exercised).
+- Yoast / Rank Math / Post Views Counter / Advercio plugins installed (code paths guarded, not exercised). Downloading them from wordpress.org was not permitted in this session.
 - Core Web Vitals on real hosting. White-on-saffron text in the reference colour is 3.03:1, below WCAG AA for small text; it was kept to match the reference and is configurable.
-- Hindi translation of admin strings (POT provided).
 - Ad `device` targeting hides via CSS; scripts for the hidden device still load (cache-compatible trade-off).
 - Mobile “Updates” tab falls back to `/?s=` when no Posts page is set.
 - `screenshot.png` shows the staging fixtures (test images).

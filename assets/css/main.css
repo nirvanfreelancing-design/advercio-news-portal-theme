@@ -176,7 +176,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .anp-menu > li.anp-highlight > a { background: var(--anp-saffron); padding: 0 16px; }
 .anp-menu > li.anp-highlight > a:hover { background: #D9620E; }
 .anp-menu > li.anp-highlight + li:not(.anp-highlight) > a, .anp-menu > li.anp-menu-end ~ li > a { padding: 0 14px; }
-.anp-submenu-toggle { display: inline-flex; align-items: center; padding: 0 8px 0 0; margin-left: -5px; background: transparent; border: 0; color: #fff; }
+.anp-submenu-toggle { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; min-height: 24px; padding: 0 4px 0 0; margin-left: -9px; background: transparent; border: 0; color: #fff; } /* 24px target, WCAG 2.5.8 */
 .anp-submenu-toggle .anp-icon { stroke-width: 2.4; }
 .anp-menu .sub-menu {
 	position: absolute; top: 100%; left: 0; min-width: 220px; list-style: none; padding: 6px 0;

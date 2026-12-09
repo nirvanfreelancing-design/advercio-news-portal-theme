@@ -41,10 +41,11 @@
 .anp-slider__arrow:hover { background: var(--anp-saffron); color: #fff; }
 .anp-slider__arrow--prev { left: 12px; }
 .anp-slider__arrow--next { right: 12px; }
-.anp-slider__dots { position: absolute; right: 26px; bottom: 16px; z-index: 2; display: flex; gap: 8px; }
-.anp-slider__dot { width: 10px; height: 10px; padding: 0; border-radius: 999px; border: 0; background: #fff; transition: width .2s, background .2s; position: relative; }
-.anp-slider__dot::before { content: ""; position: absolute; inset: -10px -4px; } /* larger tap target */
-.anp-slider__dot.is-active { width: 20px; background: var(--anp-saffron); }
+.anp-slider__dots { position: absolute; right: 18px; bottom: 9px; z-index: 2; display: flex; gap: 0; }
+/* The button is a 24×24 target (WCAG 2.5.8); the visible dot is drawn by ::before. */
+.anp-slider__dot { --anp-dot: 10px; width: 24px; height: 24px; padding: 0; border: 0; background: transparent; position: relative; cursor: pointer; }
+.anp-slider__dot::before { content: ""; position: absolute; left: 50%; top: 50%; width: var(--anp-dot); height: var(--anp-dot); transform: translate(-50%, -50%); border-radius: 999px; background: #fff; transition: width .2s, background .2s; }
+.anp-slider__dot.is-active::before { width: calc(var(--anp-dot) * 2); background: var(--anp-saffron); }
 
 .anp-featured__side { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
 .anp-featured__side { justify-content: flex-start; }
@@ -187,9 +188,8 @@
 	.anp-slide .anp-views::before { margin: 0 8px; }
 	.anp-slide .anp-badge--solid { font-size: 11px; padding: 1px 6px; }
 	.anp-slider__arrow { display: none; }
-	.anp-slider__dots { right: 14px; bottom: 12px; gap: 6px; }
-	.anp-slider__dot { width: 8px; height: 8px; }
-	.anp-slider__dot.is-active { width: 16px; }
+	.anp-slider__dots { right: 6px; bottom: 4px; }
+	.anp-slider__dot { --anp-dot: 8px; }
 	.anp-featured__side { display: none; } /* REF: the mobile layout goes straight from the slider to the shortcuts. */
 
 	.anp-shortcuts { padding: 8px 0 0; }

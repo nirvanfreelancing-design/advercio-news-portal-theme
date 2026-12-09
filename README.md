@@ -38,6 +38,7 @@ A Hindi-first WordPress news portal theme built for **VSK Awadh** (विश्�
 | Mobile bottom navigation (5 items) | News Portal → **Mobile Navigation** |
 | Advertisements (8 placements) | News Portal → **Advertisements** |
 | Colours and content width | News Portal → **Design Tokens** |
+| Admin language (Hindi) | Settings → General → Site Language → हिन्दी. The theme ships `languages/hi_IN.mo`. A user can also choose हिन्दी under Users → Profile. |
 
 ### Per-post options (post editor sidebar → “Homepage & article options”)
 

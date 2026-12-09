@@ -311,6 +311,14 @@ wp_set_current_user( 1 );
 
 update_option( ADVERCIO_NP_OPTION, $original );
 
+// Hindi translation file (languages/hi_IN.mo).
+$anp_mo = new MO();
+anp_assert( 'I18N hi_IN.mo loads', $anp_mo->import_from_file( get_template_directory() . '/languages/hi_IN.mo' ) );
+anp_assert( 'I18N admin string translated', 'सेटिंग सहेजें' === $anp_mo->translate( 'Save settings' ) );
+anp_assert( 'I18N plural translated', '5 व्यूज़' === sprintf( $anp_mo->translate_plural( '%s view', '%s views', 5 ), 5 ) );
+anp_assert( 'I18N context string translated', 'केसरिया' === $anp_mo->translate( 'Saffron', 'Color name' ) );
+anp_assert( 'I18N brand name left untranslated', 'Advercio News Portal Theme — Powered by Advercio' === $anp_mo->translate( 'Advercio News Portal Theme — Powered by Advercio' ) );
+
 WP_CLI::line( implode( "\n", $anp_report ) );
 WP_CLI::line( sprintf( "\n%d passed, %d failed", $anp_pass, $anp_fail ) );
 if ( $anp_fail ) {
