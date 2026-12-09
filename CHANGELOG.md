@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased — media cropping fix
+## 1.1.1 — 2026-12-09 (media cropping fix)
 
 ### Fixed
 - **Video section:**

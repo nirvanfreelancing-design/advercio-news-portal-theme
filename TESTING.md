@@ -119,7 +119,7 @@ bin/package.sh
 
 Admin tests use `admin` / `admin` (override with `ANP_ADMIN_USER` / `ANP_ADMIN_PASS`). **Never run the seeder or tests against production** — they create and delete content.
 
-## Results — 2026-12-09 (media cropping fix, unreleased)
+## Results — 2026-12-09 (1.1.1: media cropping fix)
 
 Runs in this session on the same staging site (Apache 2.4 + mod_php, MariaDB, headless Chromium).
 

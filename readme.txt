@@ -3,7 +3,7 @@ Contributors: advercio
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,6 +20,11 @@ Noto Sans Devanagari, (C) 2022 The Noto Project Authors, SIL Open Font License 1
 Icons: original to this theme, GPLv2 or later.
 
 == Changelog ==
+= 1.1.1 =
+* Video section shows the complete 16:9 video frame (YouTube thumbnails, Shorts and the inline player) on desktop and mobile.
+* Vishesh Facebook card shows the complete image for landscape, square and portrait posts.
+* Gallery tiles follow 16:9; image campaign banners in the grid are no longer cropped.
+
 = 1.1.0 =
 * Automatic YouTube channel feed (public RSS, no API key) in the homepage Video section.
 * Facebook Page posts via the Meta Graph API in the Vishesh (special) section.

@@ -4,7 +4,7 @@
 
 A Hindi-first WordPress news portal theme built for **VSK Awadh** (विश्व संवाद केंद्र, अवध). Every headline, image, date, link and video on the homepage comes from published WordPress content; the layout is managed from an admin dashboard without editing PHP.
 
-> **Status: 1.1.0 release candidate.** Adds automatic YouTube and Facebook feeds (see [Social media feeds](#social-media-feeds-v110)). The 1.0.0 layout is unchanged and is measured against the VSK Awadh desktop and mobile reference designs (`design-references/`) by automated visual tests. Open checks are listed in [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md).
+> **Status: 1.1.1.** 1.1.0 added automatic YouTube and Facebook feeds (see [Social media feeds](#social-media-feeds-v110)); 1.1.1 shows complete video frames and Facebook images without cropping. The 1.0.0 layout is kept (except the video card, now 16:9) and is measured against the VSK Awadh desktop and mobile reference designs (`design-references/`) by automated visual tests. Open checks are listed in [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md).
 
 ## Requirements
 

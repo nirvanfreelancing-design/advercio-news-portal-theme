@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-09T07:40:05+00:00\n"
-"Project-Id-Version: Advercio News Portal Theme 1.1.0\n"
+"POT-Creation-Date: 2026-12-09T08:44:01+00:00\n"
+"Project-Id-Version: Advercio News Portal Theme 1.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/advercio-news-portal-theme\n"
 "X-Domain: advercio-news-portal-theme\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -1967,14 +1967,14 @@ msgid "Copy link"
 msgstr ""
 
 #. translators: %s: video title.
-#: template-parts/cards/card-social-video.php:32
+#: template-parts/cards/card-social-video.php:33
 #: template-parts/cards/card-video.php:36
 #, php-format
 msgid "Play video: %s"
 msgstr ""
 
 #. translators: %s: video title.
-#: template-parts/cards/card-social-video.php:51
+#: template-parts/cards/card-social-video.php:52
 #: template-parts/cards/card-video.php:47
 #, php-format
 msgid "Watch video: %s"

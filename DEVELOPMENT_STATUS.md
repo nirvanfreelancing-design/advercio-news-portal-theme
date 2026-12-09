@@ -1,10 +1,10 @@
 # Development Status
 
-_Last updated: 2026-12-09 — session 4 (media cropping fix, unreleased; 1.1.0 released)_
+_Last updated: 2026-12-09 — session 4 (1.1.1 release candidate: media cropping fix)_
 
 ## Current phase
 
-**Media cropping fix (unreleased, on top of 1.1.0).** Homepage media now uses two deliberate modes:
+**1.1.1 release candidate: media cropping fix.** Homepage media now uses two deliberate modes:
 
 - **Complete media:** the Video player, the Facebook card in Vishesh and image campaign banners show the whole image or video frame.
 - **Editorial thumbnail:** the featured, category, supporting, Vishesh post and gallery cards keep a designed crop. Gallery tiles now follow 16:9.
@@ -23,7 +23,7 @@ Files changed:
 - Tests: `tests/e2e/media.test.js` (new), `tests/e2e/social.test.js`, `tests/seed/mu-anp-test-social-images.php`, `tests/fixtures/social/media/`.
 - Docs.
 
-The version is still 1.1.0. No release has been made.
+The version is now 1.1.1, and the ZIP is built and tested locally. Publishing the GitHub release is left to the owner.
 
 ### 1.1.0
 
