@@ -86,6 +86,8 @@ function advercio_np_settings_schema() {
 			'fields' => array(
 				'brand_title'     => array( 'type' => 'text', 'label' => __( 'Branding title', 'advercio-news-portal-theme' ), 'default' => 'विश्व संवाद केंद्र, अवध', 'description' => __( 'Shown beside the logo. Leave empty to use the site title.', 'advercio-news-portal-theme' ) ),
 				'brand_tagline'   => array( 'type' => 'text', 'label' => __( 'Branding tagline', 'advercio-news-portal-theme' ), 'default' => 'राष्ट्र | समाज | संस्कृति' ),
+				'wordmark_primary'   => array( 'type' => 'text', 'label' => __( 'Text logo — first line', 'advercio-news-portal-theme' ), 'default' => 'VSK', 'description' => __( 'Shown as a text wordmark only when no custom logo image is set (Appearance → Customize → Site Identity). Leave both lines empty to show no wordmark.', 'advercio-news-portal-theme' ) ),
+				'wordmark_secondary' => array( 'type' => 'text', 'label' => __( 'Text logo — second line', 'advercio-news-portal-theme' ), 'default' => 'Awadh' ),
 				'skyline_enabled' => array( 'type' => 'checkbox', 'label' => __( 'Show heritage skyline decoration', 'advercio-news-portal-theme' ), 'default' => true ),
 				'skyline_image'   => array( 'type' => 'image', 'label' => __( 'Custom skyline image', 'advercio-news-portal-theme' ), 'default' => 0, 'description' => __( 'Optional. Transparent PNG/SVG/WebP replaces the built-in skyline graphic.', 'advercio-news-portal-theme' ) ),
 				'topbar_enabled'  => array( 'type' => 'checkbox', 'label' => __( 'Show top information bar', 'advercio-news-portal-theme' ), 'default' => true ),
@@ -113,14 +115,14 @@ function advercio_np_settings_schema() {
 			'title'  => __( 'Breaking News', 'advercio-news-portal-theme' ),
 			'fields' => array(
 				'enabled'    => array( 'type' => 'checkbox', 'label' => __( 'Show breaking-news ticker', 'advercio-news-portal-theme' ), 'default' => true ),
-				'label'      => array( 'type' => 'text', 'label' => __( 'Ticker label', 'advercio-news-portal-theme' ), 'default' => 'ब्रेकिंग न्यूज़' ),
+				'label'      => array( 'type' => 'text', 'label' => __( 'Ticker label', 'advercio-news-portal-theme' ), 'default' => 'ताजा ख़बर' ),
 				'source'     => array( 'type' => 'select', 'label' => __( 'Headline source', 'advercio-news-portal-theme' ), 'default' => 'latest', 'choices' => advercio_np_source_choices() ),
 				'category'   => array( 'type' => 'category', 'label' => __( 'Category (for “category” source)', 'advercio-news-portal-theme' ), 'default' => 0 ),
 				'manual_ids' => array( 'type' => 'posts', 'label' => __( 'Selected posts (for “manual” source)', 'advercio-news-portal-theme' ), 'default' => array() ),
 				'count'      => array( 'type' => 'number', 'label' => __( 'Number of headlines', 'advercio-news-portal-theme' ), 'default' => 8, 'min' => 1, 'max' => 30 ),
 				'max_age'    => array( 'type' => 'number', 'label' => __( 'Only headlines from the last N days (0 = no limit)', 'advercio-news-portal-theme' ), 'default' => 0, 'min' => 0, 'max' => 365 ),
 				'duration'   => array( 'type' => 'number', 'label' => __( 'Seconds per headline', 'advercio-news-portal-theme' ), 'default' => 6, 'min' => 2, 'max' => 60 ),
-				'controls'   => array( 'type' => 'checkbox', 'label' => __( 'Show previous / pause / next controls', 'advercio-news-portal-theme' ), 'default' => true ),
+				'controls'   => array( 'type' => 'checkbox', 'label' => __( 'Show previous / next controls (a pause control is always included for accessibility)', 'advercio-news-portal-theme' ), 'default' => true ),
 			),
 		),
 		'featured'  => array(
@@ -130,7 +132,7 @@ function advercio_np_settings_schema() {
 				'category'   => array( 'type' => 'category', 'label' => __( 'Category (for “category” source)', 'advercio-news-portal-theme' ), 'default' => 0 ),
 				'manual_ids' => array( 'type' => 'posts', 'label' => __( 'Selected posts (for “manual” source)', 'advercio-news-portal-theme' ), 'default' => array() ),
 				'slides'     => array( 'type' => 'number', 'label' => __( 'Number of slides', 'advercio-news-portal-theme' ), 'default' => 5, 'min' => 1, 'max' => 10 ),
-				'supporting' => array( 'type' => 'number', 'label' => __( 'Supporting stories beside the slider', 'advercio-news-portal-theme' ), 'default' => 4, 'min' => 0, 'max' => 8 ),
+				'supporting' => array( 'type' => 'number', 'label' => __( 'Supporting stories beside the slider', 'advercio-news-portal-theme' ), 'default' => 3, 'min' => 0, 'max' => 8 ),
 				'supporting_source' => array( 'type' => 'select', 'label' => __( 'Supporting stories source', 'advercio-news-portal-theme' ), 'default' => 'latest', 'choices' => advercio_np_source_choices() ),
 				'supporting_category' => array( 'type' => 'category', 'label' => __( 'Supporting stories category', 'advercio-news-portal-theme' ), 'default' => 0 ),
 				'supporting_ids' => array( 'type' => 'posts', 'label' => __( 'Selected supporting posts', 'advercio-news-portal-theme' ), 'default' => array() ),
@@ -169,7 +171,7 @@ function advercio_np_settings_schema() {
 		),
 		'sections'  => array(
 			'title'       => __( 'Homepage Layout', 'advercio-news-portal-theme' ),
-			'description' => __( 'Add, remove and drag sections to control the homepage order. Category blocks with width “one third” or “half” sit side by side on desktop.', 'advercio-news-portal-theme' ),
+			'description' => __( 'Add, remove and drag sections to control the homepage order. Consecutive category, latest, video, special and banner sections that are not full width sit side by side on desktop (24-column grid: quarter = 6, narrow third = 7, third = 8, wide third = 9, half = 12, two thirds = 16).', 'advercio-news-portal-theme' ),
 			'fields'      => array(
 				'items' => array(
 					'type'    => 'repeater',
@@ -191,12 +193,13 @@ function advercio_np_settings_schema() {
 						),
 						'manual_ids' => array( 'type' => 'posts', 'label' => __( 'Selected posts', 'advercio-news-portal-theme' ), 'default' => array() ),
 						'icon'       => array( 'type' => 'icon', 'label' => __( 'Heading icon', 'advercio-news-portal-theme' ), 'default' => '' ),
-						'limit'      => array( 'type' => 'number', 'label' => __( 'Number of posts', 'advercio-news-portal-theme' ), 'default' => 5, 'min' => 1, 'max' => 20 ),
+						'limit'      => array( 'type' => 'number', 'label' => __( 'Number of posts', 'advercio-news-portal-theme' ), 'default' => 3, 'min' => 1, 'max' => 20 ),
 						'layout'     => array(
 							'type'    => 'select',
 							'label'   => __( 'Layout', 'advercio-news-portal-theme' ),
-							'default' => 'lead-list',
+							'default' => 'lead-bullets',
 							'choices' => array(
+								'lead-bullets' => __( 'Lead story + bullet headlines (mobile: thumbnail rows)', 'advercio-news-portal-theme' ),
 								'lead-list' => __( 'Lead story + headline list', 'advercio-news-portal-theme' ),
 								'lead-grid' => __( 'Lead story + thumbnail grid', 'advercio-news-portal-theme' ),
 								'grid'      => __( 'Thumbnail grid', 'advercio-news-portal-theme' ),
@@ -206,12 +209,15 @@ function advercio_np_settings_schema() {
 						'width'      => array(
 							'type'    => 'select',
 							'label'   => __( 'Desktop width', 'advercio-news-portal-theme' ),
-							'default' => 'third',
+							'default' => 'quarter',
 							'choices' => array(
-								'full'  => __( 'Full width', 'advercio-news-portal-theme' ),
-								'half'  => __( 'Half', 'advercio-news-portal-theme' ),
-								'third' => __( 'One third', 'advercio-news-portal-theme' ),
-								'two-thirds' => __( 'Two thirds', 'advercio-news-portal-theme' ),
+								'full'         => __( 'Full width', 'advercio-news-portal-theme' ),
+								'two-thirds'   => __( 'Two thirds', 'advercio-news-portal-theme' ),
+								'half'         => __( 'Half', 'advercio-news-portal-theme' ),
+								'wide-third'   => __( 'Wide third (9/24)', 'advercio-news-portal-theme' ),
+								'third'        => __( 'One third', 'advercio-news-portal-theme' ),
+								'narrow-third' => __( 'Narrow third (7/24)', 'advercio-news-portal-theme' ),
+								'quarter'      => __( 'One quarter', 'advercio-news-portal-theme' ),
 							),
 						),
 						'show_excerpt' => array( 'type' => 'checkbox', 'label' => __( 'Excerpt on lead story', 'advercio-news-portal-theme' ), 'default' => true ),
@@ -266,7 +272,9 @@ function advercio_np_settings_schema() {
 				'image_desktop' => array( 'type' => 'image', 'label' => __( 'Desktop image', 'advercio-news-portal-theme' ), 'default' => 0 ),
 				'image_mobile'  => array( 'type' => 'image', 'label' => __( 'Mobile image (optional)', 'advercio-news-portal-theme' ), 'default' => 0 ),
 				'headline'      => array( 'type' => 'text', 'label' => __( 'Headline', 'advercio-news-portal-theme' ), 'default' => '' ),
-				'description'   => array( 'type' => 'textarea', 'label' => __( 'Description', 'advercio-news-portal-theme' ), 'default' => '' ),
+				'description'   => array( 'type' => 'textarea', 'label' => __( 'Sub-heading / description', 'advercio-news-portal-theme' ), 'default' => '', 'description' => __( 'Second line, e.g. a date range.', 'advercio-news-portal-theme' ) ),
+				'tagline'       => array( 'type' => 'text', 'label' => __( 'Tagline (accent colour)', 'advercio-news-portal-theme' ), 'default' => '' ),
+				'decoration'    => array( 'type' => 'checkbox', 'label' => __( 'Show flag decoration on the text banner', 'advercio-news-portal-theme' ), 'default' => true ),
 				'button'        => array( 'type' => 'text', 'label' => __( 'Button text', 'advercio-news-portal-theme' ), 'default' => '' ),
 				'url'           => array( 'type' => 'url', 'label' => __( 'Destination URL', 'advercio-news-portal-theme' ), 'default' => '' ),
 				'new_tab'       => array( 'type' => 'checkbox', 'label' => __( 'Open in new tab', 'advercio-news-portal-theme' ), 'default' => false ),
@@ -283,8 +291,10 @@ function advercio_np_settings_schema() {
 				'quick_title'   => array( 'type' => 'text', 'label' => __( 'Quick links heading', 'advercio-news-portal-theme' ), 'default' => 'त्वरित लिंक' ),
 				'important_title' => array( 'type' => 'text', 'label' => __( 'Important links heading', 'advercio-news-portal-theme' ), 'default' => 'महत्वपूर्ण लिंक' ),
 				'contact_title' => array( 'type' => 'text', 'label' => __( 'Contact heading', 'advercio-news-portal-theme' ), 'default' => 'संपर्क करें' ),
+				'connect_title' => array( 'type' => 'text', 'label' => __( 'Social links heading', 'advercio-news-portal-theme' ), 'default' => 'हमसे जुड़ें' ),
+				'rss'           => array( 'type' => 'checkbox', 'label' => __( 'Show RSS feed icon with social links', 'advercio-news-portal-theme' ), 'default' => true ),
 				'newsletter_enabled' => array( 'type' => 'checkbox', 'label' => __( 'Show newsletter form', 'advercio-news-portal-theme' ), 'default' => false ),
-				'newsletter_title'   => array( 'type' => 'text', 'label' => __( 'Newsletter heading', 'advercio-news-portal-theme' ), 'default' => 'न्यूज़लेटर' ),
+				'newsletter_title'   => array( 'type' => 'text', 'label' => __( 'Newsletter heading', 'advercio-news-portal-theme' ), 'default' => 'समाचार अपडेट प्राप्त करें' ),
 				'newsletter_shortcode' => array( 'type' => 'text', 'label' => __( 'Newsletter form shortcode', 'advercio-news-portal-theme' ), 'default' => '', 'description' => __( 'Shortcode from your newsletter / forms plugin, e.g. [mc4wp_form]. Takes priority over the action URL.', 'advercio-news-portal-theme' ) ),
 				'newsletter_action'  => array( 'type' => 'url', 'label' => __( 'Newsletter form action URL', 'advercio-news-portal-theme' ), 'default' => '', 'description' => __( 'Used for a simple email form that posts to an external provider.', 'advercio-news-portal-theme' ) ),
 				'copyright'     => array( 'type' => 'text', 'label' => __( 'Copyright text', 'advercio-news-portal-theme' ), 'default' => '', 'description' => __( 'Use {year} for the current year. Empty = “© {year} Site name”.', 'advercio-news-portal-theme' ) ),
@@ -294,9 +304,9 @@ function advercio_np_settings_schema() {
 		'social'    => array(
 			'title'  => __( 'Social Media', 'advercio-news-portal-theme' ),
 			'fields' => array(
+				'youtube'   => array( 'type' => 'url', 'label' => 'YouTube', 'default' => '' ),
 				'facebook'  => array( 'type' => 'url', 'label' => 'Facebook', 'default' => '' ),
 				'x'         => array( 'type' => 'url', 'label' => 'X (Twitter)', 'default' => '' ),
-				'youtube'   => array( 'type' => 'url', 'label' => 'YouTube', 'default' => '' ),
 				'instagram' => array( 'type' => 'url', 'label' => 'Instagram', 'default' => '' ),
 				'whatsapp'  => array( 'type' => 'url', 'label' => 'WhatsApp', 'default' => '' ),
 				'telegram'  => array( 'type' => 'url', 'label' => 'Telegram', 'default' => '' ),
@@ -364,7 +374,7 @@ function advercio_np_settings_schema() {
 				'bg'      => array( 'type' => 'color', 'label' => __( 'Light background', 'advercio-news-portal-theme' ), 'default' => '#F7F8FA' ),
 				'text'    => array( 'type' => 'color', 'label' => __( 'Primary text', 'advercio-news-portal-theme' ), 'default' => '#17212B' ),
 				'muted'   => array( 'type' => 'color', 'label' => __( 'Secondary text', 'advercio-news-portal-theme' ), 'default' => '#68717D' ),
-				'container' => array( 'type' => 'number', 'label' => __( 'Content width (px)', 'advercio-news-portal-theme' ), 'default' => 1240, 'min' => 960, 'max' => 1600 ),
+				'container' => array( 'type' => 'number', 'label' => __( 'Content width (px)', 'advercio-news-portal-theme' ), 'default' => 1120, 'min' => 960, 'max' => 1600 ),
 			),
 		),
 	);
@@ -422,7 +432,7 @@ function advercio_np_default_settings() {
 			'enabled'  => true,
 			'category' => (int) $term->term_id,
 			'label'    => '',
-			'icon'     => 'news',
+			'icon'     => advercio_np_category_icon_guess( $term ),
 			'url'      => '',
 		);
 	}
@@ -430,25 +440,33 @@ function advercio_np_default_settings() {
 	$sections   = array();
 	$sections[] = array_merge( $row_defaults, array( 'type' => 'featured' ) );
 	$sections[] = array_merge( $row_defaults, array( 'type' => 'shortcuts' ) );
-	foreach ( array_slice( $top_categories, 0, 6 ) as $term ) {
-		$sections[] = array_merge( $row_defaults, array( 'type' => 'category', 'category' => (int) $term->term_id ) );
+	// Reference composition: a row of four category blocks, then a row with
+	// video (9/24), special (8/24) and the campaign box (7/24).
+	foreach ( array_slice( $top_categories, 0, 4 ) as $term ) {
+		$sections[] = array_merge(
+			$row_defaults,
+			array(
+				'type'     => 'category',
+				'category' => (int) $term->term_id,
+				'icon'     => advercio_np_category_icon_guess( $term ),
+			)
+		);
 	}
 	if ( ! $top_categories ) {
 		$sections[] = array_merge( $row_defaults, array( 'type' => 'latest', 'limit' => 6, 'layout' => 'grid', 'width' => 'full' ) );
 	}
-	$sections[] = array_merge( $row_defaults, array( 'type' => 'video', 'width' => 'full' ) );
-	$sections[] = array_merge( $row_defaults, array( 'type' => 'special', 'width' => 'full' ) );
-	$sections[] = array_merge( $row_defaults, array( 'type' => 'gallery', 'width' => 'full' ) );
-	$sections[] = array_merge( $row_defaults, array( 'type' => 'banner', 'width' => 'full' ) );
+	$sections[] = array_merge( $row_defaults, array( 'type' => 'video', 'width' => 'wide-third', 'icon' => 'play-circle' ) );
+	$sections[] = array_merge( $row_defaults, array( 'type' => 'special', 'width' => 'third', 'icon' => 'image-solid', 'limit' => 2 ) );
+	$sections[] = array_merge( $row_defaults, array( 'type' => 'banner', 'width' => 'narrow-third' ) );
 
 	$defaults['sections']['items'] = $sections;
 
 	$defaults['mobile']['items'] = array(
 		array( 'label' => 'होम', 'icon' => 'home', 'target' => 'home' ),
-		array( 'label' => 'वीडियो', 'icon' => 'video', 'target' => 'video' ),
-		array( 'label' => 'फोटो गैलरी', 'icon' => 'camera', 'target' => 'gallery' ),
-		array( 'label' => 'विशेष', 'icon' => 'star', 'target' => 'special' ),
-		array( 'label' => 'अपडेट्स', 'icon' => 'bell', 'target' => 'latest' ),
+		array( 'label' => 'वीडियो', 'icon' => 'circle-play', 'target' => 'video' ),
+		array( 'label' => 'फोटो गैलरी', 'icon' => 'image', 'target' => 'gallery' ),
+		array( 'label' => 'विशेष', 'icon' => 'book', 'target' => 'special' ),
+		array( 'label' => 'अपडेट', 'icon' => 'bell', 'target' => 'latest' ),
 	);
 
 	/**
@@ -457,6 +475,45 @@ function advercio_np_default_settings() {
 	 * @param array $defaults Defaults.
 	 */
 	return apply_filters( 'advercio_np_default_settings', $defaults );
+}
+
+/**
+ * Suggest an icon for a category from its slug or name. Only used to seed
+ * first-run defaults; administrators can change every icon.
+ *
+ * @param WP_Term $term Category.
+ * @return string Icon name.
+ */
+function advercio_np_category_icon_guess( $term ) {
+	$map  = array(
+		'flag-solid'   => array( 'rashtra', 'nation', 'राष्ट्र', 'desh', 'देश' ),
+		'people-solid' => array( 'samaj', 'society', 'समाज' ),
+		'temple-solid' => array( 'sanskriti', 'culture', 'संस्कृति' ),
+		'mortarboard'  => array( 'shiksha', 'education', 'शिक्षा' ),
+		'om'           => array( 'dharm', 'dharma', 'religion', 'धर्म' ),
+		'state-map'    => array( 'pradesh', 'state', 'प्रदेश', 'awadh', 'अवध' ),
+		'book-solid'   => array( 'vichar', 'opinion', 'विचार', 'lekh', 'लेख' ),
+		'image-solid'  => array( 'vishesh', 'special', 'विशेष', 'gallery', 'गैलरी' ),
+		'play-circle'  => array( 'video', 'वीडियो' ),
+		'mic'          => array( 'media', 'मीडिया' ),
+	);
+	$hay  = strtolower( rawurldecode( $term->slug ) ) . ' ' . $term->name;
+	$icon = 'news';
+	foreach ( $map as $name => $needles ) {
+		foreach ( $needles as $needle ) {
+			if ( false !== strpos( $hay, $needle ) ) {
+				$icon = $name;
+				break 2;
+			}
+		}
+	}
+	/**
+	 * Filter the icon suggested for a category on first run.
+	 *
+	 * @param string  $icon Icon name.
+	 * @param WP_Term $term Category.
+	 */
+	return apply_filters( 'advercio_np_category_icon', $icon, $term );
 }
 
 /**

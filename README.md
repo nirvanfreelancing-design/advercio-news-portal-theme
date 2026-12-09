@@ -4,7 +4,7 @@
 
 A Hindi-first WordPress news portal theme built for **VSK Awadh** (विश्व संवाद केंद्र, अवध). Every headline, image, date, link and video on the homepage comes from published WordPress content; the layout is managed from an admin dashboard without editing PHP.
 
-> **Status: 0.1.0 — functional build, visual reference-matching pending.** The two VSK Awadh design screenshots were not available in the development environment, so layout proportions are provisional. See [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md).
+> **Status: 1.0.0.** Built and measured against the VSK Awadh desktop and mobile reference designs (`design-references/`); geometry is covered by automated visual tests. Production-stack checks still open are listed in [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md).
 
 ## Requirements
 
@@ -24,8 +24,8 @@ A Hindi-first WordPress news portal theme built for **VSK Awadh** (विश्�
 
 | What | Where |
 |---|---|
-| Logo | Appearance → Customize → Site Identity → Logo |
-| Branding title / tagline, skyline, top bar, Panchang text, search, Hindi dates | Appearance → News Portal → **General & Header** |
+| Logo | Appearance → Customize → Site Identity → Logo (without a logo image the text wordmark “VSK / Awadh” from *General & Header* is shown) |
+| Branding title / tagline, text wordmark, skyline, top bar, Panchang text, search, Hindi dates, view-count source | Appearance → News Portal → **General & Header** |
 | Primary nav, top-bar links (About / Contact / Media Kit), mobile category bar, footer quick & important links, legal links | Appearance → Menus (locations: *Primary*, *Top bar*, *Mobile horizontal category bar*, *Footer: quick links*, *Footer: important links*, *Footer bottom*) |
 | Breaking ticker source, count, speed | News Portal → **Breaking News** |
 | Featured slider source, slides, supporting stories, order | News Portal → **Featured Slider** |
@@ -48,10 +48,19 @@ A Hindi-first WordPress news portal theme built for **VSK Awadh** (विश्�
 
 Flags only apply when the matching source is set to *Posts flagged in the editor*.
 
+### Reproducing the reference layout
+
+1. **Menus → Primary**: Home (custom link to the site URL — shown as the saffron home icon), then the categories. For the two items at the right end, open *Screen Options → CSS Classes* and set: वीडियो → `anp-menu-end anp-highlight anp-icon-video-solid`; फोटो गैलरी → `anp-icon-image`. Any icon name from the theme library works as `anp-icon-{name}`.
+2. **Homepage Layout**: Featured → Shortcuts → four *Category* blocks (layout *Lead story + bullet headlines*, width *One quarter*, 3 posts) → *Video* (width *Wide third*) → *Special* (width *One third*, 2 posts) → *Campaign banner* (width *Narrow third*). Fresh installs start with this order automatically.
+3. **Campaign Banner**: headline, sub-heading, tagline, button text and URL (no image → peach campaign box with flag decoration).
+4. **Footer & Contact**: footer menu (quick links), newsletter form URL or shortcode; social profiles under *Social Media* (top bar shows them in brand colours).
+5. **General & Header → View count source**: choose *Post Views Counter* (plugin) to show the eye/views figure; with *None* the figure is hidden.
+
 ## Features
 
-- Desktop homepage: top info bar, branded masthead with heritage skyline, navy navigation with dropdowns, breaking ticker, featured slider + supporting stories, category shortcuts, multi-column category blocks, video, special content, photo gallery, campaign banner, navy footer.
-- Mobile composition: hamburger drawer, horizontal category bar, compact ticker, full-width featured card, six-column shortcuts, thumbnail-left article list, fixed five-item bottom navigation with safe-area support.
+- Desktop homepage (reference layout): white info bar with brand-colour social icons, wordmark/logo masthead with heritage skyline, navy navigation with home icon box, dropdowns and highlighted video/gallery items, rounded breaking ticker, featured slider + three supporting stories, peach category shortcut tiles, four-column category blocks with bullet headlines, video / special / campaign row, compact navy footer. Also: photo gallery, full-width bands, ads between sections.
+- 24-column homepage grid: quarter, narrow third, third, wide third, half, two thirds, full; thin column dividers.
+- Mobile composition: compact header with search + hamburger, horizontal category bar, compact ticker, full-width featured card, six shortcut tiles, thumbnail-left article rows, overlay video card, fixed five-item bottom navigation with safe-area support.
 - Dynamic content engine: manual / flagged / category / sticky / latest / auto (video, gallery) sources, de-duplication across sections, transient caching with automatic invalidation.
 - Article template: breadcrumbs, category, headline, subtitle, author, published & updated dates, reading time, featured image + caption, share links (no third-party scripts), tags, author box, previous/next, related posts, comments, sidebar.
 - Category, tag, author, date, search, page and 404 templates with empty states and pagination.

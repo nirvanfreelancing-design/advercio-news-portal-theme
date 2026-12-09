@@ -3,7 +3,7 @@ Contributors: advercio
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,5 +20,10 @@ Noto Sans Devanagari, (C) 2022 The Noto Project Authors, SIL Open Font License 1
 Icons: original to this theme, GPLv2 or later.
 
 == Changelog ==
+= 1.0.0 =
+* Visual implementation matched to the VSK Awadh desktop and mobile reference designs (measured geometry, verified by automated visual tests).
+* Text wordmark logo, brand-colour social icons, solid category icons, menu item icons and highlighted end items, campaign text box, compact navy footer.
+* New homepage widths (quarter, narrow/wide third) on a 24-column grid; lead + bullet headlines layout; video, special and campaign sections can share a row.
+
 = 0.1.0 =
 * First functional build.

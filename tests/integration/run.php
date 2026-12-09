@@ -262,8 +262,43 @@ $ticker = substr( $ticker, 0, strpos( $ticker, '</ul>' ) );
 anp_assert( '04 ticker renders flagged headlines', substr_count( $ticker, 'anp-ticker__item' ) >= 1 );
 anp_assert( '04 ticker excludes password-protected flagged post', false === strpos( $ticker, 'PASSWORD' ) );
 
-// View counts: none provider → none displayed.
+// View counts: shown only when a provider returns a number.
+anp_assert( '06.6 view counts shown with a provider (staging filter)', false !== strpos( anp_get( '/' ), 'anp-views' ) );
+anp_settings_update(
+	static function ( $s ) {
+		$s['general']['view_provider'] = 'none';
+		return $s;
+	}
+);
 anp_assert( '06.6 no view counts without a provider', false === strpos( anp_get( '/' ), 'anp-views' ) );
+update_option( ADVERCIO_NP_OPTION, $original );
+
+// Reference layout (design-references/): wordmark, menu icons, grid, campaign box.
+$home = anp_get( '/' );
+anp_assert( 'REF text wordmark shown when no logo image', false !== strpos( $home, 'anp-wordmark__primary">VSK<' ) && false !== strpos( $home, 'anp-wordmark__secondary">Awadh<' ) );
+anp_assert( 'REF home menu item rendered as icon box', (bool) preg_match( '/anp-menu-home[^"]*"[^>]*><a[^>]*><svg[^>]*anp-icon--home-solid/', $home ) );
+anp_assert( 'REF menu CSS class adds icon (anp-icon-video-solid)', false !== strpos( anp_section( $home, 'anp-primary-nav' ), 'anp-icon--video-solid' ) );
+anp_assert( 'REF four quarter-width category blocks', 4 <= substr_count( $home, 'anp-col--quarter' ) );
+anp_assert( 'REF video / special / banner share the grid row', false !== strpos( $home, 'anp-col--wide-third' ) && false !== strpos( $home, 'anp-col--narrow-third' ) && false !== strpos( $home, 'anp-banner anp-banner--text anp-col--narrow-third' ) );
+anp_assert( 'REF column dividers after the first block of a row', 4 <= substr_count( $home, 'anp-has-divider' ) );
+anp_assert( 'REF lead-bullets layout renders bullet cards', false !== strpos( $home, 'anp-card--bullet' ) );
+anp_assert( 'REF banner tagline from settings', false !== strpos( $home, 'anp-banner__tagline">सेवा | संगठन | संस्कार<' ) );
+anp_assert( 'REF topbar shows editor-entered Panchang text only', false !== strpos( anp_section( $home, 'anp-topbar' ), '[TEST] पंचांग पाठ' ) );
+anp_settings_update(
+	static function ( $s ) {
+		$s['general']['panchang_text'] = '';
+		$s['banner']['enabled']        = 0;
+		return $s;
+	}
+);
+$home = anp_get( '/' );
+anp_assert( 'REF empty Panchang setting renders no Panchang element', false === strpos( $home, 'anp-topbar__panchang' ) );
+anp_assert( 'REF disabled banner leaves no banner markup', false === strpos( $home, 'class="anp-banner' ) );
+update_option( ADVERCIO_NP_OPTION, $original );
+set_theme_mod( 'custom_logo', (int) get_option( 'anp_test_banner_image' ) );
+$home = anp_get( '/' );
+anp_assert( 'REF image logo replaces the wordmark', false !== strpos( substr( anp_section( $home, 'anp-brand__logo' ), 0, 600 ), '<img' ) && false === strpos( anp_section( $home, 'anp-masthead' ), 'anp-wordmark__primary' ) );
+remove_theme_mod( 'custom_logo' );
 
 // Settings sanitisation (security).
 wp_set_current_user( 0 );

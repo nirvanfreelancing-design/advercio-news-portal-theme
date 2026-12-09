@@ -17,7 +17,14 @@ if ( ! $advercio_np_items ) {
 		<?php foreach ( $advercio_np_items as $advercio_np_item ) : ?>
 			<li>
 				<a class="anp-bottom-nav__link<?php echo $advercio_np_item['active'] ? ' is-active' : ''; ?>" href="<?php echo esc_url( $advercio_np_item['url'] ); ?>"<?php echo $advercio_np_item['active'] ? ' aria-current="page"' : ''; ?>>
-					<?php advercio_np_icon( $advercio_np_item['icon'], array( 'size' => 22 ) ); ?>
+					<?php
+					// The active item uses the solid variant of its icon when one exists.
+					$advercio_np_icon = $advercio_np_item['icon'];
+					if ( $advercio_np_item['active'] && advercio_np_get_icon( $advercio_np_icon . '-solid' ) ) {
+						$advercio_np_icon .= '-solid';
+					}
+					advercio_np_icon( $advercio_np_icon, array( 'size' => 24 ) );
+					?>
 					<span class="anp-bottom-nav__label"><?php echo esc_html( $advercio_np_item['label'] ); ?></span>
 				</a>
 			</li>

@@ -10,6 +10,7 @@
 | **WordPress integration** | `tests/integration/run.php` | Real WP: mutates content via core APIs, fetches rendered pages over HTTP, asserts |
 | Browser | `tests/e2e/browser.test.js` | Slider, ticker, drawer focus trap, search, submenu keyboard, video play, overflow at 7 viewports, bottom-nav overlap, reduced motion |
 | Admin E2E | `tests/e2e/admin.test.js` | Log in, edit settings through the UI, save, verify front end; forged nonce rejected; meta box |
+| **Visual reference** | `tests/e2e/visual.test.js` + `tests/visual/compare.py` | Homepage geometry at 1199px and 390px within tolerance of the measurements taken from `design-references/`; full-page screenshots and side-by-side sheets in `dist/visual/` |
 | Package | `bin/package.sh` + install on a fresh site | ZIP installs/activates; first-run rendering |
 
 ## Staging WordPress used in development
@@ -29,14 +30,21 @@ composer require aaemnnosttv/wp-sqlite-db                        # SQLite drop-i
 ## Commands
 
 ```bash
-# Seed fixture content (posts tagged anp-test-fixture, “[TEST]” bodies)
+# Staging-only view-counter stand-in (so view counts can be tested)
+cp tests/seed/mu-anp-test-views.php wp-content/mu-plugins/
+
+# Seed fixture content (posts tagged anp-test-fixture, “[TEST]” bodies).
+# Run on a fresh install: it creates posts every time it runs.
 wp eval-file tests/seed/seed.php
 
 # Integration tests (site must be served)
 ANP_BASE_URL=http://localhost:8890 wp eval-file tests/integration/run.php
 
-# Browser + admin tests (Playwright library must be resolvable by Node)
-ANP_BASE_URL=http://localhost:8890 node --test --test-concurrency=1 tests/e2e/browser.test.js tests/e2e/admin.test.js
+# Browser + admin + visual tests (Playwright library must be resolvable by Node)
+ANP_BASE_URL=http://localhost:8890 node --test --test-concurrency=1 tests/e2e/browser.test.js tests/e2e/admin.test.js tests/e2e/visual.test.js
+
+# Side-by-side reference comparison sheets (Pillow)
+python3 tests/visual/compare.py
 
 # Static analysis
 phpcs            # uses phpcs.xml.dist
@@ -47,25 +55,28 @@ bin/package.sh
 
 Admin tests use `admin` / `admin` (override with `ANP_ADMIN_USER` / `ANP_ADMIN_PASS`). **Never run the seeder or tests against production** — they create and delete content.
 
-## Results — 2026-12-09 (v0.1.0)
+## Results — 2026-12-09 (v1.0.0)
 
 | Suite | Result |
 |---|---|
 | PHP lint (all files) | pass |
 | PHPCS WordPress-Extra + PHPCompatibilityWP | **0 errors, 0 warnings** |
 | JS syntax | pass |
-| Integration (`run.php`) | **76 / 76 pass** |
+| Integration (`run.php`) | **89 / 89 pass** |
 | Browser (`browser.test.js`) | **32 / 32 pass** |
 | Admin E2E (`admin.test.js`) | **6 / 6 pass** |
+| Visual reference (`visual.test.js`) | **2 / 2 pass** (desktop 21 geometry checks, mobile 12) |
 | ZIP install + activate on a fresh WordPress 7.2 site | pass |
 | PHP notices/warnings in `debug.log` during all suites | none from the theme |
+
+(v0.1.0: integration 76/76, browser 32/32, admin 6/6.)
 
 ### Staging verification checklist (spec §17)
 
 | # | Check | Status | Evidence |
 |---|---|---|---|
 | 1 | Theme installs and activates | ✅ | ZIP install on fresh site; integration 01 |
-| 2 | Homepage renders | ✅ | integration 02 (13 regions) |
+| 2 | Homepage renders | ✅ | integration 02 (13 regions); integration REF (wordmark, menu icons, grid widths, dividers, campaign box, Panchang only when entered, logo replaces wordmark) |
 | 3 | New posts appear in correct sections | ✅ | integration 03 |
 | 4 | Featured selection updates slider | ✅ | integration 04 (flag+priority, manual order); admin E2E |
 | 5 | Featured image change updates card | ✅ | integration 05 |
@@ -86,7 +97,7 @@ Long Hindi headlines, long English headlines, mixed Hindi–English, posts with 
 
 ## Not yet tested
 
-- **Visual comparison against the VSK Awadh reference screenshots** — blocked: references not supplied (see DEVELOPMENT_STATUS.md). No pixel-accuracy claim is made.
+- Pixel-level image diffing against the references: not meaningful because all photos and text are dynamic. Geometry is tested automatically and the appearance was reviewed side by side (see DEVELOPMENT_STATUS.md for measurements and deliberate differences). No pixel-perfect claim is made.
 - MySQL/MariaDB production stack; real hosting with page caching (WP Rocket, LiteSpeed etc.).
 - Real browsers other than headless Chromium (Firefox, Safari/iOS, Samsung Internet); real Android/Windows font rendering.
 - With Yoast / Rank Math / Post Views Counter / Advercio plugins installed (integration code paths are guarded but unexercised).

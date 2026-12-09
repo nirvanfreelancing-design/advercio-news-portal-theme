@@ -56,6 +56,66 @@ function advercio_np_menu_classes( $classes, $item ) {
 add_filter( 'nav_menu_css_class', 'advercio_np_menu_classes', 10, 2 );
 
 /**
+ * Is this menu item a link to the homepage?
+ *
+ * @param WP_Post $item Menu item.
+ * @return bool
+ */
+function advercio_np_is_home_item( $item ) {
+	if ( in_array( 'anp-menu-home', (array) $item->classes, true ) ) {
+		return true;
+	}
+	return isset( $item->url ) && untrailingslashit( $item->url ) === untrailingslashit( home_url( '/' ) );
+}
+
+/**
+ * Menu item classes for header menus: the home item becomes an icon box and
+ * `anp-icon-{name}` CSS classes (set under Appearance → Menus → CSS Classes)
+ * add an icon from the theme library.
+ *
+ * @param string[] $classes Classes.
+ * @param WP_Post  $item    Item.
+ * @param stdClass $args    Menu args.
+ * @param int      $depth   Depth.
+ * @return string[]
+ */
+function advercio_np_header_menu_classes( $classes, $item, $args, $depth = 0 ) {
+	if ( 0 === (int) $depth && isset( $args->theme_location ) && in_array( $args->theme_location, array( 'primary', 'mobile' ), true ) && advercio_np_is_home_item( $item ) ) {
+		$classes[] = 'anp-menu-home';
+	}
+	return array_unique( $classes );
+}
+add_filter( 'nav_menu_css_class', 'advercio_np_header_menu_classes', 11, 4 );
+
+/**
+ * Prepend icons to header menu item titles.
+ *
+ * @param string   $title Item title (already escaped by core).
+ * @param WP_Post  $item  Item.
+ * @param stdClass $args  Menu args.
+ * @param int      $depth Depth.
+ * @return string
+ */
+function advercio_np_menu_item_title( $title, $item, $args, $depth ) {
+	if ( 0 !== (int) $depth || ! isset( $args->theme_location ) || ! in_array( $args->theme_location, array( 'primary', 'mobile' ), true ) ) {
+		return $title;
+	}
+	if ( advercio_np_is_home_item( $item ) ) {
+		return advercio_np_get_icon( 'home-solid', array( 'size' => 22 ) ) . '<span class="screen-reader-text">' . $title . '</span>';
+	}
+	foreach ( (array) $item->classes as $class ) {
+		if ( 0 === strpos( (string) $class, 'anp-icon-' ) ) {
+			$icon = advercio_np_get_icon( substr( $class, 9 ), array( 'size' => 20 ) );
+			if ( $icon ) {
+				return $icon . '<span>' . $title . '</span>';
+			}
+		}
+	}
+	return $title;
+}
+add_filter( 'nav_menu_item_title', 'advercio_np_menu_item_title', 10, 4 );
+
+/**
  * Fallback for the primary/mobile menus when no menu is assigned: home + top
  * categories. Uses live category data, never hardcoded IDs.
  *
@@ -79,10 +139,11 @@ function advercio_np_menu_fallback( $args ) {
 
 	echo '<ul' . $id . ' class="' . esc_attr( $class ) . '">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 	printf(
-		'<li class="menu-item%1$s"><a href="%2$s"%3$s>%4$s</a></li>',
+		'<li class="menu-item anp-menu-home%1$s"><a href="%2$s"%3$s>%4$s<span class="screen-reader-text">%5$s</span></a></li>',
 		is_front_page() ? ' current-menu-item is-active' : '',
 		esc_url( home_url( '/' ) ),
 		is_front_page() ? ' aria-current="page"' : '',
+		advercio_np_get_icon( 'home-solid', array( 'size' => 22 ) ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- kses'd SVG.
 		esc_html__( 'होम', 'advercio-news-portal-theme' )
 	);
 	if ( ! is_wp_error( $terms ) ) {

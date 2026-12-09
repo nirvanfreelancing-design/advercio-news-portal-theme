@@ -86,7 +86,15 @@ front-page.php ─ reads sections.items ─▶ section-{type}.php ─▶ data pr
 | `advercio_np_breadcrumbs_html` | Replace breadcrumbs |
 | `advercio_np_show_ad`, `advercio_np_ad_allow_repeat` | Ad control |
 | `advercio_np_design_tokens`, `advercio_np_icons` | Tokens and icons |
+| `advercio_np_category_icon` | Icon suggested for a category on first run |
 | `advercio_np_shortcut_items`, `advercio_np_bottom_nav_items`, `advercio_np_related_count`, `advercio_np_content_width` | Misc |
+
+## Homepage grid and menu conventions
+
+- Consecutive `category`, `latest`, `video`, `special` and `banner` sections whose width is not `full` share one `.anp-home-grid` (24 columns on desktop; spans: quarter 6, narrow-third 7, third 8, wide-third 9, half 12, two-thirds 16). `front-page.php` tracks the running column count and passes `divider` to every block after the first in a row (`.anp-has-divider` draws the thin column rule). Tablet: two columns; mobile: one.
+- Partial-width video renders one overlay card; partial special renders thumbnail rows (section *limit*); partial banner renders the campaign box. Full width keeps the band layouts.
+- Header menus (`primary`, `mobile`): an item linking to the home URL (or with class `anp-menu-home`) renders as the home icon box; `anp-icon-{name}` prepends a library icon; `anp-highlight` gives a saffron background; `anp-menu-end` pushes the item (and those after it) to the right.
+- Text wordmark (`advercio_np_wordmark()`) is used in header and footer only when no custom logo image is set.
 
 ## Integration contracts
 

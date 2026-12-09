@@ -146,7 +146,7 @@ function advercio_np_design_tokens() {
 		'bg'        => $hex( 'bg', '#F7F8FA' ),
 		'text'      => $hex( 'text', '#17212B' ),
 		'muted'     => $hex( 'muted', '#68717D' ),
-		'container' => absint( isset( $d['container'] ) ? $d['container'] : 1240 ) . 'px',
+		'container' => absint( isset( $d['container'] ) ? $d['container'] : 1120 ) . 'px',
 	);
 
 	/**

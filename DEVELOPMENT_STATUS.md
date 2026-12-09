@@ -1,72 +1,97 @@
 # Development Status
 
-_Last updated: 2026-12-09 — session 1_
+_Last updated: 2026-12-09 — session 2 (release 1.0.0)_
 
 ## Current phase
 
-**Phases 1, 3–7, 9–12 functionally complete. Phases 2 and 8 (and the visual part of 11) are BLOCKED on the design references.**
+**All 12 phases complete for release 1.0.0.** The visual implementation was built against the two design references (now committed in `design-references/`) and checked with automated geometry tests plus side-by-side screenshot review. Remaining open items are verification on the production stack, listed under *Not yet verified*.
 
-The theme is installable and fully dynamic. Every visual dimension is provisional (marked `REF` in CSS) until measured against the VSK Awadh screenshots.
+## Reference measurements
 
-## 🚫 Blocker — design references missing
+Measured from `design-references/desktop-homepage.webp` (1199 × 1312, treated as a 1199px-wide viewport) and `design-references/mobile-homepage.webp` (phone mock-up; screen area x 131–894 = 763px ≈ 390 CSS px, scale ≈ 1.96). “Staging” is the seeded site at the same width, measured by `tests/e2e/visual.test.js`.
 
-The spec names two authoritative references:
+### Desktop (1199px)
 
-- `design-references/desktop-homepage.webp` — **MISSING**
-- `design-references/mobile-homepage.webp` — **MISSING**
+| Region | Reference | Staging | Test tolerance |
+|---|---|---|---|
+| Top bar height | 32 | 33 | ±3 |
+| Masthead height | 96 | 96 | ±4 |
+| Nav top / height | 128 / 42 | 129 / 42 | ±4 / ±3 |
+| Ticker top / height | 184 / 38 | 185 / 38 | ±6 / ±3 |
+| Content left edge | 38 | 40 | ±4 |
+| Featured slider | 695 × 370 | 693 × 369 | ±8 |
+| Supporting column width | 410 | 409 | ±8 |
+| Shortcut tile | 135 × 80 | 133 × 80 | ±6 |
+| Category block width / row top | 258 / 720 | 259 / 720 | ±6 / ±12 |
+| Category lead image ratio | 2.48 : 1 | 2.49 : 1 | ±0.03 |
+| Video / special / campaign widths | 400 / 350 / 308 | 403 / 355 / 307 | ±10 |
+| Search button | 40 circle | 40 circle | ±2 |
 
-The session ran in a cloud container on the repository `advercio-news-portal-theme`, which was empty; the user's `D:\Tools\…` folder was not reachable (no machine attached). Per spec, no substitute design was invented: the layout follows the section order and component list written in the spec, using the given colour tokens. **It has not been compared to the reference images and must not be described as matching them.**
+Other measured details implemented: white top bar with “|” separators and brand-coloured social icons; wordmark 46/27px with 2px divider; title 34px deep red; tagline 17px navy; home icon box 64px saffron; nav items 17px bold, spread across the bar; ticker label 18px on a red arrow; slide title ≈31px over two lines, excerpt three lines; side titles 18px; shortcut icons 32px solid saffron on #FCEFE4; section titles 21px red with saffron icon; 7px saffron bullet squares; video card ≈ 8 : 3 with centred ringed play button and duration; peach campaign box with light saffron border; compact navy footer row.
 
-**To unblock:** commit both files to `design-references/` on this branch (or attach the machine), then start the next session with the tasks below.
+### Mobile (≈390px)
 
-## Exact next tasks
+| Region | Reference | Staging | Test tolerance |
+|---|---|---|---|
+| Header height | ≈57 | 60 | ±6 |
+| Hamburger position | right of search | right of search | — |
+| Featured slide ratio / side margin | 2.08 : 1 / 5 | 2.09 : 1 / 6 | ±0.12 / ±3 |
+| Shortcut tiles | 6 in one row, ≈62 × 50 | 6, 60 × 52 | ±6 |
+| Row thumbnail | ≈154 wide, 2.5 : 1 | 155 × 62 | ±8 / ±0.15 |
+| Bottom nav | 5 items, pinned | 5 items, pinned | ±1 |
 
-1. **Measure the references** (both images): record pixel sizes for top bar, masthead, logo, nav height & item padding, ticker, slider (ratio, width split vs. supporting column), shortcut tiles, card thumbnails, section heading style, footer columns, mobile header, catbar, bottom nav. Write them into a "Reference measurements" table here.
-2. Update every `/* REF */` value in `assets/css/main.css` and `assets/css/home.css`, the image sizes in `inc/setup.php`, and the skyline asset (`assets/images/skyline.svg` is a generic placeholder) to match.
-3. Check section order/composition against the references; adjust default layout in `advercio_np_default_settings()` and `tests/seed/seed.php`.
-4. Visual regression: add `tests/e2e/visual.test.js` capturing at the references' exact viewport sizes; compare region by region (header, nav, ticker, featured, shortcuts, cards, footer, bottom nav) and iterate.
-5. Re-run all suites (TESTING.md), rebuild ZIP, bump to 0.2.0.
-6. Then: Hindi `hi_IN.po/.mo` for admin strings (POT exists), Lighthouse pass, test on MySQL staging with Yoast/Rank Math + Post Views Counter.
+Side-by-side sheets: run `tests/e2e/visual.test.js`, then `python3 tests/visual/compare.py` → `dist/visual/compare-desktop.png`, `compare-mobile.png`.
+
+## Deliberate differences from the references
+
+| Difference | Reason |
+|---|---|
+| Photos, headlines, dates, view counts, Panchang line and campaign wording differ | All content is dynamic; the staging site uses `[TEST]` fixtures. The theme never ships or invents content. |
+| Ticker has a small pause button the reference lacks | WCAG 2.2.2 (auto-updating content must be pausable). Shown at low emphasis. |
+| Mobile category bar has no dropdown chevrons | Sub-menus cannot open from a horizontally scrolling strip without clipping; sub-categories are in the drawer. |
+| Supporting stories hidden on mobile | The mobile reference goes from the slider straight to the shortcuts. |
+| “उत्तर प्रदेश” shortcut uses a generic state-map glyph, not the UP outline; the skyline is an original silhouette | No official artwork supplied; both are replaceable (icon setting / *Custom skyline image*). |
+| Wordmark uses system heavy fonts (Arial Black / Segoe UI Black, falling back to Noto) | No logo font supplied; upload the real logo under *Site Identity* to replace it. |
+| Mobile ticker is 30px tall (reference ≈24) | Readable text size and touch target. |
 
 ## Completed (verified)
 
 | Area | Status |
 |---|---|
-| Theme foundation, metadata, `theme.json`, text domain, docs | ✅ |
-| Header: top bar (date, Panchang text, utility menu, social), masthead (logo, title, tagline, skyline, search, header ad) | ✅ functional / visual pending |
-| Desktop nav with keyboard-operable dropdowns + active states; mobile catbar; drawer with focus trap | ✅ tested |
-| Breaking ticker (flagged/manual/category/sticky/latest, count, max age, duration, controls, pause, reduced motion) | ✅ tested |
-| Featured slider (sources, priority/date/modified order, slides, supporting stories, fallbacks, autoplay, dots, arrows, swipe) | ✅ tested |
-| Category shortcuts (category, label, icon, order, enable, custom URL) | ✅ |
-| Category blocks (4 layouts, 4 widths, backgrounds, manual/category, icons, "more" link, empty state) | ✅ tested |
-| Video (YouTube nocookie inline, .mp4, oEmbed, link fallback, duration), special, gallery, campaign banner | ✅ tested |
-| Single, page, archive (category/tag/author/date), search, 404, index, comments | ✅ tested |
-| Mobile: bottom nav (5 items, safe area, active state, ≥44px targets, no overlap) | ✅ tested |
-| Admin dashboard (12 tabs, sortable repeaters, REST post picker, media picker, colour pickers) | ✅ tested |
-| Ads (8 slots, device targeting, once per page, mid-article injection, capability-gated scripts) | ✅ tested |
-| Dynamic content engine, caching, invalidation, de-duplication | ✅ tested |
+| Foundation, metadata, `theme.json`, text domain, docs | ✅ |
+| Header (top bar, wordmark/logo, title, tagline, skyline, search, header ad), reference-matched | ✅ tested |
+| Navigation (home icon box, menu icon/highlight/end classes, dropdowns, keyboard, active states), mobile category bar, drawer | ✅ tested |
+| Breaking ticker | ✅ tested |
+| Featured slider + supporting stories | ✅ tested |
+| Category shortcuts | ✅ tested |
+| Category blocks (5 layouts incl. lead-bullets, 7 widths on a 24-column grid, column dividers) | ✅ tested |
+| Video / special / campaign box in the grid or full width; gallery | ✅ tested |
+| Single, page, archives, search, 404, comments | ✅ tested |
+| Mobile composition and bottom nav | ✅ tested |
+| Admin dashboard (12 tabs), per-post meta box | ✅ tested |
+| Ads (8 slots) | ✅ tested |
+| Query engine, caching, invalidation, de-duplication | ✅ tested |
 | Advercio Visual Builder / Story Studio / SEO contracts | ✅ implemented & documented / untested with real plugins |
-| Security & static analysis (PHPCS WordPress-Extra: 0/0) | ✅ |
-| Packaging (`bin/package.sh`), fresh-site install | ✅ |
+| PHPCS WordPress-Extra + PHPCompatibilityWP | ✅ 0 / 0 |
+| Packaging, fresh-site install | ✅ |
 
-## Test results
+## Test results (1.0.0)
 
-See TESTING.md — integration 76/76, browser 32/32, admin 6/6, PHPCS 0 errors/0 warnings.
+Integration 89/89 · browser 32/32 · admin 6/6 · visual 2/2 · PHPCS 0 errors / 0 warnings · ZIP install on a fresh WordPress 7.2 site · no theme notices in `debug.log`. Details in TESTING.md.
 
-## Known issues / limitations
+## Not yet verified (known limitations)
 
-- Visual fidelity to the references is **unverified** (blocker above).
-- Skyline graphic is a generic placeholder; logo is uploaded by the admin (none shipped).
-- Staging used SQLite, not MySQL.
-- Ad `device` targeting hides via CSS; scripts for the hidden device still load (documented trade-off for cache compatibility).
-- Mobile "Updates" tab falls back to an empty search (`/?s=`) — a latest-posts listing — when no Posts page is set; set *Settings → Reading → Posts page* for a cleaner URL.
-- The fixture `screenshot.png` shows test images.
-- Only headless Chromium tested.
+- MySQL/MariaDB + Apache/Nginx production stack (staging used SQLite via a drop-in), page-cache plugins.
+- Real browsers other than headless Chromium; real iOS/Android devices and font rendering.
+- Yoast / Rank Math / Post Views Counter / Advercio plugins installed (code paths guarded, not exercised).
+- Lighthouse / Core Web Vitals.
+- Hindi translation of admin strings (POT provided).
+- Ad `device` targeting hides via CSS; scripts for the hidden device still load (cache-compatible trade-off).
+- Mobile “Updates” tab falls back to `/?s=` when no Posts page is set.
+- `screenshot.png` shows the staging fixtures (test images).
 
 ## Session log
 
-**Session 1 (2026-12-09):** Inspected empty repo; references missing → reported. Built staging WordPress 7.2 (Composer core + SQLite drop-in + WP-CLI). Implemented the full theme, seeder, integration/browser/admin suites. Bugs found and fixed by tests: cache flush skipped after first change in a process (stale homepage risk); featured module hid unrendered supporting posts from later sections on young sites; admin tabs ignored hash changes; mobile special-card image overflow; gallery grid holes with <5 items.
+**Session 1 (2026-12-09):** Repository empty, references missing → reported. Built staging (WordPress 7.2, SQLite, WP-CLI), the full theme, seeder and test suites. Bugs found and fixed via tests: cache flush skipped after the first change in a process; featured module hid unrendered supporting posts; admin tabs ignored hash changes; mobile special-card overflow; gallery holes.
 
-## Files changed (session 1)
-
-All files are new: see `git log --stat`.
+**Session 2 (2026-12-09):** References supplied and committed. Measured both; rebuilt header, nav, ticker, featured, shortcuts, category blocks, the video/special/campaign row, footer and mobile composition to the measurements; added the wordmark, solid/brand icon set, menu icon classes, 24-column grid with new widths and dividers, lead-bullets layout and campaign text box. Added visual geometry tests and comparison sheets; updated the seeder and integration tests. Fixed during testing: tablet dropdowns overflowing the viewport (right-edge items now open leftwards); dangling views separator in the wrapped mobile byline; seeder rewrite flush on fresh installs. Released 1.0.0.

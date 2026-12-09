@@ -1,10 +1,10 @@
 {
   "name": "advercio-news-portal-theme",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Advercio News Portal Theme — test tooling only (the theme has no JS build step).",
   "scripts": {
-    "test:e2e": "node --test --test-concurrency=1 tests/e2e/browser.test.js tests/e2e/admin.test.js",
+    "test:e2e": "node --test --test-concurrency=1 tests/e2e/browser.test.js tests/e2e/admin.test.js tests/e2e/visual.test.js",
     "lint:js": "node --check assets/js/theme.js && node --check assets/js/home.js && node --check assets/js/admin.js",
     "package": "bash bin/package.sh"
   },

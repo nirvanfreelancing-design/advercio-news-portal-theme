@@ -62,12 +62,12 @@ function advercio_np_section_field_visibility() {
 	return array(
 		'category'  => array_merge( $cat_like, array( 'category', 'source', 'manual_ids' ) ),
 		'latest'    => $cat_like,
-		'video'     => array( 'title', 'background' ),
+		'video'     => array( 'title', 'icon', 'width', 'background', 'more_label' ),
 		'gallery'   => array( 'title', 'background' ),
-		'special'   => array( 'title', 'background' ),
+		'special'   => array( 'title', 'icon', 'limit', 'width', 'background', 'more_label' ),
 		'featured'  => array(),
 		'shortcuts' => array(),
-		'banner'    => array(),
+		'banner'    => array( 'width' ),
 		'ad'        => array(),
 	);
 }

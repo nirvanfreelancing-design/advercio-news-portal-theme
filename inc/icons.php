@@ -39,6 +39,21 @@ function advercio_np_icon_library() {
 		'leaf'      => array( 'label' => __( 'Leaf (Environment)', 'advercio-news-portal-theme' ), 'svg' => '<path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19l7-7"/>' ),
 		'globe'     => array( 'label' => __( 'Globe (World)', 'advercio-news-portal-theme' ), 'svg' => '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>' ),
 		'calendar'  => array( 'label' => __( 'Calendar (Events)', 'advercio-news-portal-theme' ), 'svg' => '<rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/>' ),
+		// Solid editorial icons (reference style: filled saffron glyphs).
+		'flag-solid'   => array( 'label' => __( 'Flag, solid (Nation)', 'advercio-news-portal-theme' ), 'fill' => true, 'svg' => '<rect x="4" y="2.5" width="2" height="19" rx="1"/><path d="M6 3.5c3.5-1.6 6.5 1.7 10.5.2 1.1-.4 2.6-.3 3.5.2-1.5 1.7-2.3 3.3-2 5.3-1.4.7-3.2.8-4.8.4C10.7 9 8.9 8 6 9.3z"/>' ),
+		'people-solid' => array( 'label' => __( 'People, solid (Society)', 'advercio-news-portal-theme' ), 'fill' => true, 'svg' => '<circle cx="12" cy="7" r="3.2"/><circle cx="5.5" cy="9" r="2.4"/><circle cx="18.5" cy="9" r="2.4"/><path d="M6.5 19.5c0-3.6 2.4-6.3 5.5-6.3s5.5 2.7 5.5 6.3z"/><path d="M1 19c0-2.8 1.8-5 4.5-5 1 0 1.8.3 2.5.8-1.2 1.2-2 2.7-2.3 4.2z"/><path d="M23 19c0-2.8-1.8-5-4.5-5-1 0-1.8.3-2.5.8 1.2 1.2 2 2.7 2.3 4.2z"/>' ),
+		'temple-solid' => array( 'label' => __( 'Temple, solid (Culture)', 'advercio-news-portal-theme' ), 'fill' => true, 'svg' => '<path d="M11.4 1h1.2v2.2l2.6 1-2.6.8V5.5c1.6 1.4 2.7 3.6 3 6H8.4c.3-2.4 1.4-4.6 3-6z"/><path d="M4.5 11.2c.5-1.4 1.3-2.4 2.3-3 .6 1 .9 2 1 3z"/><path d="M19.5 11.2c-.5-1.4-1.3-2.4-2.3-3-.6 1-.9 2-1 3z"/><path d="M3 12.5h18v1.6H3z"/><path d="M4 15h16v6.5h-5.5v-4a2.5 2.5 0 0 0-5 0v4H4z"/><path d="M1.5 22h21v1.3h-21z"/>' ),
+		'mortarboard'  => array( 'label' => __( 'Graduation cap (Education)', 'advercio-news-portal-theme' ), 'fill' => true, 'svg' => '<path d="M12 3L1 8.5 12 14l9-4.5V16h1.6V8.5z"/><path d="M5.5 12.6v4.2c0 1.8 3 3.7 6.5 3.7s6.5-1.9 6.5-3.7v-4.2L12 16z"/>' ),
+		'om'           => array( 'label' => __( 'Om (Religion)', 'advercio-news-portal-theme' ), 'fill' => true, 'svg' => '<text x="12" y="20" font-size="21" text-anchor="middle" font-weight="700">ॐ</text>' ),
+		'state-map'    => array( 'label' => __( 'State map, solid (State)', 'advercio-news-portal-theme' ), 'fill' => true, 'svg' => '<path d="M2 9.5l3-2.2 2.6.7 1.8-2.3 2.7 1.1 1.7-.9 2.4 1.9 2.9.3 1.5 2.3 2.4 1.2-1.2 2.3-2.6.4-1.5 2.4-3.2.6-1.8 1.9-2.7-.8-1.4-2.1-3-.6L5.1 13 2.6 12z"/>' ),
+		'book-solid'   => array( 'label' => __( 'Open book, solid (Opinion)', 'advercio-news-portal-theme' ), 'fill' => true, 'svg' => '<path d="M2 4.5c3.3-.8 6.5-.4 9 1.4v14.5c-2.5-1.6-5.7-2-9-1.2z"/><path d="M22 4.5c-3.3-.8-6.5-.4-9 1.4v14.5c2.5-1.6 5.7-2 9-1.2z"/><path d="M4 8.5h5M4 11h5M4 13.5h5M15 8.5h5M15 11h5M15 13.5h5" stroke="#fff" stroke-width="1"/>' ),
+		'image-solid'  => array( 'label' => __( 'Picture, solid (Gallery / Special)', 'advercio-news-portal-theme' ), 'fill' => true, 'svg' => '<path d="M2 4h20v16H2zM4 6v9.5l4.5-4.5 3.5 3.5 2.5-2.5L20 17.5V6z" fill-rule="evenodd"/><circle cx="15.5" cy="9" r="1.8"/>' ),
+		'play-circle'  => array( 'label' => __( 'Play button, solid (Video)', 'advercio-news-portal-theme' ), 'fill' => true, 'svg' => '<circle cx="12" cy="12" r="10.5"/><path d="M9.6 7.5v9l7.2-4.5z" fill="#fff"/>' ),
+		'home-solid'   => array( 'label' => __( 'Home, solid', 'advercio-news-portal-theme' ), 'fill' => true, 'svg' => '<path d="M12 2.5L1.5 11h3v10h6v-6.5h3V21h6V11h3z"/>' ),
+		'video-solid'  => array( 'label' => __( 'Video, solid', 'advercio-news-portal-theme' ), 'fill' => true, 'svg' => '<path d="M4.5 4h15A2.5 2.5 0 0 1 22 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 17.5v-11A2.5 2.5 0 0 1 4.5 4zm5.2 4.2v7.6L16 12z" fill-rule="evenodd"/>' ),
+		'image'        => array( 'label' => __( 'Picture (Gallery)', 'advercio-news-portal-theme' ), 'svg' => '<rect x="3" y="4.5" width="18" height="15" rx="1.5"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="9" r="1.5"/>' ),
+		'circle-play'  => array( 'label' => __( 'Play button (Video)', 'advercio-news-portal-theme' ), 'svg' => '<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/>' ),
+		'rss'          => array( 'label' => __( 'RSS feed', 'advercio-news-portal-theme' ), 'svg' => '<path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.3"/>' ),
 		// Interface icons.
 		'home'      => array( 'label' => __( 'Home', 'advercio-news-portal-theme' ), 'svg' => '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/>' ),
 		'bell'      => array( 'label' => __( 'Bell (Updates)', 'advercio-news-portal-theme' ), 'svg' => '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>' ),
@@ -56,6 +71,11 @@ function advercio_np_icon_library() {
 		'mail'      => array( 'label' => __( 'Email', 'advercio-news-portal-theme' ), 'svg' => '<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 7l9 6 9-6"/>' ),
 		'link'      => array( 'label' => __( 'Link', 'advercio-news-portal-theme' ), 'svg' => '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>' ),
 		'arrow-right' => array( 'label' => __( 'Arrow', 'advercio-news-portal-theme' ), 'svg' => '<path d="M4 12h15M13 6l6 6-6 6"/>' ),
+		// Brand-style solid social glyphs (top bar), coloured via CSS.
+		'youtube-solid'   => array( 'label' => 'YouTube (solid)', 'fill' => true, 'svg' => '<rect x="1.5" y="4.5" width="21" height="15" rx="4.5"/><path d="M10 8.8v6.4l5.4-3.2z" fill="#fff"/>' ),
+		'facebook-solid'  => array( 'label' => 'Facebook (solid)', 'fill' => true, 'svg' => '<circle cx="12" cy="12" r="10.5"/><path d="M13.2 22.4v-7.6h2.6l.4-3h-3V9.9c0-.9.3-1.5 1.5-1.5h1.6V5.7c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.6v3h2.6v7.4z" fill="#fff"/>' ),
+		'x-solid'         => array( 'label' => 'X (solid)', 'fill' => true, 'svg' => '<path d="M17.8 2.5h3.3l-7.2 8.2 8.4 11.1h-6.6l-5.2-6.8-5.9 6.8H1.3l7.7-8.8L1 2.5h6.8l4.7 6.2zm-1.2 17.4h1.8L7 4.3H5z"/>' ),
+		'instagram-solid' => array( 'label' => 'Instagram (solid)', 'fill' => true, 'svg' => '<rect x="2" y="2" width="20" height="20" rx="5.5"/><rect x="5.5" y="5.5" width="13" height="13" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1" fill="#fff"/>' ),
 		// Social glyphs (simplified, monochrome).
 		'facebook'  => array( 'label' => 'Facebook', 'svg' => '<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/>' ),
 		'x'         => array( 'label' => 'X', 'svg' => '<path d="M4 4l16 16M20 4L4 20"/>' ),
@@ -148,6 +168,11 @@ function advercio_np_svg_kses() {
 		'width'  => true,
 		'height' => true,
 		'points' => true,
+		'fill'   => true,
+		'stroke' => true,
+		'stroke-width' => true,
+		'fill-rule'    => true,
+		'opacity'      => true,
 	);
 	return array(
 		'svg'      => array(
@@ -170,6 +195,13 @@ function advercio_np_svg_kses() {
 		'rect'     => $shape,
 		'polygon'  => $shape,
 		'polyline' => $shape,
+		'text'     => array(
+			'x'           => true,
+			'y'           => true,
+			'font-size'   => true,
+			'font-weight' => true,
+			'text-anchor' => true,
+		),
 	);
 }
 

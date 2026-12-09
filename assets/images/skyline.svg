@@ -1,18 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 120" width="520" height="120" fill="#ED7015" fill-opacity=".22" aria-hidden="true">
-  <!-- Generic heritage skyline (temple shikhara, domes, gateway). Provisional decorative asset; replace via Settings → General & Header → Custom skyline image. -->
-  <path d="M0 120V104h18v-8h6v-6h4v6h6v8h14v16z"/>
-  <path d="M52 120V88h4V76l10-10 10 10v12h4v32z"/>
-  <path d="M86 120V98c0-12 9-22 21-24v-6h2v6c12 2 21 12 21 24v22z"/>
-  <path d="M136 120V92h8V80h6v-8h4v8h6v12h8v28z"/>
-  <path d="M176 120V96l6-6V70l8-12 4-14 4-16 4 16 4 14 8 12v20l6 6v24z"/>
-  <path d="M188 70h28v4h-28zM186 84h32v4h-32z" fill-opacity=".35"/>
-  <path d="M232 120V90h10l4-8h8l4 8h10v30z"/>
-  <path d="M276 120V100c0-16 12-28 26-30v-8h3v8c14 2 26 14 26 30v20z"/>
-  <path d="M296 120v-14a6 6 0 0 1 12 0v14z" fill-opacity=".5"/>
-  <path d="M338 120V60h22v60zM342 60V48h14v12zM346 48v-8h6v8z"/>
-  <path d="M368 120V94l8-8 8 8V80l6-10 6 10v14l8-8 8 8v26z"/>
-  <path d="M420 120V84l8-12 4-12 4-12 4 12 4 12 8 12v36z"/>
-  <path d="M460 120v-18c0-9 7-16 16-17v-5h2v5c9 1 16 8 16 17v18z"/>
-  <path d="M500 120v-22h6v-6h4v6h10v22z"/>
-  <rect x="0" y="116" width="520" height="4" fill-opacity=".4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 120" width="580" height="120" fill="#ED7015" fill-opacity=".36" aria-hidden="true">
+  <!-- Original decorative heritage silhouette (temple shikhara, domes, chhatris, arcade) drawn for this theme. Replace via Settings → General & Header → Custom skyline image. -->
+  <path fill-rule="evenodd" d="M20 120V100h540v20zM30 120v-9a5 5 0 0 1 10 0v9zM48 120v-9a5 5 0 0 1 10 0v9zM66 120v-9a5 5 0 0 1 10 0v9zM84 120v-9a5 5 0 0 1 10 0v9zM102 120v-9a5 5 0 0 1 10 0v9zM120 120v-9a5 5 0 0 1 10 0v9zM138 120v-9a5 5 0 0 1 10 0v9zM156 120v-9a5 5 0 0 1 10 0v9zM174 120v-9a5 5 0 0 1 10 0v9zM192 120v-9a5 5 0 0 1 10 0v9zM210 120v-9a5 5 0 0 1 10 0v9zM228 120v-9a5 5 0 0 1 10 0v9zM246 120v-9a5 5 0 0 1 10 0v9zM264 120v-9a5 5 0 0 1 10 0v9zM282 120v-9a5 5 0 0 1 10 0v9zM300 120v-9a5 5 0 0 1 10 0v9zM318 120v-9a5 5 0 0 1 10 0v9zM336 120v-9a5 5 0 0 1 10 0v9zM354 120v-9a5 5 0 0 1 10 0v9zM372 120v-9a5 5 0 0 1 10 0v9zM390 120v-9a5 5 0 0 1 10 0v9zM408 120v-9a5 5 0 0 1 10 0v9zM426 120v-9a5 5 0 0 1 10 0v9zM444 120v-9a5 5 0 0 1 10 0v9zM462 120v-9a5 5 0 0 1 10 0v9zM480 120v-9a5 5 0 0 1 10 0v9zM498 120v-9a5 5 0 0 1 10 0v9zM516 120v-9a5 5 0 0 1 10 0v9zM534 120v-9a5 5 0 0 1 10 0v9zM552 120v-9a5 5 0 0 1 10 0v9z"/>
+  <path d="M200 100V86h180v14z"/>
+  <path d="M230 86V76h120v10z"/>
+  <path d="M263.0 76c2-29.7 9.719999999999999-52.800000000000004 27.0-66 17.28 13.200000000000001 25.0 36.300000000000004 27.0 66z"/><circle cx="290" cy="7" r="4.32"/><rect x="289.25" y="-4" width="1.5" height="10"/>
+  <path d="M290 4l14 5-14 5z"/>
+  <path d="M233.0 86c2-18.0 6.12-32.0 17.0-40 10.88 8.0 15.0 22.0 17.0 40z"/><circle cx="250" cy="43" r="2.72"/><rect x="249.25" y="32" width="1.5" height="10"/>
+  <path d="M313.0 86c2-18.0 6.12-32.0 17.0-40 10.88 8.0 15.0 22.0 17.0 40z"/><circle cx="330" cy="43" r="2.72"/><rect x="329.25" y="32" width="1.5" height="10"/>
+  <path d="M211.0 100c2-10.8 3.96-19.200000000000003 11.0-24 7.04 4.800000000000001 9.0 13.200000000000001 11.0 24z"/><circle cx="222" cy="73" r="2.5"/><rect x="221.25" y="62" width="1.5" height="10"/>
+  <path d="M347.0 100c2-10.8 3.96-19.200000000000003 11.0-24 7.04 4.800000000000001 9.0 13.200000000000001 11.0 24z"/><circle cx="358" cy="73" r="2.5"/><rect x="357.25" y="62" width="1.5" height="10"/>
+  <rect x="154" y="90" width="32" height="10"/><path d="M154 90c0-14.4 5.6-12.100000000000001 16 -22 10.4 9.9 16 2.2 16 22z"/><rect x="169" y="60" width="2" height="8"/>
+  <rect x="394" y="90" width="32" height="10"/><path d="M394 90c0-14.4 5.6-12.100000000000001 16 -22 10.4 9.9 16 2.2 16 22z"/><rect x="409" y="60" width="2" height="8"/>
+  <rect x="119" y="90" width="22" height="10"/><path d="M119 90c0-9.9 3.8499999999999996-8.25 11 -15 7.15 6.75 11 1.5 11 15z"/><rect x="129" y="67" width="2" height="8"/>
+  <rect x="439" y="90" width="22" height="10"/><path d="M439 90c0-9.9 3.8499999999999996-8.25 11 -15 7.15 6.75 11 1.5 11 15z"/><rect x="449" y="67" width="2" height="8"/>
+  <path d="M53.0 100v-14h14v14z"/><path d="M50.0 86h20l-4-4h-12z"/><path d="M54.0 82c0-8 6.0-12 6.0-12s6.0 4 6.0 12z"/><rect x="59.25" y="64" width="1.5" height="6"/>
+  <path d="M89.0 100v-14h14v14z"/><path d="M86.0 86h20l-4-4h-12z"/><path d="M90.0 82c0-8 6.0-12 6.0-12s6.0 4 6.0 12z"/><rect x="95.25" y="64" width="1.5" height="6"/>
+  <path d="M477.0 100v-14h14v14z"/><path d="M474.0 86h20l-4-4h-12z"/><path d="M478.0 82c0-8 6.0-12 6.0-12s6.0 4 6.0 12z"/><rect x="483.25" y="64" width="1.5" height="6"/>
+  <path d="M513.0 100v-14h14v14z"/><path d="M510.0 86h20l-4-4h-12z"/><path d="M514.0 82c0-8 6.0-12 6.0-12s6.0 4 6.0 12z"/><rect x="519.25" y="64" width="1.5" height="6"/>
 </svg>

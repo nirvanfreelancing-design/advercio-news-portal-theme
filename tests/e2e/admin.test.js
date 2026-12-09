@@ -52,7 +52,7 @@ test( 'ticker label change is saved and shown on homepage', async () => {
 	const html = await ( await p.request.get( BASE + '/?r=' + Date.now() ) ).text();
 	assert.ok( html.includes( 'ताज़ा अपडेट टेस्ट' ) );
 	await openSettings( 'ticker' );
-	await p.fill( 'input[name="advercio_np_settings[ticker][label]"]', 'ब्रेकिंग न्यूज़' );
+	await p.fill( 'input[name="advercio_np_settings[ticker][label]"]', 'ताजा ख़बर' );
 	await save();
 } );
 

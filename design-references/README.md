@@ -1,8 +1,8 @@
 # Design references
 
-Place the authoritative VSK Awadh screenshots here:
+The authoritative VSK Awadh homepage references:
 
-- `desktop-homepage.webp`
-- `mobile-homepage.webp`
+- `desktop-homepage.webp` — 1199 × 1312, desktop homepage
+- `mobile-homepage.webp` — 1024 × 1536, phone mock-up of the mobile homepage (screen area x 131–894)
 
-**Status:** both missing as of 2026-12-09. Visual reference-matching is blocked until they are committed. These files are excluded from the theme ZIP.
+They are used only for measurement and comparison (`tests/e2e/visual.test.js`, `tests/visual/compare.py`); they are never used as page backgrounds and are excluded from the theme ZIP. Measurements are recorded in `DEVELOPMENT_STATUS.md`.

@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-09T05:15:45+00:00\n"
-"Project-Id-Version: Advercio News Portal Theme 0.1.0\n"
+"POT-Creation-Date: 2026-12-09T05:43:55+00:00\n"
+"Project-Id-Version: Advercio News Portal Theme 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/advercio-news-portal-theme\n"
 "X-Domain: advercio-news-portal-theme\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -38,7 +38,7 @@ msgid "Advercio"
 msgstr ""
 
 #: 404.php:15
-#: inc/template-functions.php:555
+#: inc/template-functions.php:591
 msgid "पृष्ठ नहीं मिला"
 msgstr ""
 
@@ -65,7 +65,7 @@ msgid_plural "%s टिप्पणियाँ"
 msgstr[0] ""
 msgstr[1] ""
 
-#: front-page.php:40
+#: front-page.php:46
 msgid "मुख्य समाचार"
 msgstr ""
 
@@ -82,7 +82,7 @@ msgid "Advertisement"
 msgstr ""
 
 #: inc/enqueue.php:69
-#: template-parts/header/masthead.php:19
+#: template-parts/header/masthead.php:66
 msgid "Open menu"
 msgstr ""
 
@@ -104,7 +104,7 @@ msgid "Pause"
 msgstr ""
 
 #: inc/enqueue.php:86
-#: inc/icons.php:48
+#: inc/icons.php:63
 msgid "Play"
 msgstr ""
 
@@ -210,72 +210,129 @@ msgid "Calendar (Events)"
 msgstr ""
 
 #: inc/icons.php:43
-msgid "Home"
+msgid "Flag, solid (Nation)"
 msgstr ""
 
 #: inc/icons.php:44
-msgid "Bell (Updates)"
+msgid "People, solid (Society)"
 msgstr ""
 
 #: inc/icons.php:45
-#: searchform.php:11
-#: searchform.php:18
-#: template-parts/header/masthead.php:51
-msgid "Search"
+msgid "Temple, solid (Culture)"
 msgstr ""
 
 #: inc/icons.php:46
+msgid "Graduation cap (Education)"
+msgstr ""
+
+#: inc/icons.php:47
+msgid "Om (Religion)"
+msgstr ""
+
+#: inc/icons.php:48
+msgid "State map, solid (State)"
+msgstr ""
+
+#: inc/icons.php:49
+msgid "Open book, solid (Opinion)"
+msgstr ""
+
+#: inc/icons.php:50
+msgid "Picture, solid (Gallery / Special)"
+msgstr ""
+
+#: inc/icons.php:51
+msgid "Play button, solid (Video)"
+msgstr ""
+
+#: inc/icons.php:52
+msgid "Home, solid"
+msgstr ""
+
+#: inc/icons.php:53
+msgid "Video, solid"
+msgstr ""
+
+#: inc/icons.php:54
+msgid "Picture (Gallery)"
+msgstr ""
+
+#: inc/icons.php:55
+msgid "Play button (Video)"
+msgstr ""
+
+#: inc/icons.php:56
+#: inc/template-functions.php:519
+msgid "RSS feed"
+msgstr ""
+
+#: inc/icons.php:58
+msgid "Home"
+msgstr ""
+
+#: inc/icons.php:59
+msgid "Bell (Updates)"
+msgstr ""
+
+#: inc/icons.php:60
+#: searchform.php:11
+#: searchform.php:18
+#: template-parts/header/masthead.php:61
+msgid "Search"
+msgstr ""
+
+#: inc/icons.php:61
 #: template-parts/navigation/drawer.php:12
 msgid "Menu"
 msgstr ""
 
-#: inc/icons.php:47
+#: inc/icons.php:62
 msgid "Close"
 msgstr ""
 
-#: inc/icons.php:49
+#: inc/icons.php:64
 msgid "Previous"
 msgstr ""
 
-#: inc/icons.php:50
+#: inc/icons.php:65
 msgid "Next"
 msgstr ""
 
-#: inc/icons.php:51
+#: inc/icons.php:66
 msgid "Expand"
 msgstr ""
 
-#: inc/icons.php:52
+#: inc/icons.php:67
 msgid "Clock"
 msgstr ""
 
-#: inc/icons.php:53
+#: inc/icons.php:68
 msgid "Views"
 msgstr ""
 
-#: inc/icons.php:54
+#: inc/icons.php:69
 msgid "User"
 msgstr ""
 
-#: inc/icons.php:55
-#: inc/settings-schema.php:281
+#: inc/icons.php:70
+#: inc/settings-schema.php:289
 msgid "Phone"
 msgstr ""
 
-#: inc/icons.php:56
-#: inc/settings-schema.php:282
+#: inc/icons.php:71
+#: inc/settings-schema.php:290
 msgid "Email"
 msgstr ""
 
-#: inc/icons.php:57
+#: inc/icons.php:72
 msgid "Link"
 msgstr ""
 
-#: inc/icons.php:58
+#: inc/icons.php:73
 msgid "Arrow"
 msgstr ""
 
-#: inc/icons.php:182
+#: inc/icons.php:214
 msgid "— No icon —"
 msgstr ""
 
@@ -285,8 +342,8 @@ msgstr ""
 msgid "%s submenu"
 msgstr ""
 
-#: inc/navigation.php:86
-#: inc/template-functions.php:521
+#: inc/navigation.php:147
+#: inc/template-functions.php:557
 msgid "होम"
 msgstr ""
 
@@ -379,8 +436,8 @@ msgid "Latest posts"
 msgstr ""
 
 #: inc/settings-schema.php:68
-#: inc/settings-schema.php:161
-#: inc/settings-schema.php:179
+#: inc/settings-schema.php:163
+#: inc/settings-schema.php:181
 msgid "Enabled"
 msgstr ""
 
@@ -429,627 +486,675 @@ msgid "Branding tagline"
 msgstr ""
 
 #: inc/settings-schema.php:89
-msgid "Show heritage skyline decoration"
+msgid "Text logo — first line"
+msgstr ""
+
+#: inc/settings-schema.php:89
+msgid "Shown as a text wordmark only when no custom logo image is set (Appearance → Customize → Site Identity). Leave both lines empty to show no wordmark."
 msgstr ""
 
 #: inc/settings-schema.php:90
-msgid "Custom skyline image"
-msgstr ""
-
-#: inc/settings-schema.php:90
-msgid "Optional. Transparent PNG/SVG/WebP replaces the built-in skyline graphic."
+msgid "Text logo — second line"
 msgstr ""
 
 #: inc/settings-schema.php:91
-msgid "Show top information bar"
+msgid "Show heritage skyline decoration"
 msgstr ""
 
 #: inc/settings-schema.php:92
-msgid "Show current date in top bar"
+msgid "Custom skyline image"
+msgstr ""
+
+#: inc/settings-schema.php:92
+msgid "Optional. Transparent PNG/SVG/WebP replaces the built-in skyline graphic."
 msgstr ""
 
 #: inc/settings-schema.php:93
-msgid "Panchang / Vikram Samvat text"
-msgstr ""
-
-#: inc/settings-schema.php:93
-msgid "Optional, entered by the editor (e.g. from a verified Panchang). Leave empty to hide. The theme never generates Panchang data itself; developers may supply it via the advercio_np_panchang_text filter."
+msgid "Show top information bar"
 msgstr ""
 
 #: inc/settings-schema.php:94
-msgid "Show search control"
+msgid "Show current date in top bar"
 msgstr ""
 
 #: inc/settings-schema.php:95
-msgid "Show dates in Hindi"
+msgid "Panchang / Vikram Samvat text"
 msgstr ""
 
 #: inc/settings-schema.php:95
-msgid "Uses Hindi month and weekday names even if the site language is English."
+msgid "Optional, entered by the editor (e.g. from a verified Panchang). Leave empty to hide. The theme never generates Panchang data itself; developers may supply it via the advercio_np_panchang_text filter."
 msgstr ""
 
 #: inc/settings-schema.php:96
+msgid "Show search control"
+msgstr ""
+
+#: inc/settings-schema.php:97
+msgid "Show dates in Hindi"
+msgstr ""
+
+#: inc/settings-schema.php:97
+msgid "Uses Hindi month and weekday names even if the site language is English."
+msgstr ""
+
+#: inc/settings-schema.php:98
 msgid "Use Devanagari digits in dates"
 msgstr ""
 
-#: inc/settings-schema.php:99
+#: inc/settings-schema.php:101
 msgid "View count source"
 msgstr ""
 
-#: inc/settings-schema.php:102
+#: inc/settings-schema.php:104
 msgid "None — do not show view counts"
 msgstr ""
 
-#: inc/settings-schema.php:103
+#: inc/settings-schema.php:105
 msgid "Post Views Counter plugin"
 msgstr ""
 
-#: inc/settings-schema.php:104
+#: inc/settings-schema.php:106
 msgid "Custom provider (advercio_np_post_views filter)"
 msgstr ""
 
-#: inc/settings-schema.php:106
+#: inc/settings-schema.php:108
 msgid "View counts are only displayed when a genuine counter is configured and returns a value."
 msgstr ""
 
-#: inc/settings-schema.php:108
+#: inc/settings-schema.php:110
 msgid "Avoid repeating the same story across homepage sections"
 msgstr ""
 
-#: inc/settings-schema.php:109
+#: inc/settings-schema.php:111
 msgid "Homepage query cache (minutes)"
 msgstr ""
 
-#: inc/settings-schema.php:109
+#: inc/settings-schema.php:111
 msgid "0 disables caching. The cache is cleared automatically whenever posts, categories or these settings change."
 msgstr ""
 
-#: inc/settings-schema.php:113
+#: inc/settings-schema.php:115
 msgid "Breaking News"
 msgstr ""
 
-#: inc/settings-schema.php:115
+#: inc/settings-schema.php:117
 msgid "Show breaking-news ticker"
 msgstr ""
 
-#: inc/settings-schema.php:116
+#: inc/settings-schema.php:118
 msgid "Ticker label"
 msgstr ""
 
-#: inc/settings-schema.php:117
+#: inc/settings-schema.php:119
 msgid "Headline source"
 msgstr ""
 
-#: inc/settings-schema.php:118
-#: inc/settings-schema.php:130
+#: inc/settings-schema.php:120
+#: inc/settings-schema.php:132
 msgid "Category (for “category” source)"
 msgstr ""
 
-#: inc/settings-schema.php:119
-#: inc/settings-schema.php:131
+#: inc/settings-schema.php:121
+#: inc/settings-schema.php:133
 msgid "Selected posts (for “manual” source)"
 msgstr ""
 
-#: inc/settings-schema.php:120
+#: inc/settings-schema.php:122
 msgid "Number of headlines"
 msgstr ""
 
-#: inc/settings-schema.php:121
+#: inc/settings-schema.php:123
 msgid "Only headlines from the last N days (0 = no limit)"
 msgstr ""
 
-#: inc/settings-schema.php:122
+#: inc/settings-schema.php:124
 msgid "Seconds per headline"
 msgstr ""
 
-#: inc/settings-schema.php:123
-msgid "Show previous / pause / next controls"
+#: inc/settings-schema.php:125
+msgid "Show previous / next controls (a pause control is always included for accessibility)"
 msgstr ""
 
-#: inc/settings-schema.php:127
+#: inc/settings-schema.php:129
 msgid "Featured Slider"
 msgstr ""
 
-#: inc/settings-schema.php:129
+#: inc/settings-schema.php:131
 msgid "Slide source"
 msgstr ""
 
-#: inc/settings-schema.php:129
+#: inc/settings-schema.php:131
 msgid "“Posts flagged in the editor” uses the “Show in featured slider” box on each post. If no source returns posts, the slider falls back to the latest posts with a featured image."
 msgstr ""
 
-#: inc/settings-schema.php:132
+#: inc/settings-schema.php:134
 msgid "Number of slides"
 msgstr ""
 
-#: inc/settings-schema.php:133
+#: inc/settings-schema.php:135
 msgid "Supporting stories beside the slider"
 msgstr ""
 
-#: inc/settings-schema.php:134
+#: inc/settings-schema.php:136
 msgid "Supporting stories source"
 msgstr ""
 
-#: inc/settings-schema.php:135
+#: inc/settings-schema.php:137
 msgid "Supporting stories category"
 msgstr ""
 
-#: inc/settings-schema.php:136
+#: inc/settings-schema.php:138
 msgid "Selected supporting posts"
 msgstr ""
 
-#: inc/settings-schema.php:139
+#: inc/settings-schema.php:141
 msgid "Slide order"
 msgstr ""
 
-#: inc/settings-schema.php:142
+#: inc/settings-schema.php:144
 msgid "Editor priority, then newest"
 msgstr ""
 
-#: inc/settings-schema.php:143
+#: inc/settings-schema.php:145
 msgid "Newest first"
 msgstr ""
 
-#: inc/settings-schema.php:144
+#: inc/settings-schema.php:146
 msgid "Recently updated first"
 msgstr ""
 
-#: inc/settings-schema.php:146
+#: inc/settings-schema.php:148
 msgid "Manual selections always keep the order entered."
 msgstr ""
 
-#: inc/settings-schema.php:148
+#: inc/settings-schema.php:150
 msgid "Autoplay slides"
 msgstr ""
 
-#: inc/settings-schema.php:149
+#: inc/settings-schema.php:151
 msgid "Seconds per slide"
 msgstr ""
 
-#: inc/settings-schema.php:150
+#: inc/settings-schema.php:152
 msgid "Show excerpt on main slide"
 msgstr ""
 
-#: inc/settings-schema.php:154
+#: inc/settings-schema.php:156
 msgid "Category Shortcuts"
 msgstr ""
 
-#: inc/settings-schema.php:158
+#: inc/settings-schema.php:160
 msgid "Shortcuts (drag to reorder)"
 msgstr ""
 
-#: inc/settings-schema.php:162
-#: inc/settings-schema.php:182
+#: inc/settings-schema.php:164
+#: inc/settings-schema.php:184
 msgid "Category"
 msgstr ""
 
-#: inc/settings-schema.php:163
+#: inc/settings-schema.php:165
 msgid "Label (empty = category name)"
 msgstr ""
 
-#: inc/settings-schema.php:164
-#: inc/settings-schema.php:319
+#: inc/settings-schema.php:166
+#: inc/settings-schema.php:329
 msgid "Icon"
 msgstr ""
 
-#: inc/settings-schema.php:165
+#: inc/settings-schema.php:167
 msgid "Custom link (optional)"
 msgstr ""
 
-#: inc/settings-schema.php:171
+#: inc/settings-schema.php:173
 msgid "Homepage Layout"
 msgstr ""
 
-#: inc/settings-schema.php:172
-msgid "Add, remove and drag sections to control the homepage order. Category blocks with width “one third” or “half” sit side by side on desktop."
+#: inc/settings-schema.php:174
+msgid "Add, remove and drag sections to control the homepage order. Consecutive category, latest, video, special and banner sections that are not full width sit side by side on desktop (24-column grid: quarter = 6, narrow third = 7, third = 8, wide third = 9, half = 12, two thirds = 16)."
 msgstr ""
 
-#: inc/settings-schema.php:176
+#: inc/settings-schema.php:178
 msgid "Sections"
 msgstr ""
 
-#: inc/settings-schema.php:180
+#: inc/settings-schema.php:182
 msgid "Section type"
 msgstr ""
 
-#: inc/settings-schema.php:181
+#: inc/settings-schema.php:183
 msgid "Heading (empty = category name / default)"
 msgstr ""
 
-#: inc/settings-schema.php:185
+#: inc/settings-schema.php:187
 msgid "Posts"
 msgstr ""
 
-#: inc/settings-schema.php:188
+#: inc/settings-schema.php:190
 msgid "Latest from category"
 msgstr ""
 
-#: inc/settings-schema.php:189
+#: inc/settings-schema.php:191
 msgid "Manually selected"
 msgstr ""
 
-#: inc/settings-schema.php:192
+#: inc/settings-schema.php:194
 msgid "Selected posts"
 msgstr ""
 
-#: inc/settings-schema.php:193
+#: inc/settings-schema.php:195
 msgid "Heading icon"
 msgstr ""
 
-#: inc/settings-schema.php:194
+#: inc/settings-schema.php:196
 msgid "Number of posts"
 msgstr ""
 
-#: inc/settings-schema.php:197
+#: inc/settings-schema.php:199
 msgid "Layout"
 msgstr ""
 
-#: inc/settings-schema.php:200
-msgid "Lead story + headline list"
-msgstr ""
-
-#: inc/settings-schema.php:201
-msgid "Lead story + thumbnail grid"
-msgstr ""
-
 #: inc/settings-schema.php:202
-msgid "Thumbnail grid"
+msgid "Lead story + bullet headlines (mobile: thumbnail rows)"
 msgstr ""
 
 #: inc/settings-schema.php:203
+msgid "Lead story + headline list"
+msgstr ""
+
+#: inc/settings-schema.php:204
+msgid "Lead story + thumbnail grid"
+msgstr ""
+
+#: inc/settings-schema.php:205
+msgid "Thumbnail grid"
+msgstr ""
+
+#: inc/settings-schema.php:206
 msgid "Thumbnail list"
 msgstr ""
 
-#: inc/settings-schema.php:208
+#: inc/settings-schema.php:211
 msgid "Desktop width"
 msgstr ""
 
-#: inc/settings-schema.php:211
+#: inc/settings-schema.php:214
 msgid "Full width"
 msgstr ""
 
-#: inc/settings-schema.php:212
-msgid "Half"
-msgstr ""
-
-#: inc/settings-schema.php:213
-msgid "One third"
-msgstr ""
-
-#: inc/settings-schema.php:214
+#: inc/settings-schema.php:215
 msgid "Two thirds"
 msgstr ""
 
+#: inc/settings-schema.php:216
+msgid "Half"
+msgstr ""
+
 #: inc/settings-schema.php:217
-msgid "Excerpt on lead story"
+msgid "Wide third (9/24)"
+msgstr ""
+
+#: inc/settings-schema.php:218
+msgid "One third"
+msgstr ""
+
+#: inc/settings-schema.php:219
+msgid "Narrow third (7/24)"
 msgstr ""
 
 #: inc/settings-schema.php:220
-msgid "Background"
+msgid "One quarter"
 msgstr ""
 
 #: inc/settings-schema.php:223
+msgid "Excerpt on lead story"
+msgstr ""
+
+#: inc/settings-schema.php:226
+msgid "Background"
+msgstr ""
+
+#: inc/settings-schema.php:229
 msgid "Default"
 msgstr ""
 
-#: inc/settings-schema.php:224
+#: inc/settings-schema.php:230
 msgid "Light grey band"
 msgstr ""
 
-#: inc/settings-schema.php:225
+#: inc/settings-schema.php:231
 msgid "Navy band"
 msgstr ""
 
-#: inc/settings-schema.php:228
+#: inc/settings-schema.php:234
 msgid "“More” link text (empty = default)"
 msgstr ""
 
-#: inc/settings-schema.php:234
+#: inc/settings-schema.php:240
 msgid "Video, Gallery & Special"
 msgstr ""
 
-#: inc/settings-schema.php:236
+#: inc/settings-schema.php:242
 msgid "Video section heading"
 msgstr ""
 
-#: inc/settings-schema.php:237
+#: inc/settings-schema.php:243
 msgid "Video posts source"
 msgstr ""
 
-#: inc/settings-schema.php:237
+#: inc/settings-schema.php:243
 msgid "Posts that have a video (video URL or video format)"
 msgstr ""
 
-#: inc/settings-schema.php:238
-#: inc/settings-schema.php:326
+#: inc/settings-schema.php:244
+#: inc/settings-schema.php:336
 msgid "Video category"
 msgstr ""
 
-#: inc/settings-schema.php:238
+#: inc/settings-schema.php:244
 msgid "Also used for the “View all” link and the mobile “Videos” tab."
 msgstr ""
 
-#: inc/settings-schema.php:239
+#: inc/settings-schema.php:245
 msgid "Selected video posts"
 msgstr ""
 
-#: inc/settings-schema.php:240
+#: inc/settings-schema.php:246
 msgid "Number of videos"
 msgstr ""
 
-#: inc/settings-schema.php:243
+#: inc/settings-schema.php:249
 msgid "Play button action"
 msgstr ""
 
-#: inc/settings-schema.php:246
+#: inc/settings-schema.php:252
 msgid "Play inline on the homepage"
 msgstr ""
 
-#: inc/settings-schema.php:247
+#: inc/settings-schema.php:253
 msgid "Open the video article"
 msgstr ""
 
-#: inc/settings-schema.php:250
+#: inc/settings-schema.php:256
 msgid "Gallery section heading"
 msgstr ""
 
-#: inc/settings-schema.php:251
+#: inc/settings-schema.php:257
 msgid "Gallery posts source"
 msgstr ""
 
-#: inc/settings-schema.php:251
+#: inc/settings-schema.php:257
 msgid "Posts with gallery / image format"
 msgstr ""
 
-#: inc/settings-schema.php:252
-#: inc/settings-schema.php:327
+#: inc/settings-schema.php:258
+#: inc/settings-schema.php:337
 msgid "Gallery category"
 msgstr ""
 
-#: inc/settings-schema.php:253
+#: inc/settings-schema.php:259
 msgid "Selected gallery posts"
 msgstr ""
 
-#: inc/settings-schema.php:254
+#: inc/settings-schema.php:260
 msgid "Number of gallery items"
 msgstr ""
 
-#: inc/settings-schema.php:255
+#: inc/settings-schema.php:261
 msgid "Special section heading"
 msgstr ""
 
-#: inc/settings-schema.php:256
+#: inc/settings-schema.php:262
 msgid "Special posts source"
 msgstr ""
 
-#: inc/settings-schema.php:257
-#: inc/settings-schema.php:328
+#: inc/settings-schema.php:263
+#: inc/settings-schema.php:338
 msgid "Special category"
 msgstr ""
 
-#: inc/settings-schema.php:258
+#: inc/settings-schema.php:264
 msgid "Selected special posts"
 msgstr ""
 
-#: inc/settings-schema.php:259
+#: inc/settings-schema.php:265
 msgid "Number of special items"
 msgstr ""
 
-#: inc/settings-schema.php:263
+#: inc/settings-schema.php:269
 msgid "Campaign Banner"
 msgstr ""
 
-#: inc/settings-schema.php:265
+#: inc/settings-schema.php:271
 msgid "Show campaign banner"
 msgstr ""
 
-#: inc/settings-schema.php:266
+#: inc/settings-schema.php:272
 msgid "Desktop image"
 msgstr ""
 
-#: inc/settings-schema.php:267
+#: inc/settings-schema.php:273
 msgid "Mobile image (optional)"
 msgstr ""
 
-#: inc/settings-schema.php:268
+#: inc/settings-schema.php:274
 msgid "Headline"
 msgstr ""
 
-#: inc/settings-schema.php:269
-msgid "Description"
+#: inc/settings-schema.php:275
+msgid "Sub-heading / description"
 msgstr ""
 
-#: inc/settings-schema.php:270
-msgid "Button text"
-msgstr ""
-
-#: inc/settings-schema.php:271
-msgid "Destination URL"
-msgstr ""
-
-#: inc/settings-schema.php:272
-msgid "Open in new tab"
+#: inc/settings-schema.php:275
+msgid "Second line, e.g. a date range."
 msgstr ""
 
 #: inc/settings-schema.php:276
-msgid "Footer & Contact"
+msgid "Tagline (accent colour)"
+msgstr ""
+
+#: inc/settings-schema.php:277
+msgid "Show flag decoration on the text banner"
 msgstr ""
 
 #: inc/settings-schema.php:278
-msgid "Footer logo (empty = header logo)"
+msgid "Button text"
 msgstr ""
 
 #: inc/settings-schema.php:279
-msgid "About text"
+msgid "Destination URL"
 msgstr ""
 
 #: inc/settings-schema.php:280
-msgid "Address"
-msgstr ""
-
-#: inc/settings-schema.php:283
-msgid "Quick links heading"
+msgid "Open in new tab"
 msgstr ""
 
 #: inc/settings-schema.php:284
-msgid "Important links heading"
-msgstr ""
-
-#: inc/settings-schema.php:285
-msgid "Contact heading"
+msgid "Footer & Contact"
 msgstr ""
 
 #: inc/settings-schema.php:286
-msgid "Show newsletter form"
+msgid "Footer logo (empty = header logo)"
 msgstr ""
 
 #: inc/settings-schema.php:287
-msgid "Newsletter heading"
+msgid "About text"
 msgstr ""
 
 #: inc/settings-schema.php:288
-msgid "Newsletter form shortcode"
-msgstr ""
-
-#: inc/settings-schema.php:288
-msgid "Shortcode from your newsletter / forms plugin, e.g. [mc4wp_form]. Takes priority over the action URL."
-msgstr ""
-
-#: inc/settings-schema.php:289
-msgid "Newsletter form action URL"
-msgstr ""
-
-#: inc/settings-schema.php:289
-msgid "Used for a simple email form that posts to an external provider."
-msgstr ""
-
-#: inc/settings-schema.php:290
-msgid "Copyright text"
-msgstr ""
-
-#: inc/settings-schema.php:290
-msgid "Use {year} for the current year. Empty = “© {year} Site name”."
+msgid "Address"
 msgstr ""
 
 #: inc/settings-schema.php:291
-msgid "Show “Powered by Advercio”"
+msgid "Quick links heading"
+msgstr ""
+
+#: inc/settings-schema.php:292
+msgid "Important links heading"
+msgstr ""
+
+#: inc/settings-schema.php:293
+msgid "Contact heading"
+msgstr ""
+
+#: inc/settings-schema.php:294
+msgid "Social links heading"
 msgstr ""
 
 #: inc/settings-schema.php:295
-msgid "Social Media"
+msgid "Show RSS feed icon with social links"
+msgstr ""
+
+#: inc/settings-schema.php:296
+msgid "Show newsletter form"
+msgstr ""
+
+#: inc/settings-schema.php:297
+msgid "Newsletter heading"
+msgstr ""
+
+#: inc/settings-schema.php:298
+msgid "Newsletter form shortcode"
+msgstr ""
+
+#: inc/settings-schema.php:298
+msgid "Shortcode from your newsletter / forms plugin, e.g. [mc4wp_form]. Takes priority over the action URL."
+msgstr ""
+
+#: inc/settings-schema.php:299
+msgid "Newsletter form action URL"
+msgstr ""
+
+#: inc/settings-schema.php:299
+msgid "Used for a simple email form that posts to an external provider."
+msgstr ""
+
+#: inc/settings-schema.php:300
+msgid "Copyright text"
+msgstr ""
+
+#: inc/settings-schema.php:300
+msgid "Use {year} for the current year. Empty = “© {year} Site name”."
+msgstr ""
+
+#: inc/settings-schema.php:301
+msgid "Show “Powered by Advercio”"
 msgstr ""
 
 #: inc/settings-schema.php:305
+msgid "Social Media"
+msgstr ""
+
+#: inc/settings-schema.php:315
 msgid "Show share buttons on articles"
 msgstr ""
 
-#: inc/settings-schema.php:309
+#: inc/settings-schema.php:319
 msgid "Mobile Navigation"
 msgstr ""
 
-#: inc/settings-schema.php:311
+#: inc/settings-schema.php:321
 msgid "Show fixed bottom navigation on mobile"
 msgstr ""
 
-#: inc/settings-schema.php:314
+#: inc/settings-schema.php:324
 msgid "Bottom navigation items (max 5)"
 msgstr ""
 
-#: inc/settings-schema.php:318
+#: inc/settings-schema.php:328
 msgid "Label"
 msgstr ""
 
-#: inc/settings-schema.php:322
+#: inc/settings-schema.php:332
 msgid "Destination"
 msgstr ""
 
-#: inc/settings-schema.php:325
+#: inc/settings-schema.php:335
 msgid "Homepage"
 msgstr ""
 
-#: inc/settings-schema.php:329
+#: inc/settings-schema.php:339
 msgid "Latest updates (posts page)"
 msgstr ""
 
-#: inc/settings-schema.php:330
-#: inc/settings-schema.php:333
+#: inc/settings-schema.php:340
+#: inc/settings-schema.php:343
 msgid "Custom URL"
 msgstr ""
 
-#: inc/settings-schema.php:339
+#: inc/settings-schema.php:349
 msgid "Advertisements"
 msgstr ""
 
-#: inc/settings-schema.php:340
+#: inc/settings-schema.php:350
 msgid "Each placement renders only in its own location. Leave disabled or empty to render nothing (no empty boxes)."
 msgstr ""
 
-#: inc/settings-schema.php:342
+#: inc/settings-schema.php:352
 msgid "Header (beside branding)"
 msgstr ""
 
-#: inc/settings-schema.php:343
+#: inc/settings-schema.php:353
 msgid "Homepage top (below ticker)"
 msgstr ""
 
-#: inc/settings-schema.php:344
+#: inc/settings-schema.php:354
 msgid "Homepage between sections (add “Advertisement” sections in Homepage Layout)"
 msgstr ""
 
-#: inc/settings-schema.php:345
+#: inc/settings-schema.php:355
 #: sidebar.php:10
 msgid "Sidebar"
 msgstr ""
 
-#: inc/settings-schema.php:346
+#: inc/settings-schema.php:356
 msgid "Article top"
 msgstr ""
 
-#: inc/settings-schema.php:349
+#: inc/settings-schema.php:359
 msgid "Article middle"
 msgstr ""
 
-#: inc/settings-schema.php:351
+#: inc/settings-schema.php:361
 msgid "Insert after paragraph"
 msgstr ""
 
-#: inc/settings-schema.php:354
+#: inc/settings-schema.php:364
 msgid "Article bottom"
 msgstr ""
 
-#: inc/settings-schema.php:355
+#: inc/settings-schema.php:365
 msgid "Mobile (below mobile header)"
 msgstr ""
 
-#: inc/settings-schema.php:359
+#: inc/settings-schema.php:369
 msgid "Design Tokens"
 msgstr ""
 
-#: inc/settings-schema.php:361
+#: inc/settings-schema.php:371
 msgid "Navy (primary)"
 msgstr ""
 
-#: inc/settings-schema.php:362
+#: inc/settings-schema.php:372
 msgid "Saffron (accent)"
 msgstr ""
 
-#: inc/settings-schema.php:363
+#: inc/settings-schema.php:373
 msgid "Deep red (breaking)"
 msgstr ""
 
-#: inc/settings-schema.php:364
+#: inc/settings-schema.php:374
 msgid "Light background"
 msgstr ""
 
-#: inc/settings-schema.php:365
+#: inc/settings-schema.php:375
 msgid "Primary text"
 msgstr ""
 
-#: inc/settings-schema.php:366
+#: inc/settings-schema.php:376
 msgid "Secondary text"
 msgstr ""
 
-#: inc/settings-schema.php:367
+#: inc/settings-schema.php:377
 msgid "Content width (px)"
 msgstr ""
 
@@ -1101,31 +1206,31 @@ msgid_plural "%s views"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/template-functions.php:390
+#: inc/template-functions.php:391
 msgid "और पढ़ें"
 msgstr ""
 
-#: inc/template-functions.php:510
-#: inc/template-functions.php:514
-#: inc/template-functions.php:560
+#: inc/template-functions.php:546
+#: inc/template-functions.php:550
+#: inc/template-functions.php:596
 msgid "Breadcrumb"
 msgstr ""
 
 #. translators: %s: search query.
-#: inc/template-functions.php:551
+#: inc/template-functions.php:587
 #, php-format
 msgid "खोज: %s"
 msgstr ""
 
-#: inc/template-functions.php:579
+#: inc/template-functions.php:615
 msgid "Previous page"
 msgstr ""
 
-#: inc/template-functions.php:580
+#: inc/template-functions.php:616
 msgid "Next page"
 msgstr ""
 
-#: inc/template-functions.php:581
+#: inc/template-functions.php:617
 msgid "Page"
 msgstr ""
 
@@ -1278,13 +1383,13 @@ msgid "Copy link"
 msgstr ""
 
 #. translators: %s: video title.
-#: template-parts/cards/card-video.php:35
+#: template-parts/cards/card-video.php:36
 #, php-format
 msgid "Play video: %s"
 msgstr ""
 
 #. translators: %s: video title.
-#: template-parts/cards/card-video.php:46
+#: template-parts/cards/card-video.php:47
 #, php-format
 msgid "Watch video: %s"
 msgstr ""
@@ -1294,31 +1399,32 @@ msgid "Email address"
 msgstr ""
 
 #: template-parts/footer/newsletter.php:23
-msgid "आपका ईमेल"
+msgid "अपना ईमेल दर्ज करें"
 msgstr ""
 
 #: template-parts/footer/newsletter.php:24
-msgid "सदस्यता लें"
+msgid "सब्सक्राइब"
 msgstr ""
 
-#: template-parts/footer/site-footer.php:76
-#: template-parts/footer/site-footer.php:78
+#: template-parts/footer/site-footer.php:100
+#: template-parts/footer/site-footer.php:102
 msgid "Legal"
 msgstr ""
 
-#: template-parts/footer/site-footer.php:82
+#: template-parts/footer/site-footer.php:106
 msgid "Advercio News Portal Theme — Powered by Advercio"
 msgstr ""
 
-#: template-parts/header/topbar.php:33
+#: template-parts/header/topbar.php:32
 msgid "Utility"
 msgstr ""
 
-#: template-parts/homepage/section-banner.php:17
+#: template-parts/homepage/section-banner.php:26
 msgid "Campaign"
 msgstr ""
 
-#: template-parts/homepage/section-category.php:45
+#: template-parts/homepage/section-category.php:48
+#: template-parts/homepage/section-special.php:35
 msgid "इस श्रेणी में अभी कोई समाचार नहीं है।"
 msgstr ""
 
@@ -1353,18 +1459,22 @@ msgid "श्रेणियाँ"
 msgstr ""
 
 #: template-parts/homepage/section-video.php:21
-msgid "सभी वीडियो"
+msgid "सभी देखें"
 msgstr ""
 
-#: template-parts/homepage/ticker.php:31
-msgid "Previous headline"
+#: template-parts/homepage/section-video.php:30
+msgid "अभी कोई वीडियो उपलब्ध नहीं है।"
 msgstr ""
 
 #: template-parts/homepage/ticker.php:32
-msgid "Pause headlines"
+msgid "Previous headline"
 msgstr ""
 
 #: template-parts/homepage/ticker.php:33
+msgid "Pause headlines"
+msgstr ""
+
+#: template-parts/homepage/ticker.php:34
 msgid "Next headline"
 msgstr ""
 

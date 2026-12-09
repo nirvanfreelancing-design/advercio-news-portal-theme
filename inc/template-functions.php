@@ -169,9 +169,10 @@ function advercio_np_views( $post_id ) {
  */
 function advercio_np_card_meta( $post ) {
 	$post = get_post( $post );
-	echo '<div class="anp-meta">';
-	advercio_np_icon( 'clock', array( 'size' => 13 ) );
+	echo '<div class="anp-meta"><span class="anp-meta__date">';
+	advercio_np_icon( 'calendar', array( 'size' => 14 ) );
 	advercio_np_post_date( $post );
+	echo '</span>';
 	advercio_np_views( $post->ID );
 	echo '</div>';
 }
@@ -385,10 +386,11 @@ function advercio_np_section_heading( $title, $icon = '', $more_url = '', $more 
 	echo '<span>' . esc_html( $title ) . '</span></h2>';
 	if ( $more_url ) {
 		printf(
-			'<a class="anp-section-head__more" href="%1$s">%2$s%3$s</a>',
+			'<a class="anp-section-head__more" href="%1$s">%2$s%3$s<span class="screen-reader-text">: %4$s</span></a>',
 			esc_url( $more_url ),
 			esc_html( $more ? $more : __( 'और पढ़ें', 'advercio-news-portal-theme' ) ),
-			advercio_np_get_icon( 'chevron-right', array( 'size' => 14 ) ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- kses'd SVG.
+			advercio_np_get_icon( 'arrow-right', array( 'size' => 14 ) ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- kses'd SVG.
+			esc_html( $title )
 		);
 	}
 	echo '</div>';
@@ -416,6 +418,28 @@ function advercio_np_brand_title() {
 function advercio_np_brand_tagline() {
 	$tagline = (string) advercio_np_get_setting( 'general.brand_tagline' );
 	return '' !== $tagline ? $tagline : get_bloginfo( 'description' );
+}
+
+/**
+ * Text wordmark used when no custom logo image is set.
+ *
+ * @param string $css_class Extra CSS class.
+ * @return string Safe HTML, or empty string when both lines are empty.
+ */
+function advercio_np_wordmark( $css_class = '' ) {
+	$first  = trim( (string) advercio_np_get_setting( 'general.wordmark_primary' ) );
+	$second = trim( (string) advercio_np_get_setting( 'general.wordmark_secondary' ) );
+	if ( '' === $first && '' === $second ) {
+		return '';
+	}
+	$html = '<span class="' . esc_attr( trim( 'anp-wordmark ' . $css_class ) ) . '" aria-hidden="true">';
+	if ( '' !== $first ) {
+		$html .= '<span class="anp-wordmark__primary">' . esc_html( $first ) . '</span>';
+	}
+	if ( '' !== $second ) {
+		$html .= '<span class="anp-wordmark__secondary">' . esc_html( $second ) . '</span>';
+	}
+	return $html . '</span>';
 }
 
 /**
@@ -454,7 +478,7 @@ function advercio_np_logo_img( $css_class = 'anp-logo__img', $override_id = 0 ) 
  */
 function advercio_np_social_links() {
 	$out = array();
-	foreach ( array( 'facebook', 'x', 'youtube', 'instagram', 'whatsapp', 'telegram', 'linkedin', 'koo' ) as $network ) {
+	foreach ( array( 'youtube', 'facebook', 'x', 'instagram', 'whatsapp', 'telegram', 'linkedin', 'koo' ) as $network ) {
 		$url = (string) advercio_np_get_setting( 'social.' . $network );
 		if ( $url ) {
 			$out[ $network ] = $url;
@@ -467,21 +491,33 @@ function advercio_np_social_links() {
  * Output social profile icon links.
  *
  * @param string $css_class List class.
- * @param int    $size  Icon size.
+ * @param int    $size      Icon size.
+ * @param bool   $solid     Use the solid brand-style glyphs where available.
+ * @param bool   $rss       Append an RSS feed link.
  */
-function advercio_np_social_list( $css_class = 'anp-social', $size = 16 ) {
+function advercio_np_social_list( $css_class = 'anp-social', $size = 16, $solid = false, $rss = false ) {
 	$links = advercio_np_social_links();
-	if ( ! $links ) {
+	if ( ! $links && ! $rss ) {
 		return;
 	}
 	$icons = advercio_np_icon_library();
 	echo '<ul class="' . esc_attr( $css_class ) . '">';
 	foreach ( $links as $network => $url ) {
+		$icon = ( $solid && isset( $icons[ $network . '-solid' ] ) ) ? $network . '-solid' : $network;
 		printf(
-			'<li><a href="%1$s" target="_blank" rel="noopener me" aria-label="%2$s">%3$s</a></li>',
+			'<li class="anp-social__item anp-social__item--%4$s"><a href="%1$s" target="_blank" rel="noopener me" aria-label="%2$s">%3$s</a></li>',
 			esc_url( $url ),
 			esc_attr( $icons[ $network ]['label'] ),
-			advercio_np_get_icon( $network, array( 'size' => $size ) ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- kses'd SVG.
+			advercio_np_get_icon( $icon, array( 'size' => $size ) ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- kses'd SVG.
+			esc_attr( $network )
+		);
+	}
+	if ( $rss ) {
+		printf(
+			'<li class="anp-social__item anp-social__item--rss"><a href="%1$s" aria-label="%2$s">%3$s</a></li>',
+			esc_url( get_feed_link() ),
+			esc_attr__( 'RSS feed', 'advercio-news-portal-theme' ),
+			advercio_np_get_icon( 'rss', array( 'size' => $size ) ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- kses'd SVG.
 		);
 	}
 	echo '</ul>';

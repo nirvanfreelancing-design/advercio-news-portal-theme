@@ -14,7 +14,6 @@ $advercio_np_panchang = advercio_np_panchang_text();
 		<div class="anp-topbar__info">
 			<?php if ( advercio_np_get_setting( 'general.topbar_date' ) ) : ?>
 				<span class="anp-topbar__date">
-					<?php advercio_np_icon( 'calendar', array( 'size' => 14 ) ); ?>
 					<time datetime="<?php echo esc_attr( wp_date( 'Y-m-d' ) ); ?>"><?php echo esc_html( advercio_np_format_date( time(), true ) ); ?></time>
 				</span>
 			<?php endif; ?>
@@ -37,7 +36,7 @@ $advercio_np_panchang = advercio_np_panchang_text();
 					)
 				);
 			}
-			advercio_np_social_list( 'anp-social anp-social--topbar', 14 );
+			advercio_np_social_list( 'anp-social anp-social--topbar', 20, true );
 			?>
 		</div>
 	</div>

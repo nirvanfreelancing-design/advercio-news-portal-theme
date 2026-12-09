@@ -16,7 +16,8 @@ $advercio_np_t = advercio_np_get_setting( 'ticker' );
 ?>
 <section class="anp-ticker" aria-label="<?php echo esc_attr( $advercio_np_t['label'] ); ?>" data-anp-ticker data-duration="<?php echo (int) $advercio_np_t['duration']; ?>">
 	<div class="anp-container anp-ticker__inner">
-		<h2 class="anp-ticker__label"><span class="anp-ticker__pulse" aria-hidden="true"></span><?php echo esc_html( $advercio_np_t['label'] ); ?></h2>
+		<h2 class="anp-ticker__label"><?php echo esc_html( $advercio_np_t['label'] ); ?></h2>
+		<span class="anp-ticker__chevron" aria-hidden="true"><?php advercio_np_icon( 'chevron-right', array( 'size' => 18 ) ); ?></span>
 		<div class="anp-ticker__viewport">
 			<ul class="anp-ticker__list" aria-live="off">
 				<?php foreach ( $advercio_np_posts as $advercio_np_i => $advercio_np_post ) : ?>

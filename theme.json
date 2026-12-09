@@ -3,7 +3,7 @@
 	"version": 3,
 	"settings": {
 		"appearanceTools": false,
-		"layout": { "contentSize": "820px", "wideSize": "1240px" },
+		"layout": { "contentSize": "820px", "wideSize": "1120px" },
 		"color": {
 			"defaultPalette": false,
 			"defaultGradients": false,

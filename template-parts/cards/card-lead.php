@@ -10,9 +10,9 @@ defined( 'ABSPATH' ) || exit;
 $advercio_np_post = $args['post'];
 $advercio_np_h    = isset( $args['heading'] ) && in_array( $args['heading'], array( 'h2', 'h3' ), true ) ? $args['heading'] : 'h3';
 ?>
-<article class="anp-card anp-card--lead">
+<article class="anp-card anp-card--lead<?php echo ! empty( $args['compact'] ) ? ' anp-card--lead-compact' : ''; ?>">
 	<a class="anp-card__media" href="<?php the_permalink( $advercio_np_post ); ?>" tabindex="-1" aria-hidden="true">
-		<?php advercio_np_post_image( $advercio_np_post, 'anp-card', array( 'sizes' => '(max-width: 767px) 100vw, 400px' ) ); ?>
+		<?php advercio_np_post_image( $advercio_np_post, 'anp-card', array( 'sizes' => ! empty( $args['compact'] ) ? '(max-width: 767px) 40vw, 300px' : '(max-width: 767px) 100vw, 400px' ) ); ?>
 	</a>
 	<div class="anp-card__body">
 		<?php if ( ! empty( $args['badge'] ) ) : ?>

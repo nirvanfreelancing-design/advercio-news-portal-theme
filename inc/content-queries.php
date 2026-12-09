@@ -705,3 +705,13 @@ function advercio_np_video_data( $post ) {
 		'duration'   => sanitize_text_field( (string) get_post_meta( $post->ID, ADVERCIO_NP_META_DURATION, true ) ),
 	);
 }
+
+/**
+ * Whether the campaign banner is enabled and has an image or a headline.
+ *
+ * @return bool
+ */
+function advercio_np_banner_has_content() {
+	$banner = advercio_np_get_setting( 'banner' );
+	return ! empty( $banner['enabled'] ) && ( ! empty( $banner['image_desktop'] ) || '' !== trim( (string) $banner['headline'] ) );
+}

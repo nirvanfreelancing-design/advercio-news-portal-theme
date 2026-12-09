@@ -104,3 +104,6 @@
 	.anp-post-nav .nav-next { grid-column: auto; }
 	.anp-byline { gap: 6px 12px; font-size: 13px; }
 }
+
+/* The byline uses its own spacing; no separator before the view count. */
+.anp-byline .anp-views::before { content: none; }

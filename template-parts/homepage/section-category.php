@@ -32,7 +32,10 @@ if ( ! $advercio_np_posts && ! $args['partial'] ) {
 $advercio_np_id      = 'anp-sec-' . (int) $args['index'];
 $advercio_np_layout  = $advercio_np_s['layout'];
 $advercio_np_classes = array( 'anp-block', 'anp-block--' . $advercio_np_layout, 'anp-col--' . $advercio_np_s['width'], 'anp-bg--' . $advercio_np_s['background'] );
-$advercio_np_lead    = in_array( $advercio_np_layout, array( 'lead-list', 'lead-grid' ), true ) ? array_shift( $advercio_np_posts ) : null;
+if ( ! empty( $args['divider'] ) ) {
+	$advercio_np_classes[] = 'anp-has-divider';
+}
+$advercio_np_lead    = in_array( $advercio_np_layout, array( 'lead-list', 'lead-grid', 'lead-bullets' ), true ) ? array_shift( $advercio_np_posts ) : null;
 
 if ( ! $args['partial'] ) {
 	echo '<div class="anp-band anp-bg--' . esc_attr( $advercio_np_s['background'] ) . '"><div class="anp-container">';
@@ -47,10 +50,20 @@ if ( ! $args['partial'] ) {
 		<div class="anp-block__body">
 			<?php
 			if ( $advercio_np_lead ) {
-				advercio_np_card( $advercio_np_lead, 'lead', array( 'excerpt' => $advercio_np_s['show_excerpt'], 'heading' => 'h3', 'badge' => ! $advercio_np_term ) );
+				advercio_np_card(
+					$advercio_np_lead,
+					'lead',
+					array(
+						'excerpt' => $advercio_np_s['show_excerpt'] && 'lead-bullets' !== $advercio_np_layout,
+						'heading' => 'h3',
+						'badge'   => ! $advercio_np_term,
+						'compact' => 'lead-bullets' === $advercio_np_layout,
+					)
+				);
 			}
 			if ( $advercio_np_posts ) {
 				$advercio_np_variant = in_array( $advercio_np_layout, array( 'grid', 'lead-grid' ), true ) ? 'grid' : 'row';
+				$advercio_np_variant = 'lead-bullets' === $advercio_np_layout ? 'bullet' : $advercio_np_variant;
 				echo '<div class="anp-block__list anp-block__list--' . esc_attr( $advercio_np_variant ) . '">';
 				foreach ( $advercio_np_posts as $advercio_np_post ) {
 					advercio_np_card( $advercio_np_post, $advercio_np_variant, array( 'heading' => 'h3', 'badge' => ! $advercio_np_term ) );

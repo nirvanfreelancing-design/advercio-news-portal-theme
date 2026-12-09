@@ -178,6 +178,14 @@ for ( $i = 0; $i < 5; $i++ ) {
 	set_post_thumbnail( $id, $images[ ( $i + 1 ) % count( $images ) ] );
 }
 
+// Remove WordPress's sample content so it does not compete with fixtures.
+foreach ( array( 'hello-world' => 'post', 'sample-page' => 'page' ) as $sample => $type ) {
+	$found = get_page_by_path( $sample, OBJECT, $type );
+	if ( $found ) {
+		wp_delete_post( $found->ID, true );
+	}
+}
+
 // Non-public posts that must never surface (checked by tests).
 wp_insert_post( array( 'post_title' => 'DRAFT-SHOULD-NOT-APPEAR', 'post_status' => 'draft', 'post_category' => array( $cat_ids['rashtra'] ), 'post_content' => '[TEST]' ) );
 wp_insert_post( array( 'post_title' => 'PRIVATE-SHOULD-NOT-APPEAR', 'post_status' => 'private', 'post_category' => array( $cat_ids['rashtra'] ), 'post_content' => '[TEST]' ) );
@@ -210,6 +218,9 @@ function anp_seed_menu( $name, $location, $items ) {
 		} else {
 			$args += array( 'menu-item-type' => 'custom', 'menu-item-url' => $item['url'] );
 		}
+		if ( isset( $item['classes'] ) ) {
+			$args['menu-item-classes'] = $item['classes'];
+		}
 		if ( isset( $item['parent'] ) ) {
 			$args['menu-item-parent-id'] = $parent_map[ $item['parent'] ];
 		}
@@ -220,77 +231,96 @@ function anp_seed_menu( $name, $location, $items ) {
 	set_theme_mod( 'nav_menu_locations', $locations );
 }
 
+// Reference order; every category item gets a sub-menu (dropdown chevrons in
+// the reference); video + gallery are highlighted at the end of the bar via
+// the theme's menu CSS classes.
 $primary = array( 'home' => array( 'title' => 'होम', 'url' => home_url( '/' ) ) );
-foreach ( array( 'rashtra', 'samaj', 'sanskriti', 'shiksha', 'dharm', 'uttar-pradesh', 'vichar', 'vishesh', 'media', 'video', 'photo-gallery' ) as $slug ) {
+foreach ( array( 'rashtra', 'samaj', 'sanskriti', 'shiksha', 'dharm', 'vichar', 'uttar-pradesh', 'vishesh', 'media', 'video', 'photo-gallery' ) as $slug ) {
 	$primary[ $slug ] = array( 'title' => $cats[ $slug ], 'cat' => $cat_ids[ $slug ] );
+	if ( ! in_array( $slug, array( 'video', 'photo-gallery' ), true ) ) {
+		$primary[ 'sub-' . $slug ] = array( 'title' => $cats[ $slug ] . ' — सभी', 'cat' => $cat_ids[ $slug ], 'parent' => $slug );
+	}
 }
+$primary['video']['classes']         = 'anp-menu-end anp-highlight anp-icon-video-solid';
+$primary['photo-gallery']['classes'] = 'anp-icon-image';
 $primary['sub1'] = array( 'title' => 'संपादकीय', 'cat' => $cat_ids['vichar'], 'parent' => 'vichar' );
 $primary['sub2'] = array( 'title' => 'खाली श्रेणी', 'cat' => $cat_ids['khali'], 'parent' => 'vichar' );
 anp_seed_menu( 'Primary (test)', 'primary', $primary );
 anp_seed_menu( 'Top bar (test)', 'topbar', array( array( 'title' => 'हमारे बारे में', 'page' => $pages['about'] ), array( 'title' => 'संपर्क', 'page' => $pages['contact'] ), array( 'title' => 'मीडिया किट', 'page' => $pages['media-kit'] ) ) );
-anp_seed_menu( 'Footer quick (test)', 'footer', array( array( 'title' => 'राष्ट्र', 'cat' => $cat_ids['rashtra'] ), array( 'title' => 'समाज', 'cat' => $cat_ids['samaj'] ), array( 'title' => 'संस्कृति', 'cat' => $cat_ids['sanskriti'] ), array( 'title' => 'वीडियो', 'cat' => $cat_ids['video'] ) ) );
+anp_seed_menu( 'Footer quick (test)', 'footer', array( array( 'title' => 'हमारे बारे में', 'page' => $pages['about'] ), array( 'title' => 'संपर्क', 'page' => $pages['contact'] ), array( 'title' => 'गोपनीयता नीति', 'page' => $pages['privacy-policy'] ), array( 'title' => 'उपयोग की शर्तें', 'page' => $pages['terms'] ) ) );
 anp_seed_menu( 'Footer important (test)', 'footer-2', array( array( 'title' => 'हमारे बारे में', 'page' => $pages['about'] ), array( 'title' => 'मीडिया किट', 'page' => $pages['media-kit'] ), array( 'title' => 'संपर्क', 'page' => $pages['contact'] ) ) );
 anp_seed_menu( 'Legal (test)', 'legal', array( array( 'title' => 'गोपनीयता नीति', 'page' => $pages['privacy-policy'] ), array( 'title' => 'नियम एवं शर्तें', 'page' => $pages['terms'] ) ) );
 
-// Logo.
-$logo = anp_seed_image( 320, 320, 'LOGO', array( 237, 112, 21 ) );
-set_theme_mod( 'custom_logo', $logo );
+// No logo image: the reference uses the text wordmark (VSK / Awadh), which
+// the theme renders from settings. (Image logos are covered by a test that
+// sets custom_logo temporarily.)
+remove_theme_mod( 'custom_logo' );
 
 update_option( 'blogname', 'VSK Awadh' );
 update_option( 'blogdescription', 'राष्ट्र | समाज | संस्कृति' );
-update_option( 'permalink_structure', '/%postname%/' );
+$GLOBALS['wp_rewrite']->set_permalink_structure( '/%postname%/' );
 update_option( 'timezone_string', 'Asia/Kolkata' );
 flush_rewrite_rules();
 
 // Theme settings for the fixture site (category IDs looked up, not hardcoded).
-$icons = array( 'rashtra' => 'flag', 'samaj' => 'people', 'sanskriti' => 'diya', 'shiksha' => 'book', 'dharm' => 'temple', 'uttar-pradesh' => 'map', 'vichar' => 'bulb', 'vishesh' => 'star' );
+$icons = array( 'rashtra' => 'flag-solid', 'samaj' => 'people-solid', 'sanskriti' => 'temple-solid', 'shiksha' => 'mortarboard', 'dharm' => 'om', 'uttar-pradesh' => 'state-map', 'vichar' => 'book-solid', 'vishesh' => 'image-solid' );
 $shortcuts = array();
 foreach ( $icons as $slug => $icon ) {
 	$shortcuts[] = array( 'enabled' => true, 'category' => $cat_ids[ $slug ], 'label' => '', 'icon' => $icon, 'url' => '' );
 }
+// Reference composition first (four quarter-width category blocks, then
+// video 9/24 + special 8/24 + campaign box 7/24), followed by extra sections
+// that exercise the other layouts in tests.
 $sections   = array();
 $sections[] = array( 'enabled' => true, 'type' => 'featured' );
 $sections[] = array( 'enabled' => true, 'type' => 'shortcuts' );
-foreach ( array( 'rashtra', 'samaj', 'sanskriti' ) as $slug ) {
-	$sections[] = array( 'enabled' => true, 'type' => 'category', 'category' => $cat_ids[ $slug ], 'icon' => $icons[ $slug ], 'limit' => 5, 'layout' => 'lead-list', 'width' => 'third', 'source' => 'category' );
+foreach ( array( 'rashtra', 'samaj', 'sanskriti', 'uttar-pradesh' ) as $slug ) {
+	$sections[] = array( 'enabled' => true, 'type' => 'category', 'category' => $cat_ids[ $slug ], 'icon' => $icons[ $slug ], 'limit' => 3, 'layout' => 'lead-bullets', 'width' => 'quarter', 'source' => 'category' );
 }
-$sections[] = array( 'enabled' => true, 'type' => 'video', 'width' => 'full', 'background' => 'navy' );
-foreach ( array( 'shiksha', 'dharm', 'uttar-pradesh' ) as $slug ) {
-	$sections[] = array( 'enabled' => true, 'type' => 'category', 'category' => $cat_ids[ $slug ], 'icon' => $icons[ $slug ], 'limit' => 5, 'layout' => 'lead-list', 'width' => 'third', 'source' => 'category' );
-}
-$sections[] = array( 'enabled' => true, 'type' => 'banner' );
-$sections[] = array( 'enabled' => true, 'type' => 'special', 'background' => 'light' );
-$sections[] = array( 'enabled' => true, 'type' => 'category', 'category' => $cat_ids['vichar'], 'icon' => 'bulb', 'limit' => 4, 'layout' => 'grid', 'width' => 'full', 'source' => 'category' );
+$sections[] = array( 'enabled' => true, 'type' => 'video', 'width' => 'wide-third', 'icon' => 'play-circle' );
+$sections[] = array( 'enabled' => true, 'type' => 'special', 'width' => 'third', 'icon' => 'image-solid', 'limit' => 2 );
+$sections[] = array( 'enabled' => true, 'type' => 'banner', 'width' => 'narrow-third' );
 $sections[] = array( 'enabled' => true, 'type' => 'gallery' );
+foreach ( array( 'shiksha', 'dharm' ) as $slug ) {
+	$sections[] = array( 'enabled' => true, 'type' => 'category', 'category' => $cat_ids[ $slug ], 'icon' => $icons[ $slug ], 'limit' => 5, 'layout' => 'lead-list', 'width' => 'third', 'source' => 'category' );
+}
 $sections[] = array( 'enabled' => true, 'type' => 'category', 'category' => $cat_ids['khali'], 'limit' => 4, 'layout' => 'lead-list', 'width' => 'third', 'source' => 'category' );
+$sections[] = array( 'enabled' => true, 'type' => 'category', 'category' => $cat_ids['vichar'], 'icon' => 'book-solid', 'limit' => 4, 'layout' => 'grid', 'width' => 'full', 'source' => 'category' );
 
-$banner_img = anp_seed_image( 2400, 400, 'BANNER', array( 20, 43, 69 ) );
+$banner_img = anp_seed_image( 2400, 400, 'BANNER', array( 20, 43, 69 ) ); // Used by the image-banner test.
+update_option( 'anp_test_banner_image', $banner_img );
+
+// Simulated view-count provider for staging only (a real site would use a
+// counter plugin). Values are stored per post and clearly fixture data.
+foreach ( get_posts( array( 'numberposts' => -1, 'tag' => 'anp-test-fixture', 'fields' => 'ids' ) ) as $pid ) {
+	update_post_meta( $pid, '_anp_test_views', wp_rand( 800, 6000 ) );
+}
 
 // Sanitise through the theme so stored data matches what the admin would save.
 wp_set_current_user( $author->ID );
 $settings = advercio_np_sanitize_settings(
 	array(
-		'general'   => array( 'brand_title' => 'विश्व संवाद केंद्र, अवध', 'brand_tagline' => 'राष्ट्र | समाज | संस्कृति', 'skyline_enabled' => 1, 'topbar_enabled' => 1, 'topbar_date' => 1, 'search_enabled' => 1, 'hindi_dates' => 1, 'view_provider' => 'none', 'avoid_duplicates' => 1, 'cache_minutes' => 10 ),
-		'ticker'    => array( 'enabled' => 1, 'label' => 'ब्रेकिंग न्यूज़', 'source' => 'flagged', 'count' => 6, 'duration' => 5, 'controls' => 1 ),
-		'featured'  => array( 'source' => 'flagged', 'slides' => 4, 'supporting' => 4, 'supporting_source' => 'latest', 'order' => 'priority', 'autoplay' => 1, 'interval' => 6, 'show_excerpt' => 1 ),
+		'general'   => array( 'brand_title' => 'विश्व संवाद केंद्र, अवध', 'brand_tagline' => 'राष्ट्र | समाज | संस्कृति', 'wordmark_primary' => 'VSK', 'wordmark_secondary' => 'Awadh', 'skyline_enabled' => 1, 'topbar_enabled' => 1, 'topbar_date' => 1, 'panchang_text' => '[TEST] पंचांग पाठ (संपादक द्वारा दर्ज)', 'search_enabled' => 1, 'hindi_dates' => 1, 'view_provider' => 'filter', 'avoid_duplicates' => 1, 'cache_minutes' => 10 ),
+		'ticker'    => array( 'enabled' => 1, 'label' => 'ताजा ख़बर', 'source' => 'flagged', 'count' => 6, 'duration' => 5, 'controls' => 1 ),
+		'featured'  => array( 'source' => 'flagged', 'slides' => 4, 'supporting' => 3, 'supporting_source' => 'latest', 'order' => 'priority', 'autoplay' => 1, 'interval' => 6, 'show_excerpt' => 1 ),
 		'shortcuts' => array( 'items' => $shortcuts ),
 		'sections'  => array( 'items' => $sections ),
 		'media'     => array( 'video_title' => 'वीडियो', 'video_source' => 'auto', 'video_category' => $cat_ids['video'], 'video_count' => 4, 'video_play' => 'inline', 'gallery_title' => 'फोटो गैलरी', 'gallery_source' => 'auto', 'gallery_category' => $cat_ids['photo-gallery'], 'gallery_count' => 5, 'special_title' => 'विशेष', 'special_source' => 'category', 'special_category' => $cat_ids['vishesh'], 'special_count' => 4 ),
-		'banner'    => array( 'enabled' => 1, 'image_desktop' => $banner_img, 'headline' => '[TEST] अभियान बैनर शीर्षक', 'description' => 'परीक्षण अभियान विवरण।', 'button' => 'और जानें', 'url' => home_url( '/vishesh/' ) ),
-		'footer'    => array( 'about' => '[TEST] विश्व संवाद केंद्र, अवध — परीक्षण विवरण।', 'address' => 'लखनऊ, उत्तर प्रदेश', 'phone' => '+91 00000 00000', 'email' => 'test@example.test', 'quick_title' => 'त्वरित लिंक', 'important_title' => 'महत्वपूर्ण लिंक', 'contact_title' => 'संपर्क करें', 'newsletter_enabled' => 1, 'newsletter_title' => 'न्यूज़लेटर', 'newsletter_action' => 'https://example.test/subscribe', 'powered_by' => 1 ),
+		'banner'    => array( 'enabled' => 1, 'image_desktop' => 0, 'headline' => '[TEST] अभियान शीर्षक', 'description' => '(2025 – 2026)', 'tagline' => 'सेवा | संगठन | संस्कार', 'decoration' => 1, 'button' => 'विशेष श्रृंखला देखें', 'url' => home_url( '/category/vishesh/' ) ),
+		'footer'    => array( 'about' => '', 'address' => '', 'phone' => '', 'email' => '', 'quick_title' => 'त्वरित लिंक', 'important_title' => 'महत्वपूर्ण लिंक', 'contact_title' => 'संपर्क करें', 'connect_title' => 'हमसे जुड़ें', 'rss' => 1, 'newsletter_enabled' => 1, 'newsletter_title' => 'समाचार अपडेट प्राप्त करें', 'newsletter_action' => 'https://example.test/subscribe', 'powered_by' => 1 ),
 		'social'    => array( 'facebook' => 'https://facebook.com/example', 'x' => 'https://x.com/example', 'youtube' => 'https://youtube.com/@example', 'instagram' => 'https://instagram.com/example', 'share_buttons' => 1 ),
 		'mobile'    => array( 'bottom_nav' => 1, 'items' => array(
 			array( 'label' => 'होम', 'icon' => 'home', 'target' => 'home' ),
-			array( 'label' => 'वीडियो', 'icon' => 'video', 'target' => 'video' ),
-			array( 'label' => 'फोटो गैलरी', 'icon' => 'camera', 'target' => 'gallery' ),
-			array( 'label' => 'विशेष', 'icon' => 'star', 'target' => 'special' ),
-			array( 'label' => 'अपडेट्स', 'icon' => 'bell', 'target' => 'latest' ),
+			array( 'label' => 'वीडियो', 'icon' => 'circle-play', 'target' => 'video' ),
+			array( 'label' => 'फोटो गैलरी', 'icon' => 'image', 'target' => 'gallery' ),
+			array( 'label' => 'विशेष', 'icon' => 'book', 'target' => 'special' ),
+			array( 'label' => 'अपडेट', 'icon' => 'bell', 'target' => 'latest' ),
 		) ),
 		'ads'       => array(
 			'article_middle' => array( 'enabled' => 1, 'device' => 'all', 'label' => 1, 'code' => '<div style="background:#eee;padding:30px">[TEST AD] Article middle</div>', 'paragraph' => 2 ),
 			'home_top'       => array( 'enabled' => 0, 'device' => 'all', 'label' => 1, 'code' => '' ),
 		),
-		'design'    => array( 'navy' => '#142B45', 'saffron' => '#ED7015', 'red' => '#A51D16', 'bg' => '#F7F8FA', 'text' => '#17212B', 'muted' => '#68717D', 'container' => 1240 ),
+		'design'    => array( 'navy' => '#142B45', 'saffron' => '#ED7015', 'red' => '#A51D16', 'bg' => '#F7F8FA', 'text' => '#17212B', 'muted' => '#68717D', 'container' => 1120 ),
 	)
 );
 update_option( ADVERCIO_NP_OPTION, $settings );
