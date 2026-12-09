@@ -93,11 +93,12 @@ function advercio_np_ap_panels() {
 		),
 		'sections'    => array(
 			'title'       => __( 'News Sections', 'advercio-news-portal-theme' ),
-			'description' => __( 'Section headings, the Video section and the Vishesh section.', 'advercio-news-portal-theme' ),
+			'description' => __( 'Section headings, the Video section, the Vishesh section and the row they share.', 'advercio-news-portal-theme' ),
 			'sections'    => array(
 				'sections_heading' => __( 'Section headings', 'advercio-news-portal-theme' ),
 				'sections_video'   => __( 'Video section', 'advercio-news-portal-theme' ),
 				'sections_special' => __( 'Vishesh section', 'advercio-news-portal-theme' ),
+				'sections_pair'    => __( 'Video & Vishesh row', 'advercio-news-portal-theme' ),
 			),
 		),
 		'cards'       => array(
@@ -502,7 +503,7 @@ function advercio_np_ap_schema() {
 	$s['video_title_size'] = $size( 'sections_video', __( 'Video title size', 'advercio-news-portal-theme' ), 12, 30, array( array( '.anp-video .anp-card__title, .anp-block--video .anp-card--video-overlay .anp-card__title, .anp-player__caption .anp-card__title', 'font-size' ) ), array( 'original' => '16 / 16 / 16' ) );
 	$s['video_title_weight'] = $select( 'sections_video', __( 'Video title weight', 'advercio-news-portal-theme' ), array( '600' => __( 'Semi-bold', 'advercio-news-portal-theme' ), '800' => __( 'Extra bold (original)', 'advercio-news-portal-theme' ) ), array( '600' => array( '.anp-video .anp-card__title' => 'font-weight:600' ), '800' => array() ) );
 	$s['video_meta']      = $toggle( 'sections_video', __( 'Video dates', 'advercio-news-portal-theme' ), $hide_only, array( 'hide' => array( '.anp-video .anp-meta, .anp-player__duration' => 'display:none' ) ) );
-	$s['video_layout']    = $select( 'sections_video', __( 'Video card layout', 'advercio-news-portal-theme' ), array( 'below' => __( 'Title below the video', 'advercio-news-portal-theme' ) ), array(), array( 'markup' => true, 'description' => __( 'Theme default: title over the bottom of the video.', 'advercio-news-portal-theme' ) ) );
+	$s['video_layout']    = $select( 'sections_video', __( 'Video card layout', 'advercio-news-portal-theme' ), array( 'below' => __( 'Title below the video', 'advercio-news-portal-theme' ), 'overlay' => __( 'Title over the video', 'advercio-news-portal-theme' ) ), array(), array( 'markup' => true, 'description' => __( 'Theme default: title over the bottom of the video; below the video when Video and Vishesh share a row on their own.', 'advercio-news-portal-theme' ) ) );
 
 	$s['special_icon']    = array( 'section' => 'sections_special', 'label' => __( 'Vishesh heading icon', 'advercio-news-portal-theme' ), 'type' => 'select', 'choices' => array( '' => __( 'Theme default (set per section)', 'advercio-news-portal-theme' ), 'none' => __( 'No icon', 'advercio-news-portal-theme' ) ) + advercio_np_ap_icon_choices(), 'markup' => true );
 	$s['special_bg']      = $color( 'sections_special', __( 'Vishesh section background', 'advercio-news-portal-theme' ), array( array( '.anp-block--special, .anp-band--special', 'background' ), array( '.anp-home-grid > .anp-block--special', 'padding', '14px' ), array( '.anp-home-grid > .anp-block--special', 'border-radius', 'var(--anp-radius)' ) ), '' );
@@ -515,7 +516,35 @@ function advercio_np_ap_schema() {
 	$s['special_title_size'] = $size( 'sections_special', __( 'Vishesh headline size', 'advercio-news-portal-theme' ), 12, 26, array( array( '.anp-special .anp-card__title, .anp-block--special .anp-card--row .anp-card__title', 'font-size' ) ), array( 'original' => '16 / 16 / 15' ) );
 	$s['special_meta']    = $toggle( 'sections_special', __( 'Vishesh dates', 'advercio-news-portal-theme' ), $hide_only, array( 'hide' => array( '.anp-special .anp-meta__date, .anp-block--special .anp-meta__date' => 'display:none' ) ) );
 	$s['special_source']  = $toggle( 'sections_special', __( '“Facebook” source label', 'advercio-news-portal-theme' ), $hide_only, array( 'hide' => array( '.anp-special .anp-meta__source, .anp-special .anp-card--facebook .anp-badge--text' => 'display:none' ) ) );
-	$s['special_layout']  = $select( 'sections_special', __( 'Vishesh card layout', 'advercio-news-portal-theme' ), array( 'cards' => __( 'Boxed cards', 'advercio-news-portal-theme' ), 'text' => __( 'Headlines only (no images)', 'advercio-news-portal-theme' ) ), array( 'cards' => array( '.anp-block--special .anp-card--row' => 'padding:10px;background:#fff;border:1px solid var(--anp-border);border-radius:var(--anp-radius)', '.anp-block--special .anp-card--row + .anp-card--row' => 'margin-top:12px' ), 'text' => array( '.anp-block--special .anp-card--row' => 'grid-template-columns:1fr;border-bottom:1px solid var(--anp-border);padding:10px 0', '.anp-block--special .anp-card--row > .anp-card__media' => 'display:none' ) ) );
+	$s['special_layout']  = $select( 'sections_special', __( 'Vishesh card layout', 'advercio-news-portal-theme' ), array( 'cards' => __( 'Boxed cards', 'advercio-news-portal-theme' ), 'text' => __( 'Headlines only (no images)', 'advercio-news-portal-theme' ) ), array( 'cards' => array( '.anp-block--special .anp-card--row' => 'padding:10px;background:#fff;border:1px solid var(--anp-border);border-radius:var(--anp-radius)', '.anp-block--special .anp-card--row + .anp-card--row' => 'margin-top:12px' ), 'text' => array( '.anp-block--special .anp-card--row' => 'grid-template-columns:1fr;border-bottom:1px solid var(--anp-border);padding:10px 0', '.anp-block--special .anp-card--row > .anp-card__media, .anp-block--special .anp-card--feature > .anp-card__media' => 'display:none' ) ) );
+	$s['special_fb_layout'] = $select( 'sections_special', __( 'Latest Facebook post', 'advercio-news-portal-theme' ), array( 'feature' => __( 'Featured card (large image, text below)', 'advercio-news-portal-theme' ), 'row' => __( 'Small row beside the text (v1.1.1)', 'advercio-news-portal-theme' ) ), array(), array( 'markup' => true, 'description' => __( 'Theme default: a featured card when Video and Vishesh share a row on their own, otherwise a small row.', 'advercio-news-portal-theme' ) ) );
+	$s['special_fb_excerpt'] = $toggle( 'sections_special', __( 'Facebook post text under the headline', 'advercio-news-portal-theme' ), $hide_only, array( 'hide' => array( '.anp-special .anp-card--feature .anp-card__excerpt' => 'display:none' ) ) );
+	$s['special_fb_link']  = $toggle( 'sections_special', __( '“Facebook पर देखें” link', 'advercio-news-portal-theme' ), $hide_only, array( 'hide' => array( '.anp-special .anp-card__fb-link' => 'display:none' ) ) );
+
+	/* ------------------------------------------------- Video & Vishesh row */
+	$s['pair_columns']     = $select(
+		'sections_pair',
+		__( 'Column proportions (desktop & tablet)', 'advercio-news-portal-theme' ),
+		array(
+			'14-10'      => __( 'Wider video (58 : 42)', 'advercio-news-portal-theme' ),
+			'13-11'      => __( 'Slightly wider video (54 : 46)', 'advercio-news-portal-theme' ),
+			'11-13'      => __( 'Slightly wider Vishesh (46 : 54)', 'advercio-news-portal-theme' ),
+			'10-14'      => __( 'Wider Vishesh (42 : 58)', 'advercio-news-portal-theme' ),
+			'configured' => __( 'Use the widths set in Homepage Sections', 'advercio-news-portal-theme' ),
+		),
+		array(
+			'14-10' => array( '.anp-home-grid' => '--anp-pair-video:14;--anp-pair-special:10' ),
+			'13-11' => array( '.anp-home-grid' => '--anp-pair-video:13;--anp-pair-special:11' ),
+			'11-13' => array( '.anp-home-grid' => '--anp-pair-video:11;--anp-pair-special:13' ),
+			'10-14' => array( '.anp-home-grid' => '--anp-pair-video:10;--anp-pair-special:14' ),
+		),
+		array(
+			'markup'      => true,
+			'description' => __( 'Applies when Video and Vishesh share a homepage row on their own. Theme default: two equal columns that fill the row. Phones always stack the two sections. Column spacing: Homepage Layout → Space between side-by-side sections.', 'advercio-news-portal-theme' ),
+		)
+	);
+	$s['pair_card_gap']    = $size( 'sections_pair', __( 'Space between image and headline', 'advercio-news-portal-theme' ), 4, 32, array( array( '.anp-home-grid', '--anp-pair-card-gap' ) ), array( 'responsive' => false, 'original' => '12' ) );
+	$s['pair_title_size']  = $size( 'sections_pair', __( 'Headline size', 'advercio-news-portal-theme' ), 14, 28, array( array( '.anp-home-grid', '--anp-pair-title' ) ), array( 'original' => '19 / 19 / 18' ) );
 
 	/* ----------------------------------------------------------------- Cards */
 	$s['card_preset'] = $select(

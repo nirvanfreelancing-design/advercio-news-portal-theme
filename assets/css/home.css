@@ -120,6 +120,49 @@
 .anp-block--special .anp-card--facebook.anp-card--row .anp-card__media { aspect-ratio: 16 / 9; } /* complete image, see main.css */
 .anp-block--special .anp-card--row .anp-card__title { font-size: 16px; margin-bottom: 6px; }
 
+/* Video & Vishesh side by side (v1.2.1) -------------------------------------------
+   front-page.php marks the two blocks as a pair when they share a row with
+   columns to spare. They then fill the row (equal halves by default,
+   Customizer → News Sections → Video & Vishesh row) and use the same card
+   structure: a 16:9 media box, then the headline and date below it. */
+.anp-home-grid > .anp-pair--video { grid-column: span var(--anp-pair-video, 12); }
+.anp-home-grid > .anp-pair--special { grid-column: span var(--anp-pair-special, 12); }
+.anp-pair .anp-card--video-lead:not(.anp-card--video-overlay) .anp-card__media { margin-bottom: var(--anp-pair-card-gap, 12px); }
+.anp-pair .anp-card--video-lead:not(.anp-card--video-overlay) .anp-card__title,
+.anp-pair .anp-card--feature .anp-card__title { font-size: var(--anp-pair-title, 19px); }
+
+/* Featured Facebook post in Vishesh: the complete image across the column. */
+.anp-card--feature { display: block; }
+.anp-card--feature .anp-card__media { display: block; aspect-ratio: 16 / 9; margin: 0 0 var(--anp-pair-card-gap, 12px); border-radius: var(--anp-radius); }
+.anp-card--feature .anp-card__media > .anp-img:not(.anp-img--backdrop) { width: 100%; height: 100%; }
+.anp-card--feature .anp-card__title { font-size: var(--anp-pair-title, 19px); font-weight: 800; line-height: 1.45; margin: 0 0 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.anp-card--feature .anp-card__excerpt { -webkit-line-clamp: 2; margin: 2px 0 8px; font-size: 15px; }
+.anp-card__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; margin-top: 4px; }
+.anp-card__fb-link { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: #1458B8; white-space: nowrap; }
+.anp-card__fb-link:hover, .anp-card__fb-link:focus-visible { color: var(--anp-saffron-text); }
+.anp-bg--navy .anp-card__fb-link { color: #fff; }
+.anp-block--has-feature .anp-card--feature + .anp-card--row { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--anp-border); }
+/* No Facebook post: the first Vishesh article as the featured card (open, not boxed). */
+.anp-special .anp-card--post-feature { background: none; border-radius: 0; box-shadow: none; overflow: visible; }
+.anp-special .anp-card--post-feature .anp-card__media { margin: 0 0 var(--anp-pair-card-gap, 12px); border-radius: var(--anp-radius); overflow: hidden; }
+.anp-special .anp-card--post-feature .anp-card__body { padding: 0; }
+.anp-special .anp-card--post-feature .anp-card__excerpt { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; color: var(--anp-muted); }
+
+/* Text-only Facebook post: a text card instead of an empty image box. */
+.anp-card--fb-textonly .anp-card__body { padding: 16px 18px 14px; background: linear-gradient(135deg, #F2F7FE, #E2ECFB); border-left: 4px solid #1877F2; border-radius: var(--anp-radius); }
+.anp-card__fb-mark { display: inline-flex; margin-bottom: 8px; color: #1877F2; }
+.anp-card--fb-textonly .anp-card__title { font-size: 20px; -webkit-line-clamp: 3; }
+.anp-card--fb-textonly .anp-card__excerpt { -webkit-line-clamp: 6; color: var(--anp-text); }
+/* A lone text-only post fills its paired column instead of leaving a blank area under it (desktop/tablet only; no fixed height). */
+@media (min-width: 768px) {
+	.anp-pair--special.anp-block--has-feature,
+	.anp-pair--special.anp-block--has-feature > .anp-block__list:last-child { display: flex; flex-direction: column; }
+	.anp-pair--special.anp-block--has-feature > .anp-block__list:last-child { flex: 1 1 auto; }
+	.anp-pair--special .anp-card--fb-textonly:last-child { flex: 1 1 auto; display: flex; }
+	.anp-pair--special .anp-card--fb-textonly:last-child .anp-card__body { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; }
+	.anp-pair--special .anp-card--fb-textonly:last-child .anp-card__excerpt { -webkit-line-clamp: 8; }
+}
+
 /* Gallery -------------------------------------------------------------------------- */
 /* Rows follow the column width so tiles stay 16:9 (fallback: 170px). */
 .anp-gallery { container-type: inline-size; }
@@ -220,11 +263,17 @@
 	.anp-special .anp-card--grid { display: grid; grid-template-columns: 112px 1fr; }
 	.anp-special .anp-card--grid .anp-card__media { aspect-ratio: 3 / 2; width: 100%; height: auto; align-self: start; }
 	.anp-special .anp-card--grid .anp-card__body { padding: 8px 10px; }
+	.anp-special .anp-card--post-feature { display: block; }
+	.anp-special .anp-card--post-feature .anp-card__media { aspect-ratio: 16 / 9; }
+	.anp-special .anp-card--post-feature .anp-card__body { padding: 0; }
 	.anp-special .anp-card__excerpt { display: none; }
 	.anp-block--special .anp-card--row { grid-template-columns: 41% 1fr; padding: 10px 0; border-bottom: 1px solid var(--anp-border); }
 	.anp-block--special .anp-card--row + .anp-card--row { margin-top: 0; }
 	.anp-block--special .anp-card--row .anp-card__media { aspect-ratio: 5 / 2; }
 	.anp-block--special .anp-card--facebook.anp-card--row .anp-card__media { aspect-ratio: 16 / 9; }
+	.anp-card--feature .anp-card__title, .anp-pair .anp-card--video-lead:not(.anp-card--video-overlay) .anp-card__title, .anp-pair .anp-card--feature .anp-card__title { font-size: var(--anp-pair-title, 18px); }
+	.anp-special .anp-card--fb-textonly .anp-card__excerpt { display: -webkit-box; }
+	.anp-block--video.anp-pair .anp-player { margin-top: 0; }
 
 	.anp-gallery__grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 130px; grid-auto-rows: calc((100cqi - 8px) / 2 * 9 / 16); gap: 8px; }
 	.anp-gallery__grid > :first-child .anp-card__title { font-size: 17px; }

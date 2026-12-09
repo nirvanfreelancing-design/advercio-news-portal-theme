@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.2.1 — 2026-12-09 (homepage Video & Vishesh row)
+
+Release candidate. With nothing customized, output is identical to 1.2.0 except on a homepage where Video and Vishesh share a row on their own.
+
+### Fixed
+- When Video and Vishesh shared a homepage row on their own (for example with the campaign banner off), a large video sat beside one small Facebook post row, and the rest of the row stayed empty. Measured on staging at 1440px: video 403px wide, Vishesh 355px wide with 135px of content against 272px, and 7 of 24 grid columns empty.
+- Such a pair now fills the row in two equal columns (546px each at 1440px). Headings stay aligned. Phones still stack the two sections at full width.
+- **Vishesh:** the latest Facebook post is a featured card. It shows the complete image across the column in a 16:9 box (never cropped or stretched; other shapes sit on a blurred backdrop of themselves), then the headline, a short excerpt, the date, the Facebook source icon and a **“Facebook पर देखें”** link that opens the post in a new tab. A text-only post gets a Facebook-blue text card that fills the column height. Without a Facebook post, the first Vishesh article takes that place. Further Vishesh posts follow as rows. No extra posts are fetched.
+- **Video:** the same large 16:9 YouTube thumbnail with the centred play button. In a pair, the title and date sit below the frame, so both columns end level.
+- Rows with a third section (for example Video + Vishesh + banner, the default) are unchanged.
+- New Customizer settings:
+  - News Sections → **Video & Vishesh row:** column proportions (equal, 58:42, 54:46, 46:54, 42:58, or the widths set in Homepage Sections), space between image and headline, and headline size per device.
+  - Vishesh section: latest Facebook post layout (automatic, always featured, or the 1.1.1 small row), and toggles for the post text and the “Facebook पर देखें” link.
+  - Video card layout: new “Title over the video” choice.
+  - Existing settings still apply: section backgrounds, heading styles, image radius, Facebook image ratio and fit, and the column gap.
+- New filter `advercio_np_video_special_pairs`.
+- The YouTube and Facebook fetching code is unchanged.
+
+### Tests
+- `tests/integration/homepage-pair.php` (30 assertions) and `tests/e2e/homepage-pair.test.js` (10 tests), with the fixture `tests/seed/seed-pair.php`.
+
 ## 1.2.0 — 2026-12-09 (appearance & layout customizer, article sidebar)
 
 Release candidate. Adds a design customizer and redesigns the article sidebar. With nothing customized, the homepage and pages without sidebar widgets are byte-identical to 1.1.1. Pages with sidebar widgets get the new sidebar design; Customizer → Sidebar → Classic restores the 1.1.1 sidebar styling and output.

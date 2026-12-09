@@ -895,10 +895,17 @@ function advercio_np_keyed_sections() {
  * Whether video cards show their title over the video (theme default) or
  * below it (Appearance → News Sections → Video section → card layout).
  *
+ * @param bool $pair The video sits beside the Vishesh section (v1.2.1).
  * @return bool
  */
-function advercio_np_ap_video_overlay() {
-	return 'below' !== advercio_np_ap( 'video_layout' );
+function advercio_np_ap_video_overlay( $pair = false ) {
+	$layout = advercio_np_ap( 'video_layout' );
+	if ( 'below' === $layout || 'overlay' === $layout ) {
+		return 'overlay' === $layout;
+	}
+	// Theme default: title over the video, or below it when the video sits
+	// beside the Vishesh featured card, so both columns have the same structure.
+	return ! $pair;
 }
 
 /**

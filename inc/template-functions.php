@@ -673,3 +673,58 @@ add_filter(
 		return '…';
 	}
 );
+
+/**
+ * Homepage rows in which a Video section and a Vishesh section sit side by
+ * side with columns to spare (v1.2.0). They then share the row as a
+ * balanced pair (Customizer → News Sections → Video & Vishesh row), so the
+ * row has no empty columns and both blocks use the same card structure.
+ *
+ * Mirrors the row logic of front-page.php.
+ *
+ * @param array $sections Enabled sections.
+ * @param array $defaults Section field defaults.
+ * @param array $types    Section types that may sit side by side.
+ * @param array $spans    Width → desktop columns (of 24).
+ * @return array<int,string> Section index => 'video' | 'special'.
+ */
+function advercio_np_video_special_pairs( $sections, $defaults, $types, $spans ) {
+	if ( function_exists( 'advercio_np_ap' ) && 'configured' === advercio_np_ap( 'pair_columns' ) ) {
+		return array();
+	}
+	$rows = array();
+	$row  = array();
+	$used = 0;
+	foreach ( $sections as $index => $section ) {
+		$section = wp_parse_args( $section, $defaults );
+		$partial = in_array( $section['type'], $types, true ) && 'full' !== $section['width'];
+		$span    = isset( $spans[ $section['width'] ] ) ? $spans[ $section['width'] ] : 8;
+		if ( ! $partial || ( $row && $used + $span > 24 ) ) {
+			$rows[] = array( $row, $used );
+			$row    = array();
+			$used   = 0;
+		}
+		if ( $partial ) {
+			$row[ $index ] = $section['type'];
+			$used         += $span;
+		}
+	}
+	$rows[] = array( $row, $used );
+
+	$pairs = array();
+	foreach ( $rows as $r ) {
+		list( $members, $columns ) = $r;
+		$found = array_values( $members );
+		sort( $found );
+		if ( array( 'special', 'video' ) === $found && $columns < 24 ) {
+			$pairs += $members;
+		}
+	}
+	/**
+	 * Filter the Video/Vishesh pairs on the homepage.
+	 *
+	 * @param array $pairs    Section index => type.
+	 * @param array $sections Sections.
+	 */
+	return (array) apply_filters( 'advercio_np_video_special_pairs', $pairs, $sections );
+}
