@@ -61,9 +61,11 @@ for ( const [ name, viewport ] of [ [ 'desktop', { width: 1199, height: 900 } ],
 		const a = await first.boundingBox();
 		const b = await cards.nth( 1 ).boundingBox();
 		assert.ok( Math.abs( a.width - b.width ) < 1 && Math.abs( a.x - b.x ) < 1, 'same column' );
+		// Same thumbnail width; the Facebook box is 16:9 so the complete image fits (see media.test.js).
 		const ma = await first.locator( '.anp-card__media' ).boundingBox();
 		const mb = await cards.nth( 1 ).locator( '.anp-card__media' ).boundingBox();
-		assert.ok( Math.abs( ma.width - mb.width ) < 1 && Math.abs( ma.height - mb.height ) < 1, 'same thumbnail size' );
+		assert.ok( Math.abs( ma.width - mb.width ) < 1, 'same thumbnail width' );
+		assert.ok( Math.abs( ma.width / ma.height - 16 / 9 ) < 0.05, 'Facebook thumbnail is 16:9' );
 		const overflow = await p.evaluate( () => document.documentElement.scrollWidth - document.documentElement.clientWidth );
 		assert.ok( overflow <= 0, 'no horizontal overflow' );
 		const html = await p.content();

@@ -1,8 +1,31 @@
 # Development Status
 
-_Last updated: 2026-12-09 — session 3 (1.1.0 release candidate)_
+_Last updated: 2026-12-09 — session 4 (media cropping fix, unreleased; 1.1.0 released)_
 
 ## Current phase
+
+**Media cropping fix (unreleased, on top of 1.1.0).** Homepage media now uses two deliberate modes:
+
+- **Complete media:** the Video player, the Facebook card in Vishesh and image campaign banners show the whole image or video frame.
+- **Editorial thumbnail:** the featured, category, supporting, Vishesh post and gallery cards keep a designed crop. Gallery tiles now follow 16:9.
+
+Causes found:
+
+- `.anp-block--video .anp-player { aspect-ratio: 8 / 3 }` (mobile 2 / 1), together with the global `.anp-img { object-fit: cover }`.
+- The Vishesh row thumbnails at 9:4 (mobile 5:2) were also used for Facebook images.
+- Fixed 170px gallery rows.
+- `object-fit: cover` on grid campaign images.
+
+Files changed:
+
+- CSS: `assets/css/main.css`, `assets/css/home.css`.
+- Templates: `template-parts/cards/card-social-video.php`, `card-social-post.php`, `card-video.php`.
+- Tests: `tests/e2e/media.test.js` (new), `tests/e2e/social.test.js`, `tests/seed/mu-anp-test-social-images.php`, `tests/fixtures/social/media/`.
+- Docs.
+
+The version is still 1.1.0. No release has been made.
+
+### 1.1.0
 
 **1.1.0 release candidate: automatic YouTube RSS and Facebook Graph API feeds.**
 
@@ -61,6 +84,8 @@ Side-by-side sheets: run `tests/e2e/visual.test.js`, then `python3 tests/visual/
 | “उत्तर प्रदेश” shortcut uses a generic state-map glyph, not the UP outline; the skyline is an original silhouette | No official artwork supplied; both are replaceable (icon setting / *Custom skyline image*). |
 | Wordmark uses system heavy fonts (Arial Black / Segoe UI Black, falling back to Noto) | No logo font supplied; upload the real logo under *Site Identity* to replace it. |
 | Mobile ticker is 30px tall (reference ≈24) | Readable text size and touch target. |
+| Video card is 16:9 (reference ≈ 8:3, 400×150) on desktop and mobile; the video/special/campaign row is about 75px taller on desktop | The 8:3 box cut half of every YouTube thumbnail. The full video frame now takes priority (media cropping fix). |
+| Facebook card thumbnail in Vishesh is 16:9 (post thumbnails stay 9:4 / 5:2) | Room for the complete image; it has the same width and column as the post thumbnails. |
 
 ## Completed (verified)
 
@@ -135,3 +160,11 @@ Fixed during testing:
 - Duplicate settings notices on first save.
 - The Facebook source label wrapped on desktop; it is now icon-only with screen-reader text.
 - The live YouTube 503 page now gets a clear message.
+
+**Session 4 (2026-12-09):** Media cropping fix.
+
+- Measured the crop of every homepage image at three widths with marker images (green corners).
+- Found the causes listed under *Current phase* and added complete-media and editorial modes.
+- Added `media.test.js`: it passes 23/23 on the fix and fails 23/23 on the old code.
+- Fixed the pre-existing 1px overlap of the mobile bottom nav, which the new fractional heights exposed.
+- All other suites still pass with the feeds on and off.

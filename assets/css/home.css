@@ -105,7 +105,7 @@
 .anp-video__list .anp-card__title { font-size: 15px; margin-bottom: 4px; }
 .anp-card--video-lead:not(.anp-card--video-overlay) .anp-card__media { margin-bottom: 12px; }
 .anp-card--video-lead .anp-card__title { font-size: 22px; -webkit-line-clamp: 2; }
-.anp-block--video .anp-player { aspect-ratio: 8 / 3; } /* REF ≈ 400×150 */
+/* The player keeps the 16:9 video frame (main.css); the reference's 8:3 crop cut half of each thumbnail. */
 .anp-block--video .anp-card--video-overlay .anp-card__title { font-size: 16px; -webkit-line-clamp: 1; }
 
 /* Special -------------------------------------------------------------------------- */
@@ -117,10 +117,13 @@
 .anp-block--special .anp-card--row { grid-template-columns: 45% 1fr; gap: 16px; padding: 0; border: 0; } /* REF thumb ≈ 153×68 */
 .anp-block--special .anp-card--row + .anp-card--row { margin-top: 10px; }
 .anp-block--special .anp-card--row .anp-card__media { aspect-ratio: 9 / 4; }
+.anp-block--special .anp-card--facebook.anp-card--row .anp-card__media { aspect-ratio: 16 / 9; } /* complete image, see main.css */
 .anp-block--special .anp-card--row .anp-card__title { font-size: 16px; margin-bottom: 6px; }
 
 /* Gallery -------------------------------------------------------------------------- */
-.anp-gallery__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 170px; gap: 12px; }
+/* Rows follow the column width so tiles stay 16:9 (fallback: 170px). */
+.anp-gallery { container-type: inline-size; }
+.anp-gallery__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 170px; grid-auto-rows: calc((100cqi - 36px) / 4 * 9 / 16); gap: 12px; }
 .anp-gallery__grid > :first-child { grid-column: span 2; grid-row: span 2; }
 .anp-gallery__grid > :first-child .anp-card__title { font-size: 20px; }
 .anp-gallery__grid[style*="--anp-items:1"] { grid-template-columns: 1fr; grid-auto-rows: 340px; }
@@ -156,7 +159,8 @@
 
 /* Inside the homepage grid the banner is a box aligned with its neighbours. */
 .anp-home-grid > .anp-banner { margin: 0; align-self: stretch; }
-.anp-home-grid > .anp-banner--image .anp-banner__img { height: 100%; object-fit: cover; }
+/* Campaign artwork often contains text: show all of it (letterboxed on navy) instead of cropping. */
+.anp-home-grid > .anp-banner--image .anp-banner__img { height: 100%; object-fit: contain; }
 
 /* Tablet ----------------------------------------------------------------------------- */
 @media (max-width: 1023px) {
@@ -209,7 +213,7 @@
 	.anp-video__list { display: flex; }
 	.anp-video__list .anp-card--video { grid-template-columns: 132px 1fr; }
 	.anp-card--video-lead .anp-card__title { font-size: 18px; }
-	.anp-block--video .anp-player { aspect-ratio: 2 / 1; margin-top: 8px; }
+	.anp-block--video .anp-player { margin-top: 8px; }
 	.anp-block--video .anp-card--video-overlay .anp-card__title { font-size: 16px; -webkit-line-clamp: 2; }
 
 	.anp-special__grid { grid-template-columns: 1fr; gap: 12px; }
@@ -220,8 +224,9 @@
 	.anp-block--special .anp-card--row { grid-template-columns: 41% 1fr; padding: 10px 0; border-bottom: 1px solid var(--anp-border); }
 	.anp-block--special .anp-card--row + .anp-card--row { margin-top: 0; }
 	.anp-block--special .anp-card--row .anp-card__media { aspect-ratio: 5 / 2; }
+	.anp-block--special .anp-card--facebook.anp-card--row .anp-card__media { aspect-ratio: 16 / 9; }
 
-	.anp-gallery__grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 130px; gap: 8px; }
+	.anp-gallery__grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 130px; grid-auto-rows: calc((100cqi - 8px) / 2 * 9 / 16); gap: 8px; }
 	.anp-gallery__grid > :first-child .anp-card__title { font-size: 17px; }
 
 	.anp-banner { margin: 16px 0; }
