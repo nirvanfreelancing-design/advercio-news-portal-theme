@@ -1,0 +1,38 @@
+/* Advercio News Portal — settings page */
+.anp-admin__by { font-size: 13px; font-weight: 400; color: #ED7015; margin-left: 8px; }
+.anp-admin__intro { max-width: 860px; }
+.anp-panel { background: #fff; border: 1px solid #c3c4c7; border-top: 0; padding: 8px 24px 24px; }
+.anp-panel h2 { margin-top: 16px; }
+.anp-field { margin: 14px 0; max-width: 820px; }
+.anp-field__label { display: block; font-weight: 600; margin-bottom: 4px; }
+.anp-field .description { margin-top: 4px; }
+.anp-warning { color: #b32d2e; }
+.anp-group { border: 1px solid #dcdcde; padding: 4px 16px 8px; margin: 16px 0; max-width: 860px; }
+.anp-group legend { font-weight: 600; padding: 0 6px; }
+.anp-icon-preview { display: inline-flex; vertical-align: middle; margin-left: 8px; color: #142B45; }
+
+.anp-repeater { margin: 16px 0; }
+.anp-repeater__title { margin: 0 0 8px; font-size: 14px; }
+.anp-repeater__rows { list-style: none; margin: 0 0 10px; padding: 0; max-width: 980px; }
+.anp-row { background: #f6f7f7; border: 1px solid #dcdcde; border-left: 4px solid #ED7015; margin: 0 0 8px; }
+.anp-row__bar { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: #fff; border-bottom: 1px solid #dcdcde; }
+.anp-row__handle { cursor: move; color: #787c82; }
+.anp-row__summary { flex: 1; font-weight: 600; }
+.anp-row__fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 20px; padding: 4px 14px; }
+.anp-row__fields .anp-field { margin: 10px 0; }
+.anp-row__fields .anp-field--posts { grid-column: 1 / -1; }
+.anp-row__fields .regular-text { width: 100%; }
+.anp-row.is-collapsed .anp-row__fields { display: none; }
+.anp-row.ui-sortable-helper { box-shadow: 0 4px 12px rgba(0,0,0,.15); }
+
+.anp-posts__list { list-style: none; margin: 0 0 6px; padding: 0; max-width: 640px; }
+.anp-posts__list li { background: #fff; border: 1px solid #dcdcde; padding: 6px 8px; margin: 0 0 4px; display: flex; gap: 6px; align-items: center; cursor: move; }
+.anp-posts__title { flex: 1; }
+.anp-posts__remove { color: #b32d2e; font-size: 18px; line-height: 1; text-decoration: none; }
+.anp-posts__results { list-style: none; margin: 2px 0 0; padding: 0; max-width: 640px; border: 1px solid #dcdcde; background: #fff; }
+.anp-posts__results:empty { display: none; }
+.anp-posts__results li { padding: 6px 10px; cursor: pointer; margin: 0; }
+.anp-posts__results li:hover, .anp-posts__results li:focus { background: #f0f6fc; outline: none; }
+.anp-posts__results li.is-empty { cursor: default; color: #787c82; }
+
+.anp-image__preview img { display: block; max-width: 150px; height: auto; margin-bottom: 6px; border: 1px solid #dcdcde; }

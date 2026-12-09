@@ -1,0 +1,24 @@
+=== Advercio News Portal Theme ===
+Contributors: advercio
+Requires at least: 6.4
+Tested up to: 7.2
+Requires PHP: 7.4
+Stable tag: 0.1.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Advercio News Portal Theme — Powered by Advercio. A Hindi-first news portal theme for VSK Awadh.
+
+== Description ==
+Configurable homepage (featured slider, breaking ticker, category shortcuts, category sections, video, gallery, special content, campaign banner), complete article and archive templates, advertisement placements and Advercio ecosystem integration points. All content is drawn dynamically from WordPress.
+
+Configure under Appearance → News Portal. See README.md for full documentation.
+
+== Copyright ==
+Advercio News Portal Theme, (C) 2026 Advercio, GPLv2 or later.
+Noto Sans Devanagari, (C) 2022 The Noto Project Authors, SIL Open Font License 1.1.
+Icons: original to this theme, GPLv2 or later.
+
+== Changelog ==
+= 0.1.0 =
+* First functional build.

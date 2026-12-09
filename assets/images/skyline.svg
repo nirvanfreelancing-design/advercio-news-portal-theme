@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 120" width="520" height="120" fill="#ED7015" fill-opacity=".22" aria-hidden="true">
+  <!-- Generic heritage skyline (temple shikhara, domes, gateway). Provisional decorative asset; replace via Settings → General & Header → Custom skyline image. -->
+  <path d="M0 120V104h18v-8h6v-6h4v6h6v8h14v16z"/>
+  <path d="M52 120V88h4V76l10-10 10 10v12h4v32z"/>
+  <path d="M86 120V98c0-12 9-22 21-24v-6h2v6c12 2 21 12 21 24v22z"/>
+  <path d="M136 120V92h8V80h6v-8h4v8h6v12h8v28z"/>
+  <path d="M176 120V96l6-6V70l8-12 4-14 4-16 4 16 4 14 8 12v20l6 6v24z"/>
+  <path d="M188 70h28v4h-28zM186 84h32v4h-32z" fill-opacity=".35"/>
+  <path d="M232 120V90h10l4-8h8l4 8h10v30z"/>
+  <path d="M276 120V100c0-16 12-28 26-30v-8h3v8c14 2 26 14 26 30v20z"/>
+  <path d="M296 120v-14a6 6 0 0 1 12 0v14z" fill-opacity=".5"/>
+  <path d="M338 120V60h22v60zM342 60V48h14v12zM346 48v-8h6v8z"/>
+  <path d="M368 120V94l8-8 8 8V80l6-10 6 10v14l8-8 8 8v26z"/>
+  <path d="M420 120V84l8-12 4-12 4-12 4 12 4 12 8 12v36z"/>
+  <path d="M460 120v-18c0-9 7-16 16-17v-5h2v5c9 1 16 8 16 17v18z"/>
+  <path d="M500 120v-22h6v-6h4v6h10v22z"/>
+  <rect x="0" y="116" width="520" height="4" fill-opacity=".4"/>
+</svg>

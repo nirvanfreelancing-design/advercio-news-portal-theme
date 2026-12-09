@@ -1,0 +1,9 @@
+node_modules/
+vendor/
+dist/
+tests/e2e/output/
+test-results/
+playwright-report/
+*.log
+.DS_Store
+Thumbs.db

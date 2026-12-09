@@ -1,0 +1,7 @@
+/* Block editor styles: approximate front-end article typography. */
+@font-face { font-family: "Noto Sans Devanagari"; font-display: swap; font-weight: 100 900; src: url("../fonts/noto-sans-devanagari-devanagari-wght-normal.woff2") format("woff2-variations"); unicode-range: U+0900-097F, U+1CD0-1CF4, U+200C-200D, U+20B9, U+25CC, U+A8E0-A8FF; }
+body { font-family: "Noto Sans Devanagari", "Nirmala UI", "Mangal", system-ui, sans-serif; font-size: 19px; line-height: 1.85; color: #1F2A35; }
+.editor-post-title__input, .wp-block-post-title { font-size: 34px; font-weight: 800; line-height: 1.4; color: #17212B; }
+h2 { font-size: 26px; color: #142B45; } h3 { font-size: 22px; color: #142B45; }
+a { color: #ED7015; }
+blockquote, .wp-block-quote { border-left: 4px solid #ED7015; background: #F7F8FA; padding: 14px 20px; color: #142B45; }

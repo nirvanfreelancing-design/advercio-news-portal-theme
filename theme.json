@@ -1,0 +1,33 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": false,
+		"layout": { "contentSize": "820px", "wideSize": "1240px" },
+		"color": {
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"palette": [
+				{ "slug": "navy", "name": "Navy", "color": "#142B45" },
+				{ "slug": "saffron", "name": "Saffron", "color": "#ED7015" },
+				{ "slug": "deep-red", "name": "Deep red", "color": "#A51D16" },
+				{ "slug": "white", "name": "White", "color": "#FFFFFF" },
+				{ "slug": "light", "name": "Light background", "color": "#F7F8FA" },
+				{ "slug": "text", "name": "Primary text", "color": "#17212B" },
+				{ "slug": "muted", "name": "Secondary text", "color": "#68717D" }
+			]
+		},
+		"typography": {
+			"fontFamilies": [
+				{ "slug": "devanagari", "name": "Noto Sans Devanagari", "fontFamily": "\"Noto Sans Devanagari\", \"Nirmala UI\", \"Mangal\", system-ui, sans-serif" }
+			],
+			"fontSizes": [
+				{ "slug": "small", "name": "Small", "size": "15px" },
+				{ "slug": "medium", "name": "Medium", "size": "19px" },
+				{ "slug": "large", "name": "Large", "size": "24px" },
+				{ "slug": "x-large", "name": "Extra large", "size": "32px" }
+			]
+		},
+		"spacing": { "units": [ "px", "em", "rem", "%", "vw" ] }
+	}
+}

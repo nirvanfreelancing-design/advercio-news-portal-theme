@@ -1,0 +1,94 @@
+# Testing
+
+## Test layers
+
+| Layer | File | What it proves |
+|---|---|---|
+| PHP lint | `php -l` on every file | Syntax on PHP 8.3 |
+| Static analysis | `phpcs.xml.dist` (WordPress-Extra + PHPCompatibilityWP 7.4+) | Escaping, sanitisation, nonces, i18n, prefixing, PHP compat |
+| JS syntax | `node --check assets/js/*.js` | Syntax |
+| **WordPress integration** | `tests/integration/run.php` | Real WP: mutates content via core APIs, fetches rendered pages over HTTP, asserts |
+| Browser | `tests/e2e/browser.test.js` | Slider, ticker, drawer focus trap, search, submenu keyboard, video play, overflow at 7 viewports, bottom-nav overlap, reduced motion |
+| Admin E2E | `tests/e2e/admin.test.js` | Log in, edit settings through the UI, save, verify front end; forged nonce rejected; meta box |
+| Package | `bin/package.sh` + install on a fresh site | ZIP installs/activates; first-run rendering |
+
+## Staging WordPress used in development
+
+The cloud dev container cannot reach wordpress.org, so staging was assembled from package registries:
+
+```bash
+composer create-project johnpbloch/wordpress-core core          # WordPress 7.2
+composer require wp-cli/wp-cli-bundle                            # WP-CLI
+composer require aaemnnosttv/wp-sqlite-db                        # SQLite drop-in → core/wp-content/db.php
+```
+
+`wp-config.php` sets `DB_DIR`, `WP_DEBUG_LOG`, and `WP_HTTP_BLOCK_EXTERNAL` (update checks off). Served with `php -S localhost:8890 router.php` (a 10-line router that maps pretty permalinks to `index.php`). The theme directory is symlinked into `wp-content/themes/`.
+
+**Caveat:** SQLite (via a third-party drop-in) is not MySQL. Behaviour should be re-verified on the production stack (MySQL/MariaDB + Apache/Nginx). On Windows, LocalWP or XAMPP is the simplest equivalent.
+
+## Commands
+
+```bash
+# Seed fixture content (posts tagged anp-test-fixture, “[TEST]” bodies)
+wp eval-file tests/seed/seed.php
+
+# Integration tests (site must be served)
+ANP_BASE_URL=http://localhost:8890 wp eval-file tests/integration/run.php
+
+# Browser + admin tests (Playwright library must be resolvable by Node)
+ANP_BASE_URL=http://localhost:8890 node --test --test-concurrency=1 tests/e2e/browser.test.js tests/e2e/admin.test.js
+
+# Static analysis
+phpcs            # uses phpcs.xml.dist
+
+# Package
+bin/package.sh
+```
+
+Admin tests use `admin` / `admin` (override with `ANP_ADMIN_USER` / `ANP_ADMIN_PASS`). **Never run the seeder or tests against production** — they create and delete content.
+
+## Results — 2026-12-09 (v0.1.0)
+
+| Suite | Result |
+|---|---|
+| PHP lint (all files) | pass |
+| PHPCS WordPress-Extra + PHPCompatibilityWP | **0 errors, 0 warnings** |
+| JS syntax | pass |
+| Integration (`run.php`) | **76 / 76 pass** |
+| Browser (`browser.test.js`) | **32 / 32 pass** |
+| Admin E2E (`admin.test.js`) | **6 / 6 pass** |
+| ZIP install + activate on a fresh WordPress 7.2 site | pass |
+| PHP notices/warnings in `debug.log` during all suites | none from the theme |
+
+### Staging verification checklist (spec §17)
+
+| # | Check | Status | Evidence |
+|---|---|---|---|
+| 1 | Theme installs and activates | ✅ | ZIP install on fresh site; integration 01 |
+| 2 | Homepage renders | ✅ | integration 02 (13 regions) |
+| 3 | New posts appear in correct sections | ✅ | integration 03 |
+| 4 | Featured selection updates slider | ✅ | integration 04 (flag+priority, manual order); admin E2E |
+| 5 | Featured image change updates card | ✅ | integration 05 |
+| 6 | Headline edits update homepage | ✅ | integration 06 |
+| 7 | Category changes update sections | ✅ | integration 07 |
+| 8 | Unpublished posts disappear | ✅ | integration 08 (draft, private, password-protected) |
+| 9 | Video content works | ✅ | integration 09; browser (iframe injected) — YouTube playback itself not verifiable offline |
+| 10 | Section ordering updates | ✅ | integration 10; admin E2E |
+| 11 | Empty categories don't break layout | ✅ | integration 11 |
+| 12 | Mobile navigation works | ✅ | integration 12; browser (drawer, catbar, bottom nav) |
+| 13 | Article templates work | ✅ | integration 13 |
+| 14 | Archive pages work | ✅ | integration 14 (category/tag/author/date/search/page/404/pagination) |
+| 15 | Advertisement settings work | ✅ | integration 15 |
+| 16 | Cache invalidation works | ✅ | integration 16 |
+
+### Content variations covered by fixtures
+Long Hindi headlines, long English headlines, mixed Hindi–English, posts with no featured image (every 11th), image ratios 16:9 / 3:2 / 2:3 portrait / 1:1 / 10:3 panorama, an empty category, 63 posts, missing optional plugins (none installed), multiple ad placements.
+
+## Not yet tested
+
+- **Visual comparison against the VSK Awadh reference screenshots** — blocked: references not supplied (see DEVELOPMENT_STATUS.md). No pixel-accuracy claim is made.
+- MySQL/MariaDB production stack; real hosting with page caching (WP Rocket, LiteSpeed etc.).
+- Real browsers other than headless Chromium (Firefox, Safari/iOS, Samsung Internet); real Android/Windows font rendering.
+- With Yoast / Rank Math / Post Views Counter / Advercio plugins installed (integration code paths are guarded but unexercised).
+- Classic editor plugin; multisite; RTL.
+- Lighthouse/Core Web Vitals measurement.
