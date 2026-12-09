@@ -1,0 +1,3 @@
+<?xml version="1.0"?>
+<!DOCTYPE feed [ <!ENTITY xxe SYSTEM "file:///etc/passwd"> ]>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:yt="http://www.youtube.com/xml/schemas/2015"><title>&xxe;</title><entry><yt:videoId>TESTvid0009</yt:videoId><title>&xxe;</title><published>2026-12-01T00:00:00+00:00</published></entry></feed>

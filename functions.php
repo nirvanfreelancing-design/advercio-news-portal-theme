@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ADVERCIO_NP_VERSION', '1.0.0' );
+define( 'ADVERCIO_NP_VERSION', '1.1.0' );
 define( 'ADVERCIO_NP_DIR', get_template_directory() );
 define( 'ADVERCIO_NP_URI', get_template_directory_uri() );
 define( 'ADVERCIO_NP_OPTION', 'advercio_np_settings' );
@@ -27,6 +27,9 @@ $advercio_np_modules = array(
 	'ads',
 	'integrations',
 	'performance',
+	'social-feeds',
+	'social-youtube',
+	'social-facebook',
 );
 
 foreach ( $advercio_np_modules as $advercio_np_module ) {
@@ -35,6 +38,7 @@ foreach ( $advercio_np_modules as $advercio_np_module ) {
 
 if ( is_admin() ) {
 	require_once ADVERCIO_NP_DIR . '/inc/theme-settings.php';
+	require_once ADVERCIO_NP_DIR . '/inc/social-admin.php';
 }
 
 unset( $advercio_np_modules, $advercio_np_module );

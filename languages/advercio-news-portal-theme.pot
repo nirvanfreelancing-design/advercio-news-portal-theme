@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-09T05:43:55+00:00\n"
-"Project-Id-Version: Advercio News Portal Theme 1.0.0\n"
+"POT-Creation-Date: 2026-12-09T07:40:05+00:00\n"
+"Project-Id-Version: Advercio News Portal Theme 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/advercio-news-portal-theme\n"
 "X-Domain: advercio-news-portal-theme\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -118,30 +118,30 @@ msgstr ""
 msgid "Loading video…"
 msgstr ""
 
-#: inc/enqueue.php:178
+#: inc/enqueue.php:182
 #: inc/theme-settings.php:221
 msgid "Choose image"
 msgstr ""
 
-#: inc/enqueue.php:179
+#: inc/enqueue.php:183
 msgid "Use this image"
 msgstr ""
 
-#: inc/enqueue.php:180
+#: inc/enqueue.php:184
 #: inc/theme-settings.php:222
 #: inc/theme-settings.php:305
 msgid "Remove"
 msgstr ""
 
-#: inc/enqueue.php:181
+#: inc/enqueue.php:185
 msgid "Remove this row?"
 msgstr ""
 
-#: inc/enqueue.php:182
+#: inc/enqueue.php:186
 msgid "No posts found"
 msgstr ""
 
-#: inc/enqueue.php:183
+#: inc/enqueue.php:187
 msgid "Maximum number of rows reached."
 msgstr ""
 
@@ -1198,6 +1198,598 @@ msgstr ""
 msgid "Optional extra footer column."
 msgstr ""
 
+#: inc/social-admin.php:44
+#: inc/social-admin.php:449
+msgid "Advercio Social Media Feeds"
+msgstr ""
+
+#: inc/social-admin.php:45
+msgid "Social Media Feeds"
+msgstr ""
+
+#: inc/social-admin.php:87
+msgid "The YouTube channel URL was not recognised. Use the address of the channel page, for example https://www.youtube.com/@ChannelName."
+msgstr ""
+
+#: inc/social-admin.php:91
+msgid "The Channel ID must start with “UC” and be 24 characters long. It was not saved."
+msgstr ""
+
+#: inc/social-admin.php:101
+msgid "YouTube fetching is on, but no channel URL or Channel ID is set."
+msgstr ""
+
+#: inc/social-admin.php:111
+msgid "The Facebook Page URL must be an https://www.facebook.com/… address. It was not saved."
+msgstr ""
+
+#: inc/social-admin.php:116
+msgid "The Facebook Page ID should be the Page’s number (for example 102938475610293). It was not saved."
+msgstr ""
+
+#: inc/social-admin.php:121
+msgid "The Graph API version must look like v24.0. The previous value was kept."
+msgstr ""
+
+#: inc/social-admin.php:150
+msgid "The access token contains characters a Facebook token cannot have. It was not saved."
+msgstr ""
+
+#: inc/social-admin.php:150
+msgid "The App Secret must be 32 hexadecimal characters. It was not saved."
+msgstr ""
+
+#: inc/social-admin.php:155
+msgid "Facebook fetching is on, but the Page ID or the Page access token is missing."
+msgstr ""
+
+#: inc/social-admin.php:168
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: inc/social-admin.php:174
+msgid "Unknown request."
+msgstr ""
+
+#: inc/social-admin.php:180
+msgid "Refresh failed:"
+msgstr ""
+
+#. translators: %s: newest item title.
+#: inc/social-admin.php:186
+#, php-format
+msgid "Refreshed. Newest item: “%s”."
+msgstr ""
+
+#: inc/social-admin.php:192
+msgid "Connection test failed:"
+msgstr ""
+
+#: inc/social-admin.php:215
+msgid "Never"
+msgstr ""
+
+#. translators: %s: time span.
+#: inc/social-admin.php:219
+#, php-format
+msgid "in %s"
+msgstr ""
+
+#. translators: %s: time span.
+#: inc/social-admin.php:222
+#, php-format
+msgid "%s ago"
+msgstr ""
+
+#: inc/social-admin.php:236
+msgid "Switched off"
+msgstr ""
+
+#: inc/social-admin.php:239
+msgid "Connected"
+msgstr ""
+
+#: inc/social-admin.php:242
+msgid "Error — showing the last successful result"
+msgstr ""
+
+#: inc/social-admin.php:242
+#: inc/social-admin.php:616
+msgid "Error"
+msgstr ""
+
+#: inc/social-admin.php:245
+msgid "Waiting for the first synchronisation"
+msgstr ""
+
+#: inc/social-admin.php:263
+msgid "Status"
+msgstr ""
+
+#: inc/social-admin.php:267
+msgid "Connection"
+msgstr ""
+
+#: inc/social-admin.php:271
+msgid "Channel"
+msgstr ""
+
+#: inc/social-admin.php:271
+#: inc/template-functions.php:617
+msgid "Page"
+msgstr ""
+
+#: inc/social-admin.php:275
+#: inc/social-admin.php:278
+msgid "Not set"
+msgstr ""
+
+#: inc/social-admin.php:289
+msgid "Newest item shown on the homepage"
+msgstr ""
+
+#: inc/social-admin.php:312
+msgid "Nothing fetched yet. The homepage shows the WordPress posts, as before."
+msgstr ""
+
+#: inc/social-admin.php:317
+msgid "Last successful sync"
+msgstr ""
+
+#: inc/social-admin.php:321
+msgid "Last attempt"
+msgstr ""
+
+#: inc/social-admin.php:325
+msgid "Next automatic sync"
+msgstr ""
+
+#: inc/social-admin.php:329
+msgid "None (switched off)"
+msgstr ""
+
+#: inc/social-admin.php:331
+msgid "Not scheduled yet"
+msgstr ""
+
+#. translators: %s: date and time.
+#: inc/social-admin.php:334
+#, php-format
+msgid "Retry after the last error: %s"
+msgstr ""
+
+#: inc/social-admin.php:341
+msgid "Last error"
+msgstr ""
+
+#. translators: %d: number of failed attempts.
+#: inc/social-admin.php:349
+#, php-format
+msgid "%d failed attempts in a row."
+msgstr ""
+
+#: inc/social-admin.php:354
+msgid "None"
+msgstr ""
+
+#: inc/social-admin.php:361
+msgid "Refresh now"
+msgstr ""
+
+#: inc/social-admin.php:361
+msgid "Test connection"
+msgstr ""
+
+#: inc/social-admin.php:372
+msgid "“Refresh now” is available once automatic fetching is switched on. “Test connection” works at any time and does not change what the homepage shows."
+msgstr ""
+
+#: inc/social-admin.php:389
+msgid "Automatic fetching"
+msgstr ""
+
+#: inc/social-admin.php:393
+msgid "Check for new content every"
+msgstr ""
+
+#. translators: %d: minutes.
+#: inc/social-admin.php:401
+#, php-format
+msgid "%d minutes"
+msgstr ""
+
+#. translators: %d: hours.
+#: inc/social-admin.php:404
+#, php-format
+msgid "%d hour"
+msgid_plural "%d hours"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/social-admin.php:411
+msgid "Recommended: 1 hour. Checks run in the background (WP-Cron) and never slow down visitors."
+msgstr ""
+
+#: inc/social-admin.php:415
+msgid "Fallback"
+msgstr ""
+
+#. translators: %s: number input.
+#: inc/social-admin.php:420
+#, php-format
+msgid "If the last successful sync is older than %s days, stop showing the imported item (0 = always show the last successful item)."
+msgstr ""
+
+#: inc/social-admin.php:424
+msgid "When nothing has been fetched, fetching is switched off, or the item is hidden, the section shows the WordPress posts exactly as in version 1.0.0. A failed check never removes content that was fetched successfully before."
+msgstr ""
+
+#: inc/social-admin.php:438
+msgid "YouTube"
+msgstr ""
+
+#: inc/social-admin.php:439
+msgid "Facebook"
+msgstr ""
+
+#: inc/social-admin.php:440
+#: inc/social-admin.php:601
+msgid "Activity log"
+msgstr ""
+
+#: inc/social-admin.php:449
+#: inc/theme-settings.php:86
+msgid "Powered by Advercio"
+msgstr ""
+
+#: inc/social-admin.php:450
+msgid "The theme checks your YouTube channel and Facebook Page in the background and shows the newest video in the homepage Video section and the newest Facebook post in the Vishesh (special) section. Visitors never wait for YouTube or Facebook: the homepage always uses the last successful result."
+msgstr ""
+
+#: inc/social-admin.php:484
+msgid "YouTube settings"
+msgstr ""
+
+#: inc/social-admin.php:485
+msgid "Uses the channel’s public video feed. No API key or Google Cloud project is needed."
+msgstr ""
+
+#: inc/social-admin.php:487
+msgid "Show the newest YouTube video in the homepage Video section"
+msgstr ""
+
+#: inc/social-admin.php:489
+msgid "YouTube channel URL"
+msgstr ""
+
+#: inc/social-admin.php:492
+msgid "The address of your channel page, e.g. https://www.youtube.com/@ChannelName or https://www.youtube.com/channel/UC…"
+msgstr ""
+
+#: inc/social-admin.php:496
+msgid "Channel ID (optional)"
+msgstr ""
+
+#: inc/social-admin.php:499
+msgid "Only needed if the channel ID cannot be found from the URL. It starts with “UC”; in YouTube Studio see Settings → Channel → Advanced settings. When set, it is used instead of the URL."
+msgstr ""
+
+#: inc/social-admin.php:503
+msgid "Shorts"
+msgstr ""
+
+#: inc/social-admin.php:504
+msgid "Skip YouTube Shorts (vertical videos)"
+msgstr ""
+
+#: inc/social-admin.php:507
+msgid "Save YouTube settings"
+msgstr ""
+
+#: inc/social-admin.php:525
+msgid "Facebook settings"
+msgstr ""
+
+#: inc/social-admin.php:526
+msgid "Uses the official Meta Graph API. Facebook only allows this with a Page access token from someone who manages the Page; see “How to connect Facebook” below."
+msgstr ""
+
+#: inc/social-admin.php:528
+msgid "Show the newest Facebook Page post in the homepage Vishesh section"
+msgstr ""
+
+#: inc/social-admin.php:530
+msgid "Facebook Page URL"
+msgstr ""
+
+#: inc/social-admin.php:534
+msgid "Facebook Page ID"
+msgstr ""
+
+#: inc/social-admin.php:537
+msgid "The Page’s number. On the Page: About → Page transparency, or in Meta Business Suite → Settings → Business assets."
+msgstr ""
+
+#: inc/social-admin.php:541
+msgid "Page access token"
+msgstr ""
+
+#: inc/social-admin.php:544
+#: inc/social-admin.php:558
+msgid "Set in wp-config.php"
+msgstr ""
+
+#: inc/social-admin.php:546
+#: inc/social-admin.php:560
+msgid "Saved — leave empty to keep it"
+msgstr ""
+
+#: inc/social-admin.php:548
+msgid "Remove the saved token"
+msgstr ""
+
+#: inc/social-admin.php:550
+msgid "Stored on the server only and never shown again or sent to visitors. For extra safety you can instead define ADVERCIO_NP_FB_PAGE_TOKEN in wp-config.php."
+msgstr ""
+
+#: inc/social-admin.php:555
+msgid "App Secret (optional)"
+msgstr ""
+
+#: inc/social-admin.php:562
+msgid "Remove the saved App Secret"
+msgstr ""
+
+#: inc/social-admin.php:564
+msgid "If set, every request is signed with appsecret_proof. Recommended; required if “Require App Secret” is on in your Meta app."
+msgstr ""
+
+#: inc/social-admin.php:569
+msgid "Graph API version"
+msgstr ""
+
+#: inc/social-admin.php:572
+msgid "Meta retires each version about two years after release. If Facebook reports that the version is no longer supported, enter a current version from the Graph API changelog."
+msgstr ""
+
+#: inc/social-admin.php:576
+msgid "Save Facebook settings"
+msgstr ""
+
+#: inc/social-admin.php:580
+msgid "How to connect Facebook (step by step)"
+msgstr ""
+
+#: inc/social-admin.php:582
+msgid "Go to developers.facebook.com → My Apps → Create app. Choose a Business-type app (the use case for managing Pages) and link it to your Business portfolio if asked."
+msgstr ""
+
+#: inc/social-admin.php:583
+msgid "In the app, add the permissions pages_show_list, pages_read_engagement and pages_read_user_content. While the app is in Development mode these work for people with a role on the app; Meta may require App Review or Business Verification before Live use."
+msgstr ""
+
+#: inc/social-admin.php:584
+msgid "Open Tools → Graph API Explorer, select your app, choose “Get User Access Token”, tick the three permissions and allow access to your Page. You must have a task on the Page (for example full control or content)."
+msgstr ""
+
+#: inc/social-admin.php:585
+msgid "Exchange it for a long-lived user token (Access Token Debugger → “Extend access token”), then call GET /me/accounts with that token. The access_token next to your Page is the Page access token. A Page token obtained from a long-lived user token does not expire on a schedule."
+msgstr ""
+
+#: inc/social-admin.php:586
+msgid "Paste the Page ID and the Page access token above (or define ADVERCIO_NP_FB_PAGE_TOKEN in wp-config.php), add the App Secret from App settings → Basic, and save."
+msgstr ""
+
+#: inc/social-admin.php:587
+msgid "Click “Test connection”. It reads the Page name and its newest posts without changing what the homepage shows."
+msgstr ""
+
+#: inc/social-admin.php:588
+msgid "Switch on automatic fetching, save, and click “Refresh now”. The newest post appears in the Vishesh section."
+msgstr ""
+
+#: inc/social-admin.php:590
+msgid "Token renewal:"
+msgstr ""
+
+#: inc/social-admin.php:590
+msgid "The token stops working if the person who created it loses their Page role, changes their Facebook password, removes the app, or if Meta invalidates it. A short-lived token from the Explorer expires within hours, so always use the Page token from step 4. When the token stops working, this page shows “token expired/not valid”, the homepage keeps the last post, and you repeat steps 3–5."
+msgstr ""
+
+#: inc/social-admin.php:602
+msgid "The last 50 synchronisations, tests and errors. Access tokens are never written to this log."
+msgstr ""
+
+#: inc/social-admin.php:604
+msgid "No activity yet."
+msgstr ""
+
+#: inc/social-admin.php:610
+msgid "Time"
+msgstr ""
+
+#: inc/social-admin.php:610
+msgid "Source"
+msgstr ""
+
+#: inc/social-admin.php:610
+msgid "Result"
+msgstr ""
+
+#: inc/social-admin.php:610
+msgid "Details"
+msgstr ""
+
+#: inc/social-admin.php:616
+msgid "OK"
+msgstr ""
+
+#: inc/social-facebook.php:48
+msgid "No Page access token is saved. Follow the Facebook setup steps and paste the Page access token."
+msgstr ""
+
+#. translators: %s: error message.
+#: inc/social-facebook.php:60
+#, php-format
+msgid "Could not reach Facebook: %s"
+msgstr ""
+
+#. translators: %d: HTTP status code.
+#: inc/social-facebook.php:66
+#, php-format
+msgid "Facebook returned an unreadable response (HTTP %d)."
+msgstr ""
+
+#. translators: %d: HTTP status code.
+#: inc/social-facebook.php:73
+#, php-format
+msgid "Facebook answered with HTTP status %d."
+msgstr ""
+
+#: inc/social-facebook.php:92
+msgid "The Page access token has expired. Generate a new long-lived Page access token and save it."
+msgstr ""
+
+#: inc/social-facebook.php:95
+msgid "The Page access token is not valid (it may have been revoked, or the Facebook password was changed). Generate a new token and save it."
+msgstr ""
+
+#: inc/social-facebook.php:98
+msgid "The token does not have the required permissions. It needs pages_read_engagement and pages_read_user_content for this Page, and the person who created it must have a task on the Page."
+msgstr ""
+
+#: inc/social-facebook.php:101
+msgid "Facebook is limiting requests right now. The theme will retry automatically."
+msgstr ""
+
+#: inc/social-facebook.php:104
+msgid "Facebook cannot find this Page ID, or the token cannot see it. Check the Page ID."
+msgstr ""
+
+#: inc/social-facebook.php:107
+msgid "Facebook is temporarily unavailable. The theme will retry automatically."
+msgstr ""
+
+#: inc/social-facebook.php:110
+msgid "Facebook returned an error."
+msgstr ""
+
+#. translators: 1: explanation, 2: error code, 3: Facebook's message.
+#: inc/social-facebook.php:114
+#, php-format
+msgid "%1$s (Facebook error %2$s: %3$s)"
+msgstr ""
+
+#: inc/social-facebook.php:198
+msgid "Facebook पोस्ट"
+msgstr ""
+
+#: inc/social-facebook.php:228
+msgid "Enter the Facebook Page ID (the number shown under the Page’s About → Page transparency, or in Meta Business Suite)."
+msgstr ""
+
+#: inc/social-facebook.php:242
+msgid "Facebook returned a response without a post list."
+msgstr ""
+
+#: inc/social-facebook.php:259
+msgid "The Page has no published posts that can be shown."
+msgstr ""
+
+#: inc/social-facebook.php:277
+msgid "Enter the Facebook Page ID first."
+msgstr ""
+
+#. translators: 1: Page name, 2: error.
+#: inc/social-facebook.php:295
+#, php-format
+msgid "The token can see the Page “%1$s”, but reading its posts failed: %2$s"
+msgstr ""
+
+#. translators: 1: Page name, 2: number of posts, 3: newest post title.
+#: inc/social-facebook.php:301
+#, php-format
+msgid "Connected to the Page “%1$s”. %2$d recent posts can be read; the newest is “%3$s”."
+msgstr ""
+
+#: inc/social-feeds.php:367
+msgid "Automatic fetching is switched off."
+msgstr ""
+
+#: inc/social-feeds.php:371
+msgid "A synchronisation is already running. Try again in a minute."
+msgstr ""
+
+#. translators: 1: context, 2: number of items, 3: newest item title.
+#: inc/social-feeds.php:411
+#, php-format
+msgid "[%1$s] Synchronised %2$d items. Newest: %3$s"
+msgstr ""
+
+#. translators: %d: minutes.
+#: inc/social-feeds.php:482
+#, php-format
+msgid "Every %d minutes (Advercio social feeds)"
+msgstr ""
+
+#: inc/social-youtube.php:87
+msgid "This is not a YouTube channel URL. Use the address of the channel page, for example https://www.youtube.com/@ChannelName or https://www.youtube.com/channel/UC…"
+msgstr ""
+
+#: inc/social-youtube.php:99
+msgid "Could not find the channel ID automatically. Please enter the Channel ID (it starts with “UC”). In YouTube Studio it is under Settings → Channel → Advanced settings."
+msgstr ""
+
+#: inc/social-youtube.php:141
+msgid "YouTube returned an empty response."
+msgstr ""
+
+#: inc/social-youtube.php:144
+msgid "YouTube returned a web page instead of the channel feed. YouTube may be limiting requests from this server, or showing a consent page; the theme will retry automatically."
+msgstr ""
+
+#: inc/social-youtube.php:147
+msgid "The YouTube response was rejected: it contains a document type declaration."
+msgstr ""
+
+#: inc/social-youtube.php:150
+msgid "The PHP SimpleXML extension is required to read the YouTube feed."
+msgstr ""
+
+#: inc/social-youtube.php:159
+msgid "The YouTube response is not a valid channel feed."
+msgstr ""
+
+#: inc/social-youtube.php:254
+msgid "Enter the YouTube channel URL or Channel ID."
+msgstr ""
+
+#. translators: %s: error message.
+#: inc/social-youtube.php:278
+#, php-format
+msgid "Could not reach YouTube: %s"
+msgstr ""
+
+#: inc/social-youtube.php:281
+msgid "YouTube has no feed for this channel. Check the channel URL or Channel ID."
+msgstr ""
+
+#. translators: %d: HTTP status code.
+#: inc/social-youtube.php:285
+#, php-format
+msgid "YouTube answered with HTTP status %d."
+msgstr ""
+
+#: inc/social-youtube.php:313
+msgid "The channel feed has no eligible videos yet."
+msgstr ""
+
+#. translators: 1: channel title, 2: channel ID, 3: number of videos, 4: newest title.
+#: inc/social-youtube.php:347
+#, php-format
+msgid "Connected to “%1$s” (%2$s). The feed lists %3$d eligible videos; the newest is “%4$s”."
+msgstr ""
+
 #. translators: %s: number of views.
 #: inc/template-functions.php:160
 #, php-format
@@ -1230,20 +1822,12 @@ msgstr ""
 msgid "Next page"
 msgstr ""
 
-#: inc/template-functions.php:617
-msgid "Page"
-msgstr ""
-
 #: inc/theme-settings.php:46
 msgid "News Portal Settings"
 msgstr ""
 
 #: inc/theme-settings.php:47
 msgid "News Portal"
-msgstr ""
-
-#: inc/theme-settings.php:86
-msgid "Powered by Advercio"
 msgstr ""
 
 #. translators: 1: Menus screen URL, 2: Customizer logo URL.
@@ -1383,12 +1967,14 @@ msgid "Copy link"
 msgstr ""
 
 #. translators: %s: video title.
+#: template-parts/cards/card-social-video.php:32
 #: template-parts/cards/card-video.php:36
 #, php-format
 msgid "Play video: %s"
 msgstr ""
 
 #. translators: %s: video title.
+#: template-parts/cards/card-social-video.php:51
 #: template-parts/cards/card-video.php:47
 #, php-format
 msgid "Watch video: %s"
@@ -1415,7 +2001,7 @@ msgstr ""
 msgid "Advercio News Portal Theme — Powered by Advercio"
 msgstr ""
 
-#: template-parts/header/topbar.php:32
+#: template-parts/header/topbar.php:44
 msgid "Utility"
 msgstr ""
 
@@ -1424,7 +2010,7 @@ msgid "Campaign"
 msgstr ""
 
 #: template-parts/homepage/section-category.php:48
-#: template-parts/homepage/section-special.php:35
+#: template-parts/homepage/section-special.php:44
 msgid "इस श्रेणी में अभी कोई समाचार नहीं है।"
 msgstr ""
 
@@ -1458,11 +2044,11 @@ msgstr ""
 msgid "श्रेणियाँ"
 msgstr ""
 
-#: template-parts/homepage/section-video.php:21
+#: template-parts/homepage/section-video.php:37
 msgid "सभी देखें"
 msgstr ""
 
-#: template-parts/homepage/section-video.php:30
+#: template-parts/homepage/section-video.php:48
 msgid "अभी कोई वीडियो उपलब्ध नहीं है।"
 msgstr ""
 

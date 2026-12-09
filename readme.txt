@@ -3,14 +3,14 @@ Contributors: advercio
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Advercio News Portal Theme — Powered by Advercio. A Hindi-first news portal theme for VSK Awadh.
 
 == Description ==
-Configurable homepage (featured slider, breaking ticker, category shortcuts, category sections, video, gallery, special content, campaign banner), complete article and archive templates, advertisement placements and Advercio ecosystem integration points. All content is drawn dynamically from WordPress.
+Configurable homepage (featured slider, breaking ticker, category shortcuts, category sections, video, gallery, special content, campaign banner), complete article and archive templates, advertisement placements and Advercio ecosystem integration points. All content is drawn dynamically from WordPress, plus the latest YouTube video and Facebook Page post when those feeds are configured.
 
 Configure under Appearance → News Portal. See README.md for full documentation.
 
@@ -20,6 +20,12 @@ Noto Sans Devanagari, (C) 2022 The Noto Project Authors, SIL Open Font License 1
 Icons: original to this theme, GPLv2 or later.
 
 == Changelog ==
+= 1.1.0 =
+* Automatic YouTube channel feed (public RSS, no API key) in the homepage Video section.
+* Facebook Page posts via the Meta Graph API in the Vishesh (special) section.
+* New admin screen Appearance → Social Media Feeds: status, Refresh now, Test connection, log, fallback settings.
+* Cached results refreshed by WP-Cron with retry; previous content kept when a fetch fails; tokens never shown on the front end.
+
 = 1.0.0 =
 * Visual implementation matched to the VSK Awadh desktop and mobile reference designs (measured geometry, verified by automated visual tests).
 * Text wordmark logo, brand-colour social icons, solid category icons, menu item icons and highlighted end items, campaign text box, compact navy footer.

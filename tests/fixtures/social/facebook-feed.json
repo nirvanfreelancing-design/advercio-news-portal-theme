@@ -1,0 +1,61 @@
+{
+  "data": [
+    {
+      "id": "102938475610293_900000000000001",
+      "message": "[TEST] पिन की गई पुरानी पोस्ट — pinned older post\nSecond line of the pinned post.",
+      "created_time": "2026-10-01T08:00:00+0000",
+      "permalink_url": "https://www.facebook.com/102938475610293/posts/900000000000001",
+      "full_picture": "https://scontent.xx.fbcdn.net/v/t39.30808-6/test-pinned.jpg?_nc_test=1",
+      "is_published": true,
+      "attachments": { "data": [ { "media_type": "photo", "type": "photo", "url": "https://www.facebook.com/photo/?fbid=1", "media": { "image": { "src": "https://scontent.xx.fbcdn.net/v/t39.30808-6/test-pinned.jpg", "width": 720, "height": 405 } } } ] }
+    },
+    {
+      "id": "102938475610293_900000000000005",
+      "message": "[TEST] अप्रकाशित पोस्ट — unpublished draft",
+      "created_time": "2026-12-07T08:00:00+0000",
+      "permalink_url": "https://www.facebook.com/102938475610293/posts/900000000000005",
+      "is_published": false
+    },
+    {
+      "id": "102938475610293_900000000000004",
+      "message": "[TEST] सबसे नई चित्र पोस्ट — newest image post\nMore text below the first line.",
+      "created_time": "2026-12-05T12:15:00+0000",
+      "permalink_url": "https://www.facebook.com/102938475610293/posts/900000000000004",
+      "full_picture": "https://scontent.xx.fbcdn.net/v/t39.30808-6/test-newest.jpg?_nc_test=4",
+      "is_published": true,
+      "attachments": { "data": [ { "media_type": "photo", "type": "photo", "media": { "image": { "src": "https://scontent.xx.fbcdn.net/v/t39.30808-6/test-newest.jpg", "width": 720, "height": 405 } } } ] }
+    },
+    {
+      "id": "102938475610293_900000000000003",
+      "message": "[TEST] केवल पाठ वाली पोस्ट — text-only post",
+      "created_time": "2026-12-04T07:00:00+0000",
+      "permalink_url": "https://www.facebook.com/102938475610293/posts/900000000000003",
+      "is_published": true
+    },
+    {
+      "id": "102938475610293_900000000000002",
+      "created_time": "2026-12-03T07:00:00+0000",
+      "permalink_url": "https://www.facebook.com/102938475610293/posts/900000000000002",
+      "full_picture": "https://external.xx.fbcdn.net/emg1/v/t13/test-link.jpg",
+      "is_published": true,
+      "attachments": { "data": [ { "media_type": "link", "type": "share", "title": "[TEST] लिंक पोस्ट का शीर्षक — link post", "description": "[TEST] Link description", "url": "https://l.facebook.com/l.php?u=https%3A%2F%2Fexample.org%2Farticle", "unshimmed_url": "https://example.org/article" } ] }
+    },
+    {
+      "id": "102938475610293_900000000000006",
+      "message": "[TEST] वीडियो पोस्ट — video post",
+      "created_time": "2026-12-02T07:00:00+0000",
+      "permalink_url": "https://www.facebook.com/102938475610293/videos/900000000000006",
+      "full_picture": "https://scontent.xx.fbcdn.net/v/t15.5256-10/test-video.jpg",
+      "is_published": true,
+      "attachments": { "data": [ { "media_type": "video", "type": "video_inline", "media": { "image": { "src": "https://scontent.xx.fbcdn.net/v/t15.5256-10/test-video.jpg" } } } ] }
+    },
+    {
+      "id": "102938475610293_900000000000007",
+      "message": "[TEST] Post with an unsafe permalink",
+      "created_time": "2026-12-06T07:00:00+0000",
+      "permalink_url": "javascript:alert(1)",
+      "is_published": true
+    }
+  ],
+  "paging": { "cursors": { "before": "x", "after": "y" } }
+}

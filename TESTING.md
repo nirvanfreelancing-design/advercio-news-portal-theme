@@ -103,6 +103,13 @@ ANP_BASE_URL=http://localhost:8890 node --test --test-concurrency=1 tests/e2e/br
 # Side-by-side reference comparison sheets (Pillow)
 python3 tests/visual/compare.py
 
+# Social feeds (v1.1.0). Fixtures only: no live YouTube/Facebook request.
+cp tests/seed/mu-anp-test-social-images.php wp-content/mu-plugins/   # staging only
+ANP_BASE_URL=http://localhost:8890 wp eval-file tests/integration/social.php   # resets its own settings
+wp eval-file tests/seed/seed-social.php        # feeds on, filled from fixtures
+ANP_BASE_URL=http://localhost:8890 node --test tests/e2e/social.test.js
+wp eval-file tests/seed/seed-social.php off    # back to 1.0.0 behaviour
+
 # Static analysis
 phpcs            # uses phpcs.xml.dist
 
@@ -111,6 +118,72 @@ bin/package.sh
 ```
 
 Admin tests use `admin` / `admin` (override with `ANP_ADMIN_USER` / `ANP_ADMIN_PASS`). **Never run the seeder or tests against production** — they create and delete content.
+
+## Results — 2026-12-09 (v1.1.0 release candidate)
+
+All results below come from runs in this session, on the staging site (WordPress 7.2, MariaDB, Apache 2.4 + mod_php, PHP 8.3, headless Chromium).
+
+| Suite | Feeds off (1.0.0 behaviour) | Feeds on (seeded from fixtures) |
+|---|---|---|
+| PHP lint, JS syntax | pass | — |
+| PHPCS WordPress-Extra + PHPCompatibilityWP | **0 errors, 0 warnings** | — |
+| Integration 1.0.0 (`run.php`) | **94 / 94** | — |
+| Social integration (`social.php`) | **118 / 118** (sets up and resets its own state) | — |
+| Browser (`browser.test.js`) | **33 / 33** | **33 / 33** |
+| Admin E2E (`admin.test.js`) | **6 / 6** | — |
+| Visual reference (`visual.test.js`) | **2 / 2** | **2 / 2** |
+| Device emulation (`devices.test.js`) | **7 / 7** | **7 / 7** |
+| Social E2E (`social.test.js`) | — | **5 / 5** |
+| Upgrade 1.0.0 → 1.1.0 from the ZIP on a separate fresh site | pass (homepage 200, no PHP warnings, no cron while feeds are off) | — |
+| Credentials in `debug.log` after all runs | none | — |
+
+### What the social tests cover
+
+YouTube and Facebook responses are **recorded fixtures** (`tests/fixtures/social/`) served through `pre_http_request`. They are mocks, not live calls.
+
+**YouTube**
+- 14 channel URL forms.
+- Handle resolution through the channel page.
+- Newest-video selection with out-of-order entries, the Shorts option, future-dated entries, and an invalid ID.
+- Homepage card in the grid and in full-width mode; inline playback (desktop and mobile).
+- A new upload replaces the card, and `advercio_np_social_updated` fires.
+- Failures: malformed XML, an XXE attempt, an HTML page instead of the feed, 404, network error and 503. In each case the previous video is kept and a retry is scheduled.
+- Explicit Channel ID overrides the URL.
+- Fallback age.
+- No HTTP request during page views.
+- Cron schedule, lock, and switching off.
+
+**Facebook**
+- Missing token.
+- Valid sync: endpoint, requested fields and `appsecret_proof`.
+- Unpublished, pinned-older and unsafe-permalink posts are skipped.
+- Image, text, link and video types.
+- Card comes first with the configured item count kept; same card geometry as post cards; no overflow on mobile.
+- A new post replaces the card.
+- Errors: expired token, invalid token, permission, rate limit, not found, 500 and non-JSON. Each maps to a clear message, with no early retry for token and permission errors.
+- Test connection.
+
+**Security**
+- No token in:
+  - the settings option or the autoload column;
+  - state, log or admin HTML;
+  - the homepage or REST responses;
+  - `debug.log`.
+- Sanitising rejects bad URLs, IDs and tokens.
+- `show_in_rest` is false.
+- A POST without a nonce or capability is refused (403).
+- `wp-config.php` constants take precedence over stored secrets.
+- Switching theme removes the cron events.
+- No WordPress posts are created.
+
+### Live checks (real network, this session)
+
+| Check | Result |
+|---|---|
+| YouTube `@GoogleDevelopers` → channel ID through the channel page | ✅ resolved to `UC_x5XG1OV2P6uZZ5FSM9Ttw` |
+| YouTube feed `feeds/videos.xml` from this cloud environment | ❌ HTTP 503 (Google's error page), so the parser has **not** been exercised against a live feed. The theme reports it as "YouTube returned a web page instead of the channel feed" and keeps the previous video. On a normal web host the feed is usually reachable; confirm with **Test connection**. |
+| Facebook Graph API with a deliberately invalid token | ✅ real error 190 mapped to *Token not valid* and shown redacted |
+| Facebook with a real Page token | ⚠️ **not tested**: no Page or token was available |
 
 ## Results — 2026-12-09 (v1.0.0)
 
@@ -155,6 +228,12 @@ Admin tests use `admin` / `admin` (override with `ANP_ADMIN_USER` / `ANP_ADMIN_P
 Long Hindi headlines, long English headlines, mixed Hindi–English, posts with no featured image (every 11th), image ratios 16:9 / 3:2 / 2:3 portrait / 1:1 / 10:3 panorama, an empty category, 63 posts, missing optional plugins (none installed), multiple ad placements.
 
 ## Not yet tested
+
+- **v1.1.0:**
+  - A real Facebook Page token and Page.
+  - A live YouTube feed fetch: blocked from the test environment; handle resolution was verified live.
+  - Meta App Review and Live-mode behaviour.
+  - The token-expiry path with a genuinely expired token: only a recorded error fixture was used.
 
 - Pixel-level image diffing against the references: not meaningful because all photos and text are dynamic. Geometry is tested automatically and the appearance was reviewed side by side (see DEVELOPMENT_STATUS.md for measurements and deliberate differences). No pixel-perfect claim is made.
 - Real production hosting and specific page-cache plugins (WP Rocket, LiteSpeed Cache). Apache, Nginx, MariaDB and a generic full-page cache are covered above.

@@ -1,5 +1,46 @@
 # Changelog
 
+## 1.1.0 — 2026-12-09
+
+Release candidate. Adds automatic social media feeds and leaves the 1.0.0 behaviour unchanged when they are off.
+
+### Added
+- **YouTube:** the newest channel video appears in the homepage Video section.
+  - Uses the public channel RSS/Atom feed; no API key is needed.
+  - Accepts `@handle`, `/channel/`, `/c/` and `/user/` URLs and resolves them to a channel ID once. An optional Channel ID can be entered instead.
+  - Shorts can be skipped. Future-dated entries are ignored.
+  - XML is parsed with network access off; DOCTYPE and entity declarations and HTML pages are rejected.
+- **Facebook:** the newest Page post appears first in the Vishesh (special) section.
+  - Uses the Meta Graph API `/{page-id}/feed` with a Page access token and an optional `appsecret_proof`.
+  - Only published posts are used, and the newest is chosen by `created_time`.
+  - Image, text, link and video posts are supported. Each card links to the original post.
+- **Admin screen** Appearance → Social Media Feeds ("Advercio Social Media Feeds"):
+  - Separate YouTube and Facebook tabs, plus an activity log.
+  - Each tab shows the status, the newest item, the last and next sync and the last error.
+  - Buttons: Refresh now and Test connection.
+  - Settings: interval and fallback age.
+  - A 7-step Facebook connection guide with token renewal help.
+- **Background sync:**
+  - WP-Cron, every 60 minutes by default (15 minutes to 24 hours).
+  - Temporary errors are retried with back-off.
+  - Per-source locks prevent overlapping syncs.
+  - The last successful result is kept on any failure.
+  - Visitor requests never contact YouTube or Facebook.
+- **Credentials:**
+  - Tokens are kept in a separate, non-autoloaded option, or in the `ADVERCIO_NP_FB_PAGE_TOKEN` / `ADVERCIO_NP_FB_APP_SECRET` constants.
+  - The form fields are write-only.
+  - Tokens are redacted from logs, errors, state and debug output.
+- Hook `advercio_np_social_updated` (purge page caches) and filters `advercio_np_social_latest` and `advercio_np_social_http_attempts`.
+- Tests:
+  - `tests/integration/social.php` (118 assertions, recorded fixtures).
+  - `tests/e2e/social.test.js`.
+  - `tests/seed/seed-social.php`.
+
+### Unchanged
+- Section layouts, widths and item counts.
+- When a feed is off, empty, failing on first fetch, or past its fallback age, the sections render exactly as in 1.0.0.
+- No WordPress posts are created from feeds.
+
 ## 1.0.0 — 2026-12-09
 
 Release candidate built against the supplied design references

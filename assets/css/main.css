@@ -282,6 +282,8 @@ body.anp-drawer-open { overflow: hidden; }
 .anp-meta__date { display: inline-flex; align-items: center; gap: 5px; }
 .anp-views { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; color: var(--anp-text); }
 .anp-views::before { content: ""; width: 1px; height: 13px; background: #B9C0C8; margin: 0 12px; }
+.anp-meta__source { display: inline-flex; align-items: center; gap: 5px; } /* v1.1.0: imported Facebook post */
+.anp-meta__source::before { content: ""; width: 1px; height: 13px; background: #B9C0C8; margin: 0 12px; }
 
 /* Images -------------------------------------------------------------------- */
 .anp-card__media, .anp-slide__media { display: block; position: relative; overflow: hidden; background: #E9ECF0; }
