@@ -77,14 +77,14 @@ Side-by-side sheets: run `tests/e2e/visual.test.js`, then `python3 tests/visual/
 
 ## Test results (1.0.0)
 
-Integration 94/94 · browser 32/32 · admin 6/6 · visual 2/2 · PHPCS 0 errors / 0 warnings · ZIP install on a fresh WordPress 7.2 site · no theme notices in `debug.log`. The same suites also pass on MariaDB 10.11 under both `php -S` and Nginx with PHP-FPM 8.3. Lighthouse, local: homepage performance 95 (mobile) and 100 (desktop), accessibility 96, best practices 100, SEO 92. The open audits are explained in TESTING.md. Details in TESTING.md.
+Integration 94/94 · browser 33/33 · admin 6/6 · visual 2/2 · devices 7/7 · PHPCS 0 errors / 0 warnings · ZIP install on a fresh WordPress 7.2 site · no theme notices in `debug.log`. The same suites also pass on MariaDB 10.11 under `php -S`, Nginx with PHP-FPM 8.3, Apache 2.4 with mod_php, and behind a full-page cache. Lighthouse, local: homepage performance 90–95 (mobile) and 99–100 (desktop), accessibility 100, best practices 100, SEO 92. The open audits are explained in TESTING.md. Details in TESTING.md.
 
 ## Not yet verified (known limitations)
 
-- Apache and real production hosting, and page-cache plugins. Nginx + PHP-FPM + MariaDB 10.11 is verified locally.
-- Real browsers other than headless Chromium; real iOS/Android devices and font rendering.
+- Real production hosting and specific page-cache plugins (WP Rocket, LiteSpeed Cache). Apache, Nginx, MariaDB and a generic full-page cache are verified locally.
+- Safari (WebKit), Firefox and physical phones. Seven phone and tablet profiles are emulated in Chromium.
 - Yoast / Rank Math / Post Views Counter / Advercio plugins installed (code paths guarded, not exercised). Downloading them from wordpress.org was not permitted in this session.
-- Core Web Vitals on real hosting. White-on-saffron text in the reference colour is 3.03:1, below WCAG AA for small text; it was kept to match the reference and is configurable.
+- Core Web Vitals on real hosting.
 - Ad `device` targeting hides via CSS; scripts for the hidden device still load (cache-compatible trade-off).
 - Mobile “Updates” tab falls back to `/?s=` when no Posts page is set.
 - `screenshot.png` shows the staging fixtures (test images).

@@ -63,7 +63,7 @@
 .anp-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .anp-tags__label { font-weight: 700; color: var(--anp-navy); font-size: 15px; }
 .anp-tags__tag { padding: 3px 12px; background: var(--anp-bg); border-radius: 999px; font-size: 14px; color: var(--anp-navy); }
-.anp-tags__tag:hover { background: var(--anp-saffron); color: #fff; }
+.anp-tags__tag:hover { background: var(--anp-saffron-strong); color: #fff; }
 
 .anp-author-box { display: flex; gap: 16px; align-items: flex-start; margin: 28px 0; padding: 18px; background: var(--anp-bg); border-radius: var(--anp-radius); }
 .anp-author-box__avatar { border-radius: 50%; flex: none; }

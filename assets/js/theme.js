@@ -1,11 +1,25 @@
 /**
  * Advercio News Portal Theme — global behaviour.
- * Drawer menu, search panel, keyboard-operable submenus, copy-link button.
+ * Cached-page date fix, drawer menu, search panel, keyboard-operable submenus, copy-link button.
  */
 ( function () {
 	'use strict';
 
 	var i18n = ( window.advercioNP && window.advercioNP.i18n ) || {};
+
+	/* Top-bar date: correct a page served from a full-page cache after midnight. */
+	var topDate = document.querySelector( '.anp-topbar__date time[data-anp-upcoming]' );
+	if ( topDate ) {
+		try {
+			var offset = parseInt( topDate.getAttribute( 'data-anp-offset' ), 10 ) || 0;
+			var today = new Date( Date.now() + offset * 1000 ).toISOString().slice( 0, 10 );
+			var upcoming = JSON.parse( topDate.getAttribute( 'data-anp-upcoming' ) || '{}' );
+			if ( today !== topDate.getAttribute( 'datetime' ) && upcoming[ today ] ) {
+				topDate.textContent = upcoming[ today ];
+				topDate.setAttribute( 'datetime', today );
+			}
+		} catch ( err ) {}
+	}
 
 	/* Search panel ------------------------------------------------------- */
 	var searchBtn = document.querySelector( '[data-anp-search-toggle]' );

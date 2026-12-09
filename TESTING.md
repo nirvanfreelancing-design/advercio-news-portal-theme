@@ -43,30 +43,46 @@ A second copy of WordPress 7.2 with no SQLite drop-in, connected to MariaDB 10.1
 
 The same MariaDB site served by Nginx 1.24 and PHP-FPM 8.3 (Ubuntu packages) with the standard WordPress `try_files $uri $uri/ /index.php?$args` rule and pretty permalinks. Re-seeded, then: integration 94 / 94, browser 32 / 32, admin 6 / 6, visual 2 / 2. `debug.log` and the Nginx error log stayed empty. Apache was not tested.
 
+### Apache run (2026-12-09)
+
+Apache 2.4.58 with mod_php 8.3 (prefork) and the standard WordPress `.htaccess` rewrite rules, against the same MariaDB database. Results: integration 94 / 94, browser 33 / 33, admin 6 / 6, visual 2 / 2, devices 7 / 7. Neither the Apache error log nor `debug.log` had any theme entries. The only `debug.log` line was WordPress core failing to reach wordpress.org for its language list, because this environment has no access to that host.
+
+### Full-page cache run (2026-12-09)
+
+No cache plugin could be downloaded here. Instead, an Nginx `proxy_cache` was put in front of Apache. It behaves like a page-cache plugin or CDN: it caches anonymous GET responses for 60 minutes, ignores `Cache-Control` and `Set-Cookie`, and bypasses POST requests, logged-in/comment cookies, `/wp-admin/`, `/wp-login.php` and the REST API. `X-Cache: HIT` was confirmed. The browser, admin and visual suites were run twice, and the second run came from the cache: browser 33 / 33, admin 6 / 6, visual 2 / 2 both times. The public HTML contains no nonces or per-user data.
+
+Fixed as a result: the top-bar date was rendered on the server, so a cached page would show yesterday's date after midnight. The `<time>` element now carries the site's UTC offset and the next seven days' dates, formatted on the server. `theme.js` switches to today's entry when it differs from the cached one. A browser test serves a saved page with the clock moved to the next day and checks the date updates.
+
+Not covered: a specific plugin's purge behaviour (WP Rocket, LiteSpeed Cache, W3 Total Cache). The theme's own query cache is cleared on content changes (integration test 16), but clearing the full-page cache is the cache plugin's job.
+
+### Device emulation (`devices.test.js`)
+
+Seven Playwright device profiles: iPhone SE, iPhone 13, iPhone 15 Pro Max, Pixel 7, Galaxy S9+, iPad Mini portrait and landscape. Each profile sets the real viewport, pixel ratio, touch input and mobile user agent. The tests check for no horizontal overflow on the homepage and a category page, that the bottom navigation is visible on phones, that the drawer opens and closes by tap, that every header link and button is at least 24px, and that there are no JavaScript errors. Result: 7 / 7. This found the top-bar links at 19px tall; they are now 24px.
+
+These runs use Chromium's engine. Real Safari (WebKit), Firefox and physical devices were not available in this environment.
+
 ### Hindi translation (hi_IN)
 
 `languages/hi_IN.po` and `hi_IN.mo` are compiled with `msgfmt --check` (365 entries, 327 translated). The untranslated entries are strings that are already Hindi in the source, plus brand names and URLs. Integration tests `I18N …` check that the `.mo` loads and that plain, plural and context strings translate. The admin screen was also checked in a browser with the site language set to हिन्दी: tabs, labels, help text and the save button all showed in Hindi. A WordPress core Hindi language pack must be installed (Settings → General → Site Language). Without it WordPress will not accept `hi_IN` as the site language.
-### Lighthouse 12 (headless Chromium, local `php -S`, MariaDB site)
+### Lighthouse 12 (headless Chromium, local server, MariaDB site), after all fixes
 
 | Page | Form factor | Performance | Accessibility | Best practices | SEO |
 |---|---|---|---|---|---|
-| Homepage | mobile | 95 | 96 | 100 | 92 |
-| Homepage | desktop | 100 | 96 | 100 | 92 |
-| Single post | mobile | 91 | 97 | 96 | 92 |
-| Single post | desktop | 100 | 93 | 96 | 92 |
+| Homepage | mobile | 90–95 | 100 | 100 | 92 |
+| Homepage | desktop | 99–100 | 100 | 100 | 92 |
+| Single post | mobile | 94–98 | 100 | 96 | 92 |
+| Single post | desktop | 100 | 100 | 96 | 92 |
 
 The audits that still fail:
 - **SEO, meta description:** the theme deliberately emits none and leaves it to an SEO plugin (see ARCHITECTURE.md).
 - **Best practices, console errors:** Gravatar avatars cannot load because the sandbox has no outbound network. This is not a theme fault.
-- **Accessibility, contrast:** white text on the reference saffron `#ED7015` (the highlighted “वीडियो” menu item, the campaign button, the newsletter button) is 3.03:1. The logo wordmark “Awadh” is also flagged; logos are exempt from WCAG. These are kept to match the reference. A darker accent colour can be set under Appearance → News Portal → Design Tokens.
 
 The local server has no compression or HTTP caching, so the performance figures are indicative only.
 
 Fixed after the first Lighthouse run:
 - Small saffron text on light backgrounds (campaign tagline, previous/next post label, active mobile tab label) now uses `--anp-saffron-text`, the accent darkened 28% (5.4:1 on white).
 - Slider dots and sub-menu toggles are now at least 24×24px (WCAG 2.5.8), so Lighthouse no longer flags target size. The visible dot size is unchanged.
-
-The homepage figures above are from after these fixes. The single-post figures are from the first run.
+- White text on saffron (the highlighted “वीडियो” menu item and mobile category item, the campaign button, the newsletter button, `.anp-button`, the tag hover state) now sits on `--anp-saffron-strong`. This is the accent darkened 22% (`#B95710` with the default colour), giving 4.7:1, which passes WCAG AA. Saffron icon-only boxes (the home button) keep the reference colour, because icons need only 3:1. The small mobile “Awadh” wordmark uses `--anp-saffron-text`. All of these are derived from the accent colour setting, so they follow any custom accent.
 
 ## Commands
 
@@ -104,9 +120,11 @@ Admin tests use `admin` / `admin` (override with `ANP_ADMIN_USER` / `ANP_ADMIN_P
 | PHPCS WordPress-Extra + PHPCompatibilityWP | **0 errors, 0 warnings** |
 | JS syntax | pass |
 | Integration (`run.php`) | **94 / 94 pass** |
-| Browser (`browser.test.js`) | **32 / 32 pass** |
+| Browser (`browser.test.js`) | **33 / 33 pass** |
 | Admin E2E (`admin.test.js`) | **6 / 6 pass** |
 | Visual reference (`visual.test.js`) | **2 / 2 pass** (desktop 21 geometry checks, mobile 12) |
+| Device emulation (`devices.test.js`) | **7 / 7 pass** |
+| Same suites on Apache + mod_php, Nginx + PHP-FPM, and behind a full-page cache | pass |
 | ZIP install + activate on a fresh WordPress 7.2 site | pass |
 | PHP notices/warnings in `debug.log` during all suites | none from the theme |
 
@@ -139,8 +157,8 @@ Long Hindi headlines, long English headlines, mixed Hindi–English, posts with 
 ## Not yet tested
 
 - Pixel-level image diffing against the references: not meaningful because all photos and text are dynamic. Geometry is tested automatically and the appearance was reviewed side by side (see DEVELOPMENT_STATUS.md for measurements and deliberate differences). No pixel-perfect claim is made.
-- Apache/Nginx and real hosting with page caching (WP Rocket, LiteSpeed etc.). MariaDB itself is covered; see above.
-- Real browsers other than headless Chromium (Firefox, Safari/iOS, Samsung Internet); real Android/Windows font rendering.
+- Real production hosting and specific page-cache plugins (WP Rocket, LiteSpeed Cache). Apache, Nginx, MariaDB and a generic full-page cache are covered above.
+- Real browsers other than headless Chromium (Firefox, Safari/iOS, Samsung Internet), physical phones, and real Android/Windows font rendering. Device profiles are emulated in Chromium; see above.
 - With Yoast / Rank Math / Post Views Counter / Advercio plugins installed (integration code paths are guarded but unexercised).
 - Classic editor plugin; multisite; RTL.
 - Core Web Vitals from real users on production hosting. Local Lighthouse figures are above.

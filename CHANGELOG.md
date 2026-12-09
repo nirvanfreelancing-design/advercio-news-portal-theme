@@ -6,9 +6,13 @@ Release candidate built against the supplied design references
 (`design-references/desktop-homepage.webp`, `design-references/mobile-homepage.webp`).
 
 ### Added
+- Top-bar date corrects itself when a page from a full-page cache is shown on a later day.
+- `tests/e2e/devices.test.js`: seven phone and tablet emulation profiles.
 - Hindi (hi_IN) translation of all theme strings, including the admin settings screen: `languages/hi_IN.po` / `.mo`.
 
 ### Accessibility
+- White text on saffron (highlighted menu items, campaign and newsletter buttons, `.anp-button`, tag hover) uses `--anp-saffron-strong`, the accent darkened 22%, for 4.7:1 contrast (WCAG AA).
+- Top-bar links have a 24px touch target.
 - Slider dots and sub-menu toggles have 24×24px tap targets (WCAG 2.5.8).
 - Small saffron text on light backgrounds (campaign tagline, previous/next post label, active mobile tab label) uses the new `--anp-saffron-text` token, the accent darkened 28%, to meet WCAG AA contrast.
 

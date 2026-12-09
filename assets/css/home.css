@@ -138,7 +138,7 @@
 .anp-banner__headline { font-size: 28px; font-weight: 900; line-height: 1.25; color: var(--anp-red); }
 .anp-banner__text { font-size: 19px; font-weight: 600; color: var(--anp-text); }
 .anp-banner__tagline { font-size: 19px; font-weight: 700; color: var(--anp-saffron-text); margin-top: 4px; }
-.anp-banner__button { margin-top: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px; background: var(--anp-saffron); color: #fff; border-radius: 4px; font-size: 14px; font-weight: 700; }
+.anp-banner__button { margin-top: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px; background: var(--anp-saffron-strong); color: #fff; border-radius: 4px; font-size: 14px; font-weight: 700; }
 .anp-banner__link:hover .anp-banner__button { background: var(--anp-red); }
 
 /* Text campaign box (REF: peach box, light saffron border, flag at left). */

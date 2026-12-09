@@ -202,3 +202,25 @@ test( 'article page: single h1, images have alt attribute, no JS errors', async 
 	assert.deepEqual( p.errors, [] );
 	await p.context().close();
 } );
+
+test( 'top-bar date corrects itself when a cached page is viewed on a later day', async () => {
+	const ctx = await browser.newContext( { viewport: { width: 1440, height: 900 } } );
+	const p = await ctx.newPage();
+	// Read the server-rendered date and the next day's pre-formatted entry.
+	await p.goto( BASE + '/', { waitUntil: 'domcontentloaded' } );
+	const time = p.locator( '.anp-topbar__date time' );
+	const served = await time.getAttribute( 'datetime' );
+	const offset = parseInt( await time.getAttribute( 'data-anp-offset' ), 10 );
+	const upcoming = JSON.parse( await time.getAttribute( 'data-anp-upcoming' ) );
+	const next = Object.keys( upcoming ).sort()[ 0 ];
+	assert.ok( next > served, 'upcoming dates start after the served date' );
+
+	// Same markup, browser clock moved to noon (site time) of the next day.
+	const html = await p.content();
+	await p.clock.setFixedTime( new Date( Date.parse( next + 'T12:00:00Z' ) - offset * 1000 ) );
+	await p.route( BASE + '/', ( route ) => route.fulfill( { status: 200, contentType: 'text/html; charset=UTF-8', body: html } ) );
+	await p.goto( BASE + '/', { waitUntil: 'load' } );
+	assert.equal( await time.getAttribute( 'datetime' ), next );
+	assert.equal( ( await time.textContent() ).trim(), upcoming[ next ] );
+	await ctx.close();
+} );
