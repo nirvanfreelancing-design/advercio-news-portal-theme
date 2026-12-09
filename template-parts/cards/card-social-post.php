@@ -8,7 +8,7 @@
  * Args: item (see advercio_np_facebook_normalise_post()), variant
  * (row|grid|feature), heading, badge, excerpt.
  *
- * “feature” (v1.2.0, Vishesh in the homepage grid): the complete image across
+ * “feature” (v1.2.1, Vishesh in the homepage grid): the complete image across
  * the column in a 16:9 box (never cropped or stretched), then the headline,
  * a short excerpt, the date, the Facebook source and a “Facebook पर देखें”
  * link. A text-only post becomes a text card instead of an empty image box.

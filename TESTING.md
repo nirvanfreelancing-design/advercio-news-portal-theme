@@ -121,7 +121,7 @@ wp eval-file tests/seed/seed-sidebar.php full   # every widget type (or no argum
 ANP_BASE_URL=http://localhost:8890 node --test tests/e2e/sidebar.test.js
 wp eval-file tests/seed/seed-sidebar.php off    # restore the previous widgets
 
-# Homepage Video & Vishesh row (v1.2.0). Needs the social fixtures.
+# Homepage Video & Vishesh row (v1.2.1). Needs the social fixtures.
 wp eval-file tests/seed/seed-social.php
 ANP_BASE_URL=http://localhost:8890 wp eval-file tests/integration/homepage-pair.php   # sets and restores its own layout
 wp eval-file tests/seed/seed-pair.php            # Video and Vishesh alone in one row
@@ -137,7 +137,7 @@ bin/package.sh
 
 Admin tests use `admin` / `admin` (override with `ANP_ADMIN_USER` / `ANP_ADMIN_PASS`). **Never run the seeder or tests against production** — they create and delete content.
 
-## Results — 2026-12-09 (1.2.0: homepage Video & Vishesh row)
+## Results — 2026-12-09 (1.2.1: homepage Video & Vishesh row)
 
 Runs in this session on the staging site (Apache 2.4 + mod_php, MariaDB, headless Chromium).
 

@@ -1,17 +1,17 @@
 # Development Status
 
-_Last updated: 2026-12-09 — session 7 (1.2.0: homepage Video & Vishesh row)_
+_Last updated: 2026-12-09 — session 7 (1.2.1: homepage Video & Vishesh row)_
 
 ## Current phase
 
-**1.2.0 release candidate: appearance & layout customizer.**
+**1.2.1 release candidate: homepage Video & Vishesh row.** 1.2.0 (appearance & layout customizer, article sidebar) is tagged and published.
 
 - New modules: `inc/appearance-schema.php` (panels, settings, presets), `inc/appearance.php` (values, sanitising, CSS generation and cache, markup hooks, warnings), `inc/appearance-customizer.php` (+ three control/setting classes) and `inc/appearance-admin.php` (Advercio Theme menu, dashboard, presets, backups, import/export).
 - Small template edits: section subtitle and icon filter, card author, keyed homepage sections, menu icon text, lazy-loading helper, video overlay.
 - Default output is unchanged from 1.1.1 except for the redesigned sidebar (session 6), which “Classic” turns off. An upgrade from the 1.1.1 ZIP to the 1.2.0 ZIP on a fresh site was tested.
 - **Article sidebar (session 6):** the sidebar was plain WordPress widget output styled by six CSS rules. It now has one editorial widget design (`assets/css/sidebar.css`) for core widgets, blocks, ads and three new theme widgets (Video, News list, Social links). YouTube embeds show as the theme's video card, search gets a Hindi placeholder, and link lists get arrows. Sticky applies only while the sidebar fits on screen, and tablets and phones stack it after the article. Customizer → Sidebar has the new controls, and “Classic” keeps the v1.1.1 look. New module `inc/sidebar.php`.
-- **Homepage Video & Vishesh row (session 7):** when the two share a row on their own, they now fill it as two balanced columns. Vishesh shows the latest Facebook post as a featured card: the complete image, headline, date, source and a “Facebook पर देखें” link. Text-only posts get a text card, and without Facebook the first article takes that place. The paired video keeps its 16:9 thumbnail and shows its title below. Rows with a third section are unchanged. Customizer → News Sections → Video & Vishesh row has the new controls.
-- The version is 1.2.0 and the ZIP is built locally. Nothing new is pushed or published; that waits for the owner's approval.
+- **Homepage Video & Vishesh row (session 7, 1.2.1):** when the two share a row on their own, they now fill it as two balanced columns. Vishesh shows the latest Facebook post as a featured card: the complete image, headline, date, source and a “Facebook पर देखें” link. Text-only posts get a text card, and without Facebook the first article takes that place. The paired video keeps its 16:9 thumbnail and shows its title below. Rows with a third section are unchanged. Customizer → News Sections → Video & Vishesh row has the new controls.
+- The version is 1.2.1 and its ZIP is built locally. The v1.2.1 tag and GitHub release wait for the owner's approval after the pull request is merged.
 
 ### 1.1.1
 
@@ -138,9 +138,12 @@ Integration 94/94 · browser 33/33 · admin 6/6 · visual 2/2 · devices 7/7 · 
 
 ## Not yet verified (known limitations)
 
-**1.2.0:**
+**1.2.1:**
 
 - Video & Vishesh row: the reported screenshot was not available in the session. The layout was reproduced on staging (banner off, Vishesh showing one post) and compared before and after there, at 1440, 1199, 820 and 390px. The live site's homepage section settings were not inspected.
+
+**1.2.0:**
+
 - The VSK Awadh sidebar screenshot was not available in the development session. The defects were reproduced on staging from its description (search, YouTube video and important-links widgets as on the live site) and checked there, not against the screenshot itself.
 - The live site's actual widget configuration (block or classic widgets, plugin widgets) was not inspected. Plugin widgets get the shared card, heading and list styles; their own inner markup is not restyled.
 - Live preview is tested in Chromium only. The tablet preview is an 820px-wide frame, not a device.
@@ -207,7 +210,7 @@ Fixed during testing:
 - Fixed during testing: two-column tablet grid left gaps (now CSS columns); a 9:16 image ad filled the phone screen (capped at 60vh); the Video widget's title lookup now uses the oEmbed player markup.
 - New tests: `tests/integration/sidebar.php` (43) and `tests/e2e/sidebar.test.js` (9). All earlier suites still pass.
 
-**Session 7 (2026-12-09):** Homepage Video & Vishesh row.
+**Session 7 (2026-12-09):** Homepage Video & Vishesh row (1.2.1).
 
 - Reproduced on staging with Vishesh limited to one post and the banner off. At 1440px the video was 403px wide with 272px of content, and Vishesh was 355px wide with 135px. Seven of the row's 24 columns were empty.
 - Added a pair detector (`advercio_np_video_special_pairs()`), a featured Facebook card variant, a stacked featured article card for when there is no Facebook post, and the new Customizer settings.

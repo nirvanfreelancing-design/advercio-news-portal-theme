@@ -120,7 +120,7 @@
 .anp-block--special .anp-card--facebook.anp-card--row .anp-card__media { aspect-ratio: 16 / 9; } /* complete image, see main.css */
 .anp-block--special .anp-card--row .anp-card__title { font-size: 16px; margin-bottom: 6px; }
 
-/* Video & Vishesh side by side (v1.2.0) -------------------------------------------
+/* Video & Vishesh side by side (v1.2.1) -------------------------------------------
    front-page.php marks the two blocks as a pair when they share a row with
    columns to spare. They then fill the row (equal halves by default,
    Customizer → News Sections → Video & Vishesh row) and use the same card

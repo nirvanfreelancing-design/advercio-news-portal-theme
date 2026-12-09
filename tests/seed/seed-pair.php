@@ -1,7 +1,7 @@
 <?php
 /**
  * Staging only: put the homepage Video and Vishesh sections alone in one
- * row (as reported for v1.2.0: Vishesh showing one post, banner off), for
+ * row (as reported for v1.2.1: Vishesh showing one post, banner off), for
  * tests/e2e/homepage-pair.test.js and screenshots.
  *
  *   wp eval-file tests/seed/seed-pair.php       # set up (keeps a backup)

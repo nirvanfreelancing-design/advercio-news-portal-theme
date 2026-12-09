@@ -1,5 +1,5 @@
 /**
- * v1.2.0 Video & Vishesh row: balanced columns, aligned headings, complete
+ * v1.2.1 Video & Vishesh row: balanced columns, aligned headings, complete
  * media, mobile stacking.
  *
  * Requires the social fixtures and the paired homepage layout:

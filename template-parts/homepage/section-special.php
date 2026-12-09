@@ -10,7 +10,7 @@
  * otherwise, or until the first successful sync, the section behaves
  * exactly as in v1.0.0.
  *
- * v1.2.0: when Video and Vishesh share a homepage row on their own (the
+ * v1.2.1: when Video and Vishesh share a homepage row on their own (the
  * `pair` arg), the Facebook post is a featured card (the complete image
  * across the column, headline, date, source and a “Facebook पर देखें”
  * link). Without a Facebook post the first Vishesh article takes that

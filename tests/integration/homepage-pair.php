@@ -1,6 +1,6 @@
 <?php
 /**
- * Integration tests for the v1.2.0 Video & Vishesh row.
+ * Integration tests for the v1.2.1 Video & Vishesh row.
  *
  * Usage (seeded staging site with the social feeds seeded on, served at
  * ANP_BASE_URL; tests/seed/mu-anp-test-social-images.php in mu-plugins):

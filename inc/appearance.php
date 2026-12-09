@@ -895,7 +895,7 @@ function advercio_np_keyed_sections() {
  * Whether video cards show their title over the video (theme default) or
  * below it (Appearance → News Sections → Video section → card layout).
  *
- * @param bool $pair The video sits beside the Vishesh section (v1.2.0).
+ * @param bool $pair The video sits beside the Vishesh section (v1.2.1).
  * @return bool
  */
 function advercio_np_ap_video_overlay( $pair = false ) {
