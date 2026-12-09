@@ -30,8 +30,9 @@
 	line-height: 1.55;
 }
 
-/* Sticky only when the whole sidebar fits the screen (theme.js adds --tall). */
-.anp-sidebar.anp-sidebar--tall { position: static; }
+/* Sticky (v1.2.2): theme.js sets --anp-sb-top. A sidebar taller than the screen
+   scrolls until its last widget is in view, then stays there to the end of the
+   article area (post navigation, related news, comments); never past the footer. */
 
 /* Widget component ----------------------------------------------------------- */
 .anp-sidebar > .anp-widget {

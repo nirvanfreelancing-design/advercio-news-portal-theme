@@ -270,15 +270,53 @@
 		} );
 	} );
 
-	/* Keep the sidebar sticky only while all of it fits on screen; a taller
-	   sidebar scrolls with the page so no widget becomes unreachable. */
+	/* Sticky sidebar (v1.2.2). It stays in view through the whole article area:
+	   below the sticky menu bar when it fits on the screen; when it is taller,
+	   it scrolls with the page until its last widget is in view and then stays
+	   there (a negative sticky top). Sticky positioning ends with the layout
+	   row, so it never covers the footer. */
 	var sidebar = document.querySelector( '.anp-sidebar' );
 	if ( sidebar && window.ResizeObserver ) {
 		var fitSidebar = function () {
-			var top = parseFloat( window.getComputedStyle( sidebar ).top ) || 0;
-			sidebar.classList.toggle( 'anp-sidebar--tall', sidebar.offsetHeight + top > window.innerHeight );
+			var style = window.getComputedStyle( sidebar );
+			if ( 'sticky' !== style.position ) {
+				sidebar.style.removeProperty( '--anp-sb-top' );
+				sidebar.classList.remove( 'anp-sidebar--tall' );
+				return;
+			}
+			var gap = parseFloat( style.getPropertyValue( '--anp-sb-sticky-gap' ) );
+			gap = isNaN( gap ) ? 16 : gap;
+			// What stays pinned at the top while reading: the WordPress toolbar and a
+			// sticky header or menu bar, if its sticky area reaches the article.
+			var head = document.getElementById( 'wpadminbar' ) && 'fixed' === window.getComputedStyle( document.getElementById( 'wpadminbar' ) ).position ? document.getElementById( 'wpadminbar' ).offsetHeight : 0;
+			var layoutEnd = sidebar.parentElement.getBoundingClientRect().bottom;
+			[ '.anp-header', '.anp-primary-nav', '.anp-catbar' ].forEach( function ( sel ) {
+				var el = document.querySelector( sel );
+				if ( ! el || ! el.offsetHeight ) {
+					return;
+				}
+				var cs = window.getComputedStyle( el );
+				if ( 'fixed' !== cs.position && ( 'sticky' !== cs.position || el.parentElement.getBoundingClientRect().bottom < layoutEnd - 1 ) ) {
+					return;
+				}
+				head = Math.max( head, ( parseFloat( cs.top ) || 0 ) + el.offsetHeight );
+			} );
+			var top = head + gap;
+			var tall = sidebar.offsetHeight + top + gap > window.innerHeight;
+			if ( tall ) {
+				top = window.innerHeight - sidebar.offsetHeight - gap;
+			}
+			sidebar.style.setProperty( '--anp-sb-top', Math.round( top ) + 'px' );
+			sidebar.classList.toggle( 'anp-sidebar--tall', tall );
 		};
-		new window.ResizeObserver( fitSidebar ).observe( sidebar );
+		fitSidebar();
+		var sidebarObserver = new window.ResizeObserver( fitSidebar );
+		[ sidebar, document.querySelector( '.anp-header' ), sidebar.parentElement ].forEach( function ( el ) {
+			if ( el ) {
+				sidebarObserver.observe( el );
+			}
+		} );
 		window.addEventListener( 'resize', fitSidebar, { passive: true } );
+		window.addEventListener( 'load', fitSidebar );
 	}
 }() );

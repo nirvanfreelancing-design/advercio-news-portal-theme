@@ -728,3 +728,57 @@ function advercio_np_video_special_pairs( $sections, $defaults, $types, $spans )
 	 */
 	return (array) apply_filters( 'advercio_np_video_special_pairs', $pairs, $sections );
 }
+
+/**
+ * Balanced layout for the related-news grid (v1.2.2): desktop columns and
+ * how many posts to show, so that no row holds a lone card.
+ *
+ * 1 → 1 wide card, 2 → 2, 3 → 3, 4 → 4, 6 → 3 × 2, 8 → 4 × 2. Other counts are
+ * reduced to the nearest balanced count (5 → 4, 7 → 6). Narrower columns
+ * switch to two per row in CSS (container queries), again without orphans.
+ *
+ * @param int    $found  Number of related posts found.
+ * @param string $prefer '' (balanced) or 'two' (two larger cards per row).
+ * @return array { columns: int, count: int }
+ */
+function advercio_np_related_layout( $found, $prefer = '' ) {
+	$found = max( 0, (int) $found );
+	if ( 'two' === $prefer && $found >= 2 ) {
+		$out = array(
+			'columns' => 2,
+			'count'   => $found - ( $found % 2 ),
+		);
+	} elseif ( $found <= 4 ) {
+		$out = array(
+			'columns' => max( 1, $found ),
+			'count'   => $found,
+		);
+	} elseif ( 0 === $found % 4 ) {
+		$out = array(
+			'columns' => 4,
+			'count'   => $found,
+		);
+	} elseif ( 0 === $found % 3 ) {
+		$out = array(
+			'columns' => 3,
+			'count'   => $found,
+		);
+	} else {
+		$four  = $found - ( $found % 4 );
+		$three = $found - ( $found % 3 );
+		$out   = $three > $four ? array(
+			'columns' => 3,
+			'count'   => $three,
+		) : array(
+			'columns' => 4,
+			'count'   => $four,
+		);
+	}
+	/**
+	 * Filter the related-news layout.
+	 *
+	 * @param array $out   { columns, count }.
+	 * @param int   $found Posts found.
+	 */
+	return (array) apply_filters( 'advercio_np_related_layout', $out, $found );
+}

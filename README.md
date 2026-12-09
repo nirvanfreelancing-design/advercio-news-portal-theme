@@ -80,7 +80,7 @@ Theme widgets (Appearance → Widgets → *Legacy Widget* in the block editor):
 
 Classic widgets also get a **Show on** field (all devices, tablets and computers, phones only). For block widgets, add the class `anp-only-desktop` or `anp-only-mobile` under *Advanced → Additional CSS class(es)*.
 
-The sidebar is sticky on computers only while all of it fits on the screen. Customizer → Advercio → **Sidebar** has the settings listed in the table below; **Sidebar design → Classic** brings back the v1.1.1 look.
+On computers the sidebar stays in view through the whole article area: the article, previous/next links, related news and comments (v1.2.2). A sidebar taller than the screen scrolls until its last widget is visible, then stays there. It stops before the footer. Customizer → Advercio → **Sidebar** has the settings listed in the table below; **Sidebar design → Classic** brings back the v1.1.1 look.
 
 ## Appearance customizer (v1.2.0)
 
@@ -194,7 +194,7 @@ or `wp cron event run --due-now` from WP-CLI. If outgoing requests are restricte
 - 24-column homepage grid: quarter, narrow third, third, wide third, half, two thirds, full; thin column dividers.
 - Mobile composition: compact header with search + hamburger, horizontal category bar, compact ticker, full-width featured card, six shortcut tiles, thumbnail-left article rows, overlay video card, fixed five-item bottom navigation with safe-area support.
 - Dynamic content engine: manual / flagged / category / sticky / latest / auto (video, gallery) sources, de-duplication across sections, transient caching with automatic invalidation.
-- Article template: breadcrumbs, category, headline, subtitle, author, published & updated dates, reading time, featured image + caption, share links (no third-party scripts), tags, author box, previous/next, related posts, comments, sidebar.
+- Article template: breadcrumbs, category, headline, subtitle, author, published & updated dates, reading time, featured image + caption, share links (no third-party scripts), tags, author box, previous/next, related posts (a balanced grid with no lone card; count and layout in Customizer → News Cards → Related news), comments, sidebar.
 - Category, tag, author, date, search, page and 404 templates with empty states and pagination.
 - Ads: header, homepage top, between sections, sidebar, article top/middle/bottom, mobile — per-device visibility, rendered at most once per page.
 - View counts only from a real provider (Post Views Counter or the `advercio_np_post_views` filter). Never estimated.

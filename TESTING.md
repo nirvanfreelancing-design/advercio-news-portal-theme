@@ -121,6 +121,13 @@ wp eval-file tests/seed/seed-sidebar.php full   # every widget type (or no argum
 ANP_BASE_URL=http://localhost:8890 node --test tests/e2e/sidebar.test.js
 wp eval-file tests/seed/seed-sidebar.php off    # restore the previous widgets
 
+# Article page: sticky sidebar and related news (v1.2.2).
+wp eval-file tests/seed/seed-article.php          # long [TEST] article; prints its URL ("off" deletes it)
+ANP_BASE_URL=http://localhost:8890 wp eval-file tests/integration/article.php
+wp eval-file tests/seed/seed-sidebar.php           # or "full" for a very tall sidebar
+ANP_ARTICLE_URL=<url> ANP_BASE_URL=http://localhost:8890 node --test tests/e2e/article.test.js
+wp eval-file tests/seed/seed-sidebar.php off
+
 # Homepage Video & Vishesh row (v1.2.1). Needs the social fixtures.
 wp eval-file tests/seed/seed-social.php
 ANP_BASE_URL=http://localhost:8890 wp eval-file tests/integration/homepage-pair.php   # sets and restores its own layout
@@ -136,6 +143,29 @@ bin/package.sh
 ```
 
 Admin tests use `admin` / `admin` (override with `ANP_ADMIN_USER` / `ANP_ADMIN_PASS`). **Never run the seeder or tests against production** — they create and delete content.
+
+## Results — 2026-12-09 (1.2.2: sticky sidebar, related news, Video widget)
+
+| Suite | Result |
+|---|---|
+| `tests/integration/article.php` | 10/10 |
+| `tests/e2e/article.test.js` (with the reported sidebar and with the full fixture) | 11/11, 11/11 |
+| `tests/integration/run.php` / `appearance.php` / `social.php` / `sidebar.php` / `homepage-pair.php` | 94/94, 94/94, 118/118, 47/47, 30/30 |
+| browser + admin + visual + devices + appearance | 59/59 |
+| sidebar + social + media + homepage-pair e2e | 9/9, 5/5, 23/23, 10/10 |
+| PHPCS, JS lint | clean |
+
+The article tests cover:
+
+- **Sticky sidebar** for a visitor and a logged-in admin at 1440×700, 900 and 1200. At the post navigation, related news, comments and the end of the article area:
+  - a sidebar that fits sits 16px below the toolbar or the top;
+  - a taller one leaves no blank column (it covers the screen down to 16px above the bottom, or to the end of the article area);
+  - it never covers the footer.
+- **Tablet and phone:** the sidebar follows the article and is not sticky.
+- **Related news** at 1440, 1199, 820 and 390px: rows evenly filled, full width used, consistent image proportions, no overflow. Layout rule for 0–12 posts; 3, 6 and “two per row” settings; template order (article → related → comments → sidebar → footer).
+- Also measured on staging with the sticky-header option:
+  - with header and sidebar fitting (1200px), the sidebar sits just below the 171px header;
+  - with a 900px screen, it sticks by its bottom.
 
 ## Results — 2026-12-09 (1.2.1: homepage Video & Vishesh row)
 

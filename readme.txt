@@ -21,6 +21,8 @@ Icons: original to this theme, GPLv2 or later.
 
 == Changelog ==
 = 1.2.2 =
+* Article pages: the sidebar stays in view through the whole article, previous/next links, related news and comments (a sidebar taller than the screen scrolls until its end is visible, then stays). It never covers the footer.
+* Related news (संबंधित ख़बरें) is a balanced grid: 4 in one row, 6 or 8 in full rows, two per row on narrow screens. No lone card in a row. Customizer → News Cards → Related news sets the count and layout.
 * Advercio: Video widget: several Video widgets never show the same video, and the new “Shuffle” setting shows a different recent video on each visit.
 
 = 1.2.1 =

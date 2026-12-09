@@ -4,13 +4,17 @@ _Last updated: 2026-12-09 — session 7 (1.2.1: homepage Video & Vishesh row)_
 
 ## Current phase
 
-**1.2.2 release candidate: sidebar Video widget shows different and shuffled videos.** 1.2.0 and 1.2.1 (homepage Video & Vishesh row) are tagged and published.
+**1.2.2 release candidate: sticky sidebar, balanced related news, sidebar Video widget.** 1.2.0 and 1.2.1 (homepage Video & Vishesh row) are tagged and published.
 
 - New modules: `inc/appearance-schema.php` (panels, settings, presets), `inc/appearance.php` (values, sanitising, CSS generation and cache, markup hooks, warnings), `inc/appearance-customizer.php` (+ three control/setting classes) and `inc/appearance-admin.php` (Advercio Theme menu, dashboard, presets, backups, import/export).
 - Small template edits: section subtitle and icon filter, card author, keyed homepage sections, menu icon text, lazy-loading helper, video overlay.
 - Default output is unchanged from 1.1.1 except for the redesigned sidebar (session 6), which “Classic” turns off. An upgrade from the 1.1.1 ZIP to the 1.2.0 ZIP on a fresh site was tested.
 - **Article sidebar (session 6):** the sidebar was plain WordPress widget output styled by six CSS rules. It now has one editorial widget design (`assets/css/sidebar.css`) for core widgets, blocks, ads and three new theme widgets (Video, News list, Social links). YouTube embeds show as the theme's video card, search gets a Hindi placeholder, and link lists get arrows. Sticky applies only while the sidebar fits on screen, and tablets and phones stack it after the article. Customizer → Sidebar has the new controls, and “Classic” keeps the v1.1.1 look. New module `inc/sidebar.php`.
 - **Homepage Video & Vishesh row (session 7, 1.2.1):** when the two share a row on their own, they now fill it as two balanced columns. Vishesh shows the latest Facebook post as a featured card: the complete image, headline, date, source and a “Facebook पर देखें” link. Text-only posts get a text card, and without Facebook the first article takes that place. The paired video keeps its 16:9 thumbnail and shows its title below. Rows with a third section are unchanged. Customizer → News Sections → Video & Vishesh row has the new controls.
+- **Article page (1.2.2):**
+  - Sticky sidebar: the sidebar stays in view to the end of the article area. A tall one sticks by its bottom; it never covers the footer.
+  - Related news: a balanced grid without lone cards (columns follow the number of posts).
+  - New Customizer settings: related count and layout, and the sticky gap.
 - **Sidebar Video widget (1.2.2):** several Video widgets never show the same video, and “Which video → Shuffle” picks a random recent video in the browser on each visit.
 - The version is 1.2.2 and its ZIP is built locally. The v1.2.2 tag and GitHub release follow after the pull request is merged.
 
@@ -139,6 +143,11 @@ Integration 94/94 · browser 33/33 · admin 6/6 · visual 2/2 · devices 7/7 · 
 
 ## Not yet verified (known limitations)
 
+**1.2.2:**
+
+- Sticky sidebar and related news: reproduced on staging with a long [TEST] article (`tests/seed/seed-article.php`) and checked against the owner's two screenshots by description, not pixel-for-pixel. The live site's own sidebar height and header settings were not measured; the offsets are computed in the browser, so they adapt.
+- With a sticky header taller than about a fifth of the screen, a tall sidebar's top part sits behind the header while it sticks by its bottom (the same as having scrolled past it).
+
 **1.2.1:**
 
 - Video & Vishesh row: the reported screenshot was not available in the session. The layout was reproduced on staging (banner off, Vishesh showing one post) and compared before and after there, at 1440, 1199, 820 and 390px. The live site's homepage section settings were not inspected.
@@ -148,7 +157,7 @@ Integration 94/94 · browser 33/33 · admin 6/6 · visual 2/2 · devices 7/7 · 
 - The VSK Awadh sidebar screenshot was not available in the development session. The defects were reproduced on staging from its description (search, YouTube video and important-links widgets as on the live site) and checked there, not against the screenshot itself.
 - The live site's actual widget configuration (block or classic widgets, plugin widgets) was not inspected. Plugin widgets get the shared card, heading and list styles; their own inner markup is not restyled.
 - Live preview is tested in Chromium only. The tablet preview is an 820px-wide frame, not a device.
-- New admin and Customizer strings are English in `hi_IN` (929 untranslated in total). The new visitor-facing string (“opens in a new tab”, for screen readers) is translated.
+- New admin and Customizer strings are English in `hi_IN` (937 untranslated in total; all new strings are admin and Customizer labels). The new visitor-facing string (“opens in a new tab”, for screen readers) is translated.
 - Uploaded fonts are not checked for glyph coverage of Hindi text; the Hindi stack is kept as a fallback.
 - Custom CSS is sanitised for known script vectors but can still break the layout; only users with `edit_css` can save it.
 
@@ -224,3 +233,6 @@ Fixed during testing:
 **Session 7, continued (1.2.2):**
 
 - Owner request: two Advercio: Video widgets showed the same video. Video widgets now never repeat a video on a page, and the new **Which video → Shuffle** setting picks a random recent video in the browser on each visit (works behind a page cache). Checked on staging; `sidebar.php` is now 47/47 and all suites still pass.
+- Owner request (v1.2.2 spec): sticky sidebar through the whole article area and a balanced related-news grid.
+  - **Causes:** `.anp-sidebar--tall { position: static }` switched sticky off for any sidebar taller than the screen, and the 3-column related grid showed 4 posts as 3 + 1. The default “sticky menu bar” is sticky only inside the header, so it does not stay on screen; the sidebar offset now counts only what really stays pinned.
+  - Fixed both, added the Customizer settings, and added `tests/seed/seed-article.php`, `tests/integration/article.php` (10) and `tests/e2e/article.test.js` (11). All suites pass.

@@ -1,10 +1,29 @@
 # Changelog
 
-## 1.2.2 — 2026-12-09 (sidebar Video widget: different and shuffled videos)
+## 1.2.2 — 2026-12-09 (sticky sidebar, balanced related news, sidebar Video widget)
 
-Release candidate. With nothing customized, output is identical to 1.2.1 except in sidebars with more than one Advercio: Video widget.
+Release candidate. Article pages change: the sidebar stays in view to the end of the article area, and related news is a balanced grid. Sidebars with more than one Advercio: Video widget show different videos. Everything else is identical to 1.2.1.
+
+### Fixed
+- **Sticky sidebar on articles:**
+  - **Before:** a sidebar taller than the screen was not sticky at all. On the live site its long category list made it always taller, so it scrolled away and left a blank column beside the rest of the article, the previous/next links, related news and comments.
+  - **Now:** it is always sticky on computers (`position: sticky`).
+    - A sidebar that fits sits 16px below what stays pinned at the top: the WordPress toolbar for logged-in users, and the header or menu bar if Customizer → Header makes it sticky for the whole page.
+    - A taller sidebar scrolls with the page until its last widget is in view, then stays there (bottom 16px above the screen edge).
+  - It stops at the end of the article area and never covers the footer. Tablets and phones still show it after the article.
+  - The article, previous/next links, related news and comments already share the sidebar's layout row, so the template is unchanged.
+  - The offsets are measured in `theme.js` and kept up to date when the sidebar or header changes size.
+- **Related news (संबंधित ख़बरें):**
+  - **Before:** 4 cards in a 3-column grid left one card alone in a second row.
+  - **Now:** the number of columns follows the number of posts:
+    - 4 → one row of 4; 3 → one row of 3; 6 → 3 + 3; 8 → 4 + 4; 2 → 2; 1 → one wide card.
+    - Other counts are reduced to the nearest balanced count (5 → 4, 7 → 6).
+  - Narrower columns switch to two per row through container queries: 4 → 2 + 2, and 3 → a wide first card + 2. No row ends with a lone card, at any width.
 
 ### Added
+- Customizer → News Cards → **Related news (article pages)**: number of related news (3, 4, 6, 8) and layout (balanced, or two larger cards per row).
+- Customizer → Sidebar: **Sticky sidebar: space below the menu bar**. The *Sticky sidebar → Off* setting still works.
+- `advercio_np_related_layout( $found, $prefer )` and the filter `advercio_np_related_layout`.
 - **Advercio: Video** sidebar widget:
   - Several Video widgets on one page no longer show the same video; each takes the next newest.
   - New **Which video** setting: *Newest*, or *Shuffle*, which shows a different recent video on each visit. The browser picks among up to 6 of the stored recent videos, so shuffling also works behind a full-page cache. Without JavaScript the newest free video is shown.
@@ -14,6 +33,7 @@ Release candidate. With nothing customized, output is identical to 1.2.1 except 
 
 ### Tests
 - `tests/integration/sidebar.php` now has 47 assertions (no duplicate videos, the shuffle options, `order` validation).
+- `tests/integration/article.php` (10 assertions) and `tests/e2e/article.test.js` (11 tests), with the fixture `tests/seed/seed-article.php` (a long [TEST] article). `tests/e2e/sidebar.test.js` now expects a tall sidebar to stay sticky.
 
 ## 1.2.1 — 2026-12-09 (homepage Video & Vishesh row)
 

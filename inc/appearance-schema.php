@@ -107,6 +107,7 @@ function advercio_np_ap_panels() {
 			'sections'    => array(
 				'cards_style'   => __( 'Card style', 'advercio-news-portal-theme' ),
 				'cards_content' => __( 'Headlines & card content', 'advercio-news-portal-theme' ),
+				'cards_related' => __( 'Related news (article pages)', 'advercio-news-portal-theme' ),
 			),
 		),
 		'media'       => array(
@@ -547,6 +548,8 @@ function advercio_np_ap_schema() {
 	$s['pair_title_size']  = $size( 'sections_pair', __( 'Headline size', 'advercio-news-portal-theme' ), 14, 28, array( array( '.anp-home-grid', '--anp-pair-title' ) ), array( 'original' => '19 / 19 / 18' ) );
 
 	/* ----------------------------------------------------------------- Cards */
+	$s['related_count']  = $select( 'cards_related', __( 'Number of related news', 'advercio-news-portal-theme' ), array( '3' => '3', '6' => '6', '8' => '8' ), array(), array( 'markup' => true, 'description' => __( 'Theme default: 4. When fewer related posts exist, the grid shows a balanced number of them (for example 4 of 5), so no row holds a lone card.', 'advercio-news-portal-theme' ) ) );
+	$s['related_layout'] = $select( 'cards_related', __( 'Related news layout', 'advercio-news-portal-theme' ), array( 'two' => __( 'Two larger cards per row', 'advercio-news-portal-theme' ) ), array(), array( 'markup' => true, 'description' => __( 'Theme default: balanced: 4 in one row, 3 in one row, 6 or 8 in two rows; two per row on narrow screens.', 'advercio-news-portal-theme' ) ) );
 	$s['card_preset'] = $select(
 		'cards_style',
 		__( 'Card preset', 'advercio-news-portal-theme' ),
@@ -614,7 +617,8 @@ function advercio_np_ap_schema() {
 	$s['sidebar_position'] = $select( 'sidebar_layout', __( 'Sidebar position', 'advercio-news-portal-theme' ), array( 'left' => __( 'Left', 'advercio-news-portal-theme' ) ), array( 'left' => array( '@desktop .anp-layout--sidebar' => 'grid-template-columns:var(--anp-sidebar-w,320px) minmax(0,1fr)', '@desktop .anp-layout--sidebar > .anp-sidebar' => 'order:-1' ) ), array( 'description' => __( 'Theme default: right.', 'advercio-news-portal-theme' ) ) );
 	$s['sidebar_width']    = array( 'section' => 'sidebar_layout', 'label' => __( 'Sidebar width', 'advercio-news-portal-theme' ), 'type' => 'size', 'unit' => 'px', 'min' => 260, 'max' => 400, 'step' => 10, 'device' => 'desktop', 'rules' => array( array( ':root', '--anp-sidebar-w' ), array( '.anp-layout--sidebar', 'grid-template-columns', 'minmax(0,1fr) {v}' ) ), 'original' => '320' );
 	$s['sidebar_gap']      = array( 'section' => 'sidebar_layout', 'label' => __( 'Gap between content and sidebar', 'advercio-news-portal-theme' ), 'type' => 'size', 'unit' => 'px', 'min' => 16, 'max' => 64, 'step' => 2, 'device' => 'desktop', 'rules' => array( array( '.anp-layout--sidebar', 'column-gap' ) ), 'original' => '36' );
-	$s['sidebar_sticky']   = $select( 'sidebar_layout', __( 'Sticky sidebar', 'advercio-news-portal-theme' ), array( 'off' => __( 'Off: scrolls with the page', 'advercio-news-portal-theme' ) ), array( 'off' => array( '.anp-sidebar' => 'position:static' ) ), array( 'description' => __( 'Theme default: stays in view on computers while it fits on the screen.', 'advercio-news-portal-theme' ) ) );
+	$s['sidebar_sticky']   = $select( 'sidebar_layout', __( 'Sticky sidebar', 'advercio-news-portal-theme' ), array( 'off' => __( 'Off: scrolls with the page', 'advercio-news-portal-theme' ) ), array( 'off' => array( '.anp-sidebar' => 'position:static' ) ), array( 'description' => __( 'Theme default: stays in view on computers through the whole article, previous/next links, related news and comments. A sidebar taller than the screen scrolls until its last widget is visible, then stays. It never covers the footer.', 'advercio-news-portal-theme' ) ) );
+	$s['sidebar_sticky_gap'] = $size( 'sidebar_layout', __( 'Sticky sidebar: space below the menu bar', 'advercio-news-portal-theme' ), 0, 48, array( array( '.anp-sidebar', '--anp-sb-sticky-gap' ) ), array( 'responsive' => false, 'device' => 'desktop', 'original' => '16', 'description' => __( 'Also the space kept below a tall sidebar. The menu bar and the WordPress toolbar are measured automatically.', 'advercio-news-portal-theme' ) ) );
 	$s['sidebar_bg']       = $color( 'sidebar_layout', __( 'Sidebar background', 'advercio-news-portal-theme' ), array( array( '.anp-sidebar', 'background' ), array( '.anp-sidebar', 'padding', '12px' ), array( '.anp-sidebar', 'border-radius', 'var(--anp-radius)' ) ), '' );
 	$s['sidebar_youtube']  = $select( 'sidebar_layout', __( 'YouTube videos in the sidebar', 'advercio-news-portal-theme' ), array( 'player' => __( 'Standard YouTube player', 'advercio-news-portal-theme' ) ), array(), array( 'markup' => true, 'description' => __( 'Theme default: the video’s thumbnail with a play button and its title; the player loads when a visitor presses play.', 'advercio-news-portal-theme' ) ) );
 
