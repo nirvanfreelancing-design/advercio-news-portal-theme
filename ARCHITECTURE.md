@@ -122,6 +122,17 @@ The homepage calls only `advercio_np_social_latest()`, which reads the stored op
 
 Item shape: common `id, title, url, published` (timestamp); YouTube adds `channel_title, thumbnail, description, is_short`; Facebook adds `message, type` (image, video, link, text, other), `image, link_url`. Only http(s) URLs on the platform's own hosts are kept for permalinks and images.
 
+## Media display modes
+
+| Mode | Where | Rule |
+|---|---|---|
+| Editorial thumbnail | Featured slider and supporting stories, category blocks, Vishesh post thumbnails, gallery | Fixed card ratio, `.anp-img { object-fit: cover }`: a deliberate crop |
+| Complete media | Video player (`.anp-player`, 16:9, black), Facebook card (`.anp-card__media--contain`), image campaign banner in the grid | `object-fit: contain`: the whole image or video frame is visible |
+
+`.anp-img--yt-frame` is used for YouTube `hqdefault.jpg` thumbnails. The file is 4:3, with the 16:9 frame between black bars. Inside the exact 16:9 player, `cover` removes only those bars.
+
+Gallery rows are sized from the column width (`container-type: inline-size` on `.anp-gallery`, `cqi` units), so tiles stay 16:9.
+
 ## Homepage grid and menu conventions
 
 - Consecutive `category`, `latest`, `video`, `special` and `banner` sections whose width is not `full` share one `.anp-home-grid` (24 columns on desktop; spans: quarter 6, narrow-third 7, third 8, wide-third 9, half 12, two-thirds 16). `front-page.php` tracks the running column count and passes `divider` to every block after the first in a row (`.anp-has-divider` draws the thin column rule). Tablet: two columns; mobile: one.

@@ -19,8 +19,10 @@ $advercio_np_h       = isset( $args['heading'] ) && in_array( $args['heading'], 
 $advercio_np_url     = $advercio_np_item['url'];
 ?>
 <article class="anp-card anp-card--<?php echo esc_attr( $advercio_np_variant ); ?> anp-card--facebook anp-card--fb-<?php echo esc_attr( $advercio_np_item['type'] ); ?>" data-anp-source="facebook">
-	<a class="anp-card__media" href="<?php echo esc_url( $advercio_np_url ); ?>" tabindex="-1" aria-hidden="true">
+	<a class="anp-card__media<?php echo $advercio_np_item['image'] ? ' anp-card__media--contain' : ''; ?>" href="<?php echo esc_url( $advercio_np_url ); ?>" tabindex="-1" aria-hidden="true">
 		<?php if ( $advercio_np_item['image'] ) : ?>
+			<?php // Complete-image mode: the whole Facebook image over a blurred copy of itself (same URL, one download). ?>
+			<img class="anp-img anp-img--backdrop" src="<?php echo esc_url( $advercio_np_item['image'] ); ?>" alt="" loading="lazy" decoding="async">
 			<img class="anp-img" src="<?php echo esc_url( $advercio_np_item['image'] ); ?>" alt="" loading="lazy" decoding="async">
 		<?php else : ?>
 			<span class="anp-img anp-img--placeholder" aria-hidden="true"><?php advercio_np_icon( 'facebook', array( 'size' => 32 ) ); ?></span>

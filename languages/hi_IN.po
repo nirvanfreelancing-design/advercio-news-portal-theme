@@ -3,10 +3,10 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Advercio News Portal Theme 1.1.0\n"
+"Project-Id-Version: Advercio News Portal Theme 1.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/advercio-news-"
 "portal-theme\n"
-"POT-Creation-Date: 2026-12-09T07:40:05+00:00\n"
+"POT-Creation-Date: 2026-12-09T08:44:01+00:00\n"
 "PO-Revision-Date: 2026-12-09 00:00+0000\n"
 "Last-Translator: Advercio\n"
 "Language-Team: Hindi\n"
@@ -2103,14 +2103,14 @@ msgid "Copy link"
 msgstr "लिंक कॉपी करें"
 
 #. translators: %s: video title.
-#: template-parts/cards/card-social-video.php:32
+#: template-parts/cards/card-social-video.php:33
 #: template-parts/cards/card-video.php:36
 #, php-format
 msgid "Play video: %s"
 msgstr "वीडियो चलाएँ: %s"
 
 #. translators: %s: video title.
-#: template-parts/cards/card-social-video.php:51
+#: template-parts/cards/card-social-video.php:52
 #: template-parts/cards/card-video.php:47
 #, php-format
 msgid "Watch video: %s"

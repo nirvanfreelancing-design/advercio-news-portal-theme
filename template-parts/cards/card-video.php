@@ -22,7 +22,7 @@ $advercio_np_overlay = ! empty( $args['overlay'] );
 		<?php if ( $advercio_np_has_img ) : ?>
 			<?php advercio_np_post_image( $advercio_np_post, $advercio_np_size, array( 'sizes' => ! empty( $args['lead'] ) ? '(max-width: 767px) 100vw, 800px' : '(max-width: 767px) 40vw, 240px' ) ); ?>
 		<?php elseif ( $advercio_np_video['youtube_id'] ) : ?>
-			<img class="anp-img" src="<?php echo esc_url( 'https://i.ytimg.com/vi/' . $advercio_np_video['youtube_id'] . '/hqdefault.jpg' ); ?>" alt="" loading="lazy" decoding="async" width="480" height="360">
+			<img class="anp-img anp-img--yt-frame" src="<?php echo esc_url( 'https://i.ytimg.com/vi/' . $advercio_np_video['youtube_id'] . '/hqdefault.jpg' ); ?>" alt="" loading="lazy" decoding="async" width="480" height="360">
 		<?php else : ?>
 			<?php advercio_np_post_image( $advercio_np_post, $advercio_np_size ); ?>
 		<?php endif; ?>

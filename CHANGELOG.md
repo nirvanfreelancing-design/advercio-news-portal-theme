@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.1.1 — 2026-12-09 (media cropping fix)
+
+### Fixed
+- **Video section:**
+  - The player keeps the 16:9 video frame on desktop, tablet and mobile.
+  - It was 8:3 on desktop and 2:1 on mobile with `object-fit: cover`, which cut half of each YouTube thumbnail and most of a Short.
+  - YouTube thumbnails (`hqdefault.jpg`, a 16:9 frame between black bars) now show the whole frame; Shorts show the whole vertical frame.
+  - The inline embed fills an exact 16:9 player.
+  - Post images in the player use `object-fit: contain` on black.
+- **Vishesh Facebook card:**
+  - The complete image is shown (`object-fit: contain`) over a blurred copy of itself, in a 16:9 box aligned with the post thumbnails.
+  - Landscape, square, 4:5, 9:16 and 10:3 images are no longer cropped or stretched.
+  - Text-only posts get a Facebook-blue tile.
+- **Gallery:** tiles follow 16:9 (rows sized from the column width with container query units; 170px/130px fallback), so photos are no longer cut at the sides on tablet (38%) and desktop (10%).
+- **Image campaign banner in the homepage grid:** the whole artwork is shown (letterboxed on navy) instead of being cropped to the box. Campaign images often contain text.
+- **Mobile:** the space reserved for the fixed bottom navigation now includes its 1px top border, so the last footer line is never hidden under it.
+
+### Unchanged
+- Featured slider, supporting stories, category blocks and Vishesh post thumbnails keep their designed editorial crop.
+- Section order, widths, content and the YouTube/Facebook integration are unchanged.
+
+### Tests
+- `tests/e2e/media.test.js` (23 tests at desktop, tablet and mobile).
+- Marker images in `tests/fixtures/social/media`.
+
 ## 1.1.0 — 2026-12-09
 
 Release candidate. Adds automatic social media feeds and leaves the 1.0.0 behaviour unchanged when they are off.

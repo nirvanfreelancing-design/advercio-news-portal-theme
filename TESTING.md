@@ -107,7 +107,7 @@ python3 tests/visual/compare.py
 cp tests/seed/mu-anp-test-social-images.php wp-content/mu-plugins/   # staging only
 ANP_BASE_URL=http://localhost:8890 wp eval-file tests/integration/social.php   # resets its own settings
 wp eval-file tests/seed/seed-social.php        # feeds on, filled from fixtures
-ANP_BASE_URL=http://localhost:8890 node --test tests/e2e/social.test.js
+ANP_BASE_URL=http://localhost:8890 node --test tests/e2e/social.test.js tests/e2e/media.test.js
 wp eval-file tests/seed/seed-social.php off    # back to 1.0.0 behaviour
 
 # Static analysis
@@ -118,6 +118,45 @@ bin/package.sh
 ```
 
 Admin tests use `admin` / `admin` (override with `ANP_ADMIN_USER` / `ANP_ADMIN_PASS`). **Never run the seeder or tests against production** — they create and delete content.
+
+## Results — 2026-12-09 (1.1.1: media cropping fix)
+
+Runs in this session on the same staging site (Apache 2.4 + mod_php, MariaDB, headless Chromium).
+
+| Suite | Feeds off | Feeds on |
+|---|---|---|
+| Media (`media.test.js`, new) | — | **23 / 23** |
+| Same media test against the previous CSS and templates | — | 0 / 23 (it detects the cropping) |
+| Integration `run.php` / `social.php` | **94 / 94**, **118 / 118** | — |
+| Browser / admin / visual / devices | **33 / 6 / 2 / 7** | **33 / — / 2 / 7** |
+| Social E2E | — | **5 / 5** |
+| PHPCS, JS syntax | 0 errors, 0 warnings / pass | — |
+
+`media.test.js` runs at desktop (1199px), tablet (820px) and mobile (390px). For each viewport it checks:
+
+- **YouTube player:**
+  - The player is 16:9 and nothing is hidden at the sides.
+  - Only the 45px letterbox bars of the 480×360 thumbnail are hidden.
+  - All four green corners of the frame are visible in a real screenshot.
+  - The inline iframe fills the 16:9 player.
+- **YouTube Shorts:** the whole vertical frame is visible.
+- **Facebook images:** landscape, square and portrait (plus 9:16 and 10:3 on desktop):
+  - `contain`, original proportions, nothing hidden;
+  - all four corners visible in the screenshot;
+  - aligned with the post thumbnails, with no overlap with the text.
+- **Text-only Facebook post:** a branded tile is shown.
+- **Editorial thumbnails:** they keep `cover`, and gallery tiles are about 16:9.
+- **Overflow:** no horizontal overflow.
+
+Crop measured before → after (share of the image hidden):
+
+| Component | Desktop | Mobile |
+|---|---|---|
+| YouTube thumbnail | 50% (frame top and bottom cut) → 25% (only the black bars) | 33% → 25% (bars only) |
+| Facebook landscape / square / 4:5 / 9:16 | 15 / 56 / 64 / 75% → 0% | 24% / – / – / – → 0% |
+| Facebook 10:3 | 32% at the sides → 0% | — |
+| Gallery tile | 10–12% at the sides → 0–2% (tablet: 38% → 0–2%) | 20% → 0–2% |
+| Image banner in the grid (6:1 test image) | 74% at the sides → 0% | 1% → 0% |
 
 ## Results — 2026-12-09 (v1.1.0 release candidate)
 
