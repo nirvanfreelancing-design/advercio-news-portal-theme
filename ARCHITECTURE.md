@@ -101,6 +101,7 @@ front-page.php ─ reads sections.items ─▶ section-{type}.php ─▶ data pr
 | `advercio_np_design_tokens`, `advercio_np_icons` | Tokens and icons |
 | `advercio_np_category_icon` | Icon suggested for a category on first run |
 | `advercio_np_social_latest` ($item, $source) | Adjust or hide (return null) the item shown on the homepage |
+| `advercio_np_social_items` ($items, $source) | All stored items of a source (used by the sidebar Video widget) |
 | `advercio_np_social_http_attempts` | Attempts per feed request (default 2) |
 | `advercio_np_appearance_schema` | Add or change appearance settings |
 | `advercio_np_appearance_values` | Adjust appearance values before use |
@@ -111,6 +112,7 @@ front-page.php ─ reads sections.items ─▶ section-{type}.php ─▶ data pr
 | `advercio_np_sidebar_enhanced` | Turn the v1.2.0 sidebar design off (or on) regardless of the Customizer |
 | `advercio_np_popular_post_ids` ($ids, $count) | Supply popular post IDs from a real analytics source (null = not available) |
 | `advercio_np_youtube_thumbnail` ($src, $id) | YouTube thumbnail URL |
+| `advercio_np_related_layout` ($layout, $found) | Related-news grid: `columns` and `count` |
 | `advercio_np_video_special_pairs` ($pairs, $sections) | Homepage Video/Vishesh sections treated as a balanced pair (section index => type; empty array = none) |
 | `advercio_np_shortcut_items`, `advercio_np_bottom_nav_items`, `advercio_np_related_count`, `advercio_np_content_width` | Misc |
 
@@ -170,7 +172,13 @@ Snapshots (export, backup, preset) contain generator, type, version, created, ap
   - `render_block_core/search` adds a placeholder when none is set;
   - `widget_block_content` (priority 20, after WordPress's autoembed at 8) replaces each YouTube embed `<figure>` that holds an iframe with `card-social-video.php`. The title comes from the iframe or the caption. The date is the feed's date when the channel feed has the same video, otherwise none.
 - `in_widget_form`, `widget_update_callback` and `dynamic_sidebar_params` add the “Show on” field and the `anp-only-desktop` / `anp-only-mobile` wrapper class.
-- `theme.js` binds the inline players (`[data-anp-player]`) on every page and adds `anp-sidebar--tall` when the sidebar is taller than the viewport, which turns sticky off.
+- `theme.js` binds the inline players (`[data-anp-player]`) on every page.
+- **Sticky sidebar (v1.2.2):** `theme.js` sets `--anp-sb-top` on the sidebar. The value is the height of what stays pinned plus `--anp-sb-sticky-gap` (16px):
+  - what stays pinned is the WordPress toolbar, and a sticky `.anp-header`, `.anp-primary-nav` or `.anp-catbar`, but only if its sticky area reaches the article;
+  - for a sidebar taller than the screen, the value is `innerHeight − height − gap`, a negative top, so the sidebar sticks by its bottom.
+
+  A ResizeObserver on the sidebar, header and layout row keeps the value current, and `anp-sidebar--tall` marks the tall case. Sticky positioning is contained by `.anp-layout--sidebar`, which holds the article (with post navigation, related news and comments) and the sidebar; the footer is outside it. No ancestor sets overflow (only `body`, which does not create a scroll container), so sticky works.
+- **Related news (v1.2.2):** `advercio_np_related_layout()` picks the desktop columns and the count. `related.php` prints `anp-related--c{1–4}` (and `--odd`), and `.anp-related` is a size container: `@container` rules switch 4 → 2 columns below 720px and 3 → 2 below 560px, where an odd first card spans the row.
 - With Customizer → Sidebar → Sidebar design → Classic (`advercio_np_ap( 'sidebar_style' )`), none of the above runs and the v1.1.1 output is unchanged.
 
 ## Media display modes

@@ -185,20 +185,22 @@ test( 'phone: one full-width column after the article, no overflow', async () =>
 	await p.close();
 } );
 
-test( 'sticky only while the sidebar fits the screen', async () => {
+test( 'sticky: a tall sidebar sticks by its bottom, a short one below the top (v1.2.2)', async () => {
 	const p = await page( 1440 );
 	const tall = await p.evaluate( () => {
 		const a = document.querySelector( '.anp-sidebar' );
-		return [ a.classList.contains( 'anp-sidebar--tall' ), getComputedStyle( a ).position ];
+		return [ a.classList.contains( 'anp-sidebar--tall' ), getComputedStyle( a ).position, parseFloat( getComputedStyle( a ).top ), a.offsetHeight, innerHeight ];
 	} );
-	assert.deepEqual( tall, [ true, 'static' ], 'a tall sidebar scrolls with the page' );
+	assert.equal( tall[ 0 ], true );
+	assert.equal( tall[ 1 ], 'sticky', 'a tall sidebar stays sticky' );
+	assert.ok( Math.abs( tall[ 2 ] - ( tall[ 4 ] - tall[ 3 ] - 16 ) ) <= 1, 'its bottom stays 16px above the screen edge' );
 	await p.evaluate( () => [ ...document.querySelectorAll( '.anp-sidebar > *' ) ].slice( 2 ).forEach( ( e ) => e.remove() ) );
 	await p.waitForTimeout( 200 );
 	const short = await p.evaluate( () => {
 		const a = document.querySelector( '.anp-sidebar' );
-		return [ a.classList.contains( 'anp-sidebar--tall' ), getComputedStyle( a ).position ];
+		return [ a.classList.contains( 'anp-sidebar--tall' ), getComputedStyle( a ).position, getComputedStyle( a ).top ];
 	} );
-	assert.deepEqual( short, [ false, 'sticky' ], 'a short sidebar stays in view' );
+	assert.deepEqual( short, [ false, 'sticky', '16px' ], 'a short sidebar stays 16px below the top' );
 	await p.close();
 } );
 
@@ -211,7 +213,7 @@ test( 'Customizer: sidebar settings preview live and leave values unchanged unti
 	await Promise.all( [ p.waitForNavigation(), p.click( '#wp-submit' ) ] );
 	await p.goto( BASE + '/wp-admin/customize.php?url=' + encodeURIComponent( article ) + '&autofocus[section]=anp_sidebar_widgets', { waitUntil: 'networkidle' } );
 	await p.waitForFunction( () => window.wp && wp.customize && wp.customize( 'advercio_np_appearance[widget_accent]' ) );
-	const ids = await p.evaluate( () => [ 'sidebar_style', 'sidebar_small', 'sidebar_sticky', 'sidebar_bg', 'sidebar_youtube', 'widget_bg', 'widget_title_color', 'widget_text_color', 'widget_link_color', 'widget_border', 'widget_spacing', 'widget_padding', 'widget_radius', 'widget_title_style' ].filter( ( k ) => ! wp.customize.control( 'anp_ctl_' + k ) ) );
+	const ids = await p.evaluate( () => [ 'sidebar_style', 'sidebar_small', 'sidebar_sticky', 'sidebar_sticky_gap', 'sidebar_bg', 'sidebar_youtube', 'widget_bg', 'widget_title_color', 'widget_text_color', 'widget_link_color', 'widget_border', 'widget_spacing', 'widget_padding', 'widget_radius', 'widget_title_style' ].filter( ( k ) => ! wp.customize.control( 'anp_ctl_' + k ) ) );
 	assert.deepEqual( ids, [], 'all sidebar controls registered' );
 	await p.waitForTimeout( 1500 );
 	await p.evaluate( () => wp.customize( 'advercio_np_appearance[widget_accent]' ).set( '#a51d16' ) );

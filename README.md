@@ -4,7 +4,7 @@
 
 A Hindi-first WordPress news portal theme built for **VSK Awadh** (विश्व संवाद केंद्र, अवध). Every headline, image, date, link and video on the homepage comes from published WordPress content; the layout is managed from an admin dashboard without editing PHP.
 
-> **Status: 1.2.1 release candidate.** 1.2.0 added an advanced appearance & layout customizer (see [Appearance customizer](#appearance-customizer-v120)) and a redesigned article sidebar; 1.2.1 balances the homepage Video & Vishesh row. 1.1.0 added automatic YouTube and Facebook feeds (see [Social media feeds](#social-media-feeds-v110)); 1.1.1 shows complete video frames and Facebook images without cropping. The original VSK Awadh design stays the default: nothing changes until a setting is customised. The 1.0.0 layout is kept (except the video card, now 16:9) and is measured against the VSK Awadh desktop and mobile reference designs (`design-references/`) by automated visual tests. Open checks are listed in [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md).
+> **Status: 1.2.2 release candidate.** 1.2.0 added an advanced appearance & layout customizer (see [Appearance customizer](#appearance-customizer-v120)) and a redesigned article sidebar; 1.2.1 balances the homepage Video & Vishesh row; 1.2.2 lets sidebar Video widgets show different and shuffled videos. 1.1.0 added automatic YouTube and Facebook feeds (see [Social media feeds](#social-media-feeds-v110)); 1.1.1 shows complete video frames and Facebook images without cropping. The original VSK Awadh design stays the default: nothing changes until a setting is customised. The 1.0.0 layout is kept (except the video card, now 16:9) and is measured against the VSK Awadh desktop and mobile reference designs (`design-references/`) by automated visual tests. Open checks are listed in [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md).
 
 ## Requirements
 
@@ -74,13 +74,13 @@ Theme widgets (Appearance → Widgets → *Legacy Widget* in the block editor):
 
 | Widget | Shows | When nothing is shown |
 |---|---|---|
-| Advercio: Video | The newest YouTube channel video (Social Media Feeds) or video post, or a YouTube URL you enter; thumbnail, play button, title, date when known, “all videos” link | No video available |
+| Advercio: Video | The newest YouTube channel video (Social Media Feeds) or video post, or a YouTube URL you enter; thumbnail, play button, title, date when known, “all videos” link. **Which video** (v1.2.2): *Newest*, or *Shuffle* for a different recent video on each visit. Several Video widgets never show the same video: each takes the next one. | No video (left) to show |
 | Advercio: News list | Latest, related (same category, on articles), category or popular articles, with thumbnails or numbers | Popular needs a real view counter (Post Views Counter or the `advercio_np_popular_post_ids` filter); related is hidden outside articles |
 | Advercio: Social links | The profiles set in News Portal → Social | No profiles set |
 
 Classic widgets also get a **Show on** field (all devices, tablets and computers, phones only). For block widgets, add the class `anp-only-desktop` or `anp-only-mobile` under *Advanced → Additional CSS class(es)*.
 
-The sidebar is sticky on computers only while all of it fits on the screen. Customizer → Advercio → **Sidebar** has the settings listed in the table below; **Sidebar design → Classic** brings back the v1.1.1 look.
+On computers the sidebar stays in view through the whole article area: the article, previous/next links, related news and comments (v1.2.2). A sidebar taller than the screen scrolls until its last widget is visible, then stays there. It stops before the footer. Customizer → Advercio → **Sidebar** has the settings listed in the table below; **Sidebar design → Classic** brings back the v1.1.1 look.
 
 ## Appearance customizer (v1.2.0)
 
@@ -194,7 +194,7 @@ or `wp cron event run --due-now` from WP-CLI. If outgoing requests are restricte
 - 24-column homepage grid: quarter, narrow third, third, wide third, half, two thirds, full; thin column dividers.
 - Mobile composition: compact header with search + hamburger, horizontal category bar, compact ticker, full-width featured card, six shortcut tiles, thumbnail-left article rows, overlay video card, fixed five-item bottom navigation with safe-area support.
 - Dynamic content engine: manual / flagged / category / sticky / latest / auto (video, gallery) sources, de-duplication across sections, transient caching with automatic invalidation.
-- Article template: breadcrumbs, category, headline, subtitle, author, published & updated dates, reading time, featured image + caption, share links (no third-party scripts), tags, author box, previous/next, related posts, comments, sidebar.
+- Article template: breadcrumbs, category, headline, subtitle, author, published & updated dates, reading time, featured image + caption, share links (no third-party scripts), tags, author box, previous/next, related posts (a balanced grid with no lone card; count and layout in Customizer → News Cards → Related news), comments, sidebar.
 - Category, tag, author, date, search, page and 404 templates with empty states and pagination.
 - Ads: header, homepage top, between sections, sidebar, article top/middle/bottom, mobile — per-device visibility, rendered at most once per page.
 - View counts only from a real provider (Post Views Counter or the `advercio_np_post_views` filter). Never estimated.

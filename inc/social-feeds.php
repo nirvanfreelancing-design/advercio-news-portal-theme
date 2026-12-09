@@ -580,6 +580,31 @@ function advercio_np_social_latest( $source ) {
 }
 
 /**
+ * All stored items of a source (newest first), under the same conditions as
+ * advercio_np_social_latest(): switched on and not older than the fallback.
+ * YouTube keeps up to 15, Facebook up to 10. Nothing is fetched here.
+ *
+ * @param string $source Source key.
+ * @return array
+ */
+function advercio_np_social_items( $source ) {
+	$latest = advercio_np_social_latest( $source );
+	if ( ! $latest ) {
+		return array();
+	}
+	$state = advercio_np_social_state( $source );
+	$items = array_values( array_filter( (array) $state['items'], 'is_array' ) );
+	$items[0] = $latest;
+	/**
+	 * Filter the stored items of a source before display.
+	 *
+	 * @param array  $items  Items, newest first.
+	 * @param string $source Source key.
+	 */
+	return (array) apply_filters( 'advercio_np_social_items', $items, $source );
+}
+
+/**
  * Meta line (date, optional source) for imported items, matching
  * advercio_np_card_meta().
  *

@@ -183,6 +183,29 @@ if ( $video_posts ) {
 	anp_sb_assert( 'SB06 post source without video posts → nothing', false === strpos( $aside, 'anp-card--video' ) );
 }
 
+/* 06b Two Video widgets never show the same video; “shuffle” offers the rest (v1.2.2). */
+$anp_vw = static function ( $order ) {
+	return array( 'title' => 'V', 'source' => 'post', 'url' => '', 'video_title' => '', 'show_date' => 1, 'more' => 0, 'order' => $order );
+};
+$anp_keys = static function ( $aside, $hidden ) {
+	preg_match_all( '#data-anp-video-key="([^"]+)"(' . ( $hidden ? ' hidden' : '(?! hidden)' ) . ')#', $aside, $m );
+	return $m[1];
+};
+if ( count( $video_posts ) >= 3 ) {
+	anp_sb_widgets( array( 'advercio_np_video-2', 'advercio_np_video-3' ), array( 'widget_advercio_np_video' => array( 2 => $anp_vw( 'newest' ), 3 => $anp_vw( 'newest' ) ) ) );
+	$shown = $anp_keys( anp_sb_aside( anp_sb_get( $url ) ), false );
+	anp_sb_assert( 'SB06 two “newest” widgets show the newest and the next video', array( 'post:' . $video_posts[0]->ID, 'post:' . $video_posts[1]->ID ) === $shown, implode( ',', $shown ) );
+
+	anp_sb_widgets( array( 'advercio_np_video-2', 'advercio_np_video-3' ), array( 'widget_advercio_np_video' => array( 2 => $anp_vw( 'newest' ), 3 => $anp_vw( 'shuffle' ) ) ) );
+	$aside  = anp_sb_aside( anp_sb_get( $url ) );
+	$shown  = $anp_keys( $aside, false );
+	$hidden = $anp_keys( $aside, true );
+	anp_sb_assert( 'SB06 shuffle widget offers the other recent videos', 1 === substr_count( $aside, 'data-anp-shuffle' ) && count( $hidden ) >= 1 && ! in_array( 'post:' . $video_posts[0]->ID, array_merge( array_slice( $shown, 1 ), $hidden ), true ), implode( ',', $shown ) . ' / ' . implode( ',', $hidden ) );
+	anp_sb_assert( 'SB06 shuffle offers at most 6 videos', count( $shown ) + count( $hidden ) <= 7 );
+}
+$saved = ( new Advercio_NP_Widget_Video() )->update( array( 'order' => 'random<script>' ), array() );
+anp_sb_assert( 'SB06 update(): unknown order → newest', 'newest' === $saved['order'] );
+
 /* 07 News list widget. */
 $pw    = new Advercio_NP_Widget_Posts();
 $saved = $pw->update( array( 'source' => 'x', 'count' => 99, 'category' => 999999 ), array() );

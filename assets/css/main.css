@@ -398,7 +398,8 @@ body.anp-drawer-open { overflow: hidden; }
 /* Layout: articles / archives ------------------------------------------------ */
 .anp-layout { padding-top: 24px; padding-bottom: 40px; }
 .anp-layout--sidebar { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 36px; align-items: start; }
-.anp-sidebar { position: sticky; top: calc(var(--anp-nav-h) + 16px); }
+.anp-sidebar { position: sticky; top: var(--anp-sb-top, calc(var(--anp-nav-h) + 16px)); align-self: start; }
+.admin-bar .anp-sidebar { top: var(--anp-sb-top, calc(var(--anp-nav-h) + 48px)); }
 .anp-widget { margin-bottom: 28px; }
 .anp-widget__title { font-size: 18px; font-weight: 800; color: var(--anp-navy); border-bottom: 2px solid var(--anp-navy); margin-bottom: 12px; }
 .anp-widget__title span { display: inline-block; padding: 4px 0; border-bottom: 3px solid var(--anp-saffron); margin-bottom: -2px; }
@@ -441,6 +442,28 @@ body.anp-drawer-open { overflow: hidden; }
 .anp-404 { max-width: 1000px; }
 
 .anp-related__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+/* v1.2.2: balanced related grid. related.php picks the columns from the number of
+   posts (--c1…--c4); narrower columns switch to two per row, never leaving a lone card. */
+.anp-related { container-type: inline-size; }
+.anp-related .anp-related__grid { grid-template-columns: repeat(var(--anp-related-cols, 4), minmax(0, 1fr)); }
+.anp-related--c1 .anp-related__grid { --anp-related-cols: 1; }
+.anp-related--c2 .anp-related__grid { --anp-related-cols: 2; }
+.anp-related--c3 .anp-related__grid { --anp-related-cols: 3; }
+.anp-related--c4 .anp-related__grid { --anp-related-cols: 4; }
+/* A card on its own row (one post, or the first of an odd number in two columns) lies on its side. */
+.anp-related--c1 .anp-card--grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 16px; align-items: center; }
+.anp-related--c1 .anp-card--grid .anp-card__media { margin: 0; }
+@container (max-width: 719px) {
+	.anp-related--c4 .anp-related__grid { --anp-related-cols: 2; }
+}
+@container (max-width: 559px) {
+	.anp-related--c3 .anp-related__grid { --anp-related-cols: 2; }
+	.anp-related--c3.anp-related--odd .anp-related__grid > .anp-card--grid:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: center; }
+	.anp-related--c3.anp-related--odd .anp-related__grid > .anp-card--grid:first-child .anp-card__media { margin: 0; }
+}
+@container (max-width: 299px) {
+	.anp-related .anp-related__grid { --anp-related-cols: 1; }
+}
 
 /* Footer (REF: compact navy row — brand · quick links · social · newsletter) */
 .anp-footer { background: var(--anp-navy); color: #C9D2DC; margin-top: 18px; font-size: 14px; }
@@ -489,7 +512,6 @@ body.anp-drawer-open { overflow: hidden; }
 @media (max-width: 1023px) {
 	.anp-layout--sidebar { grid-template-columns: 1fr; }
 	.anp-sidebar { position: static; }
-	.anp-related__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.anp-menu { flex-wrap: wrap; }
 	.anp-menu > li > a { padding: 0 9px; font-size: 15px; min-height: var(--anp-nav-h); }
 	.anp-menu > li:not(.anp-menu-home):not(.anp-menu-end):not(.anp-highlight) { flex: 0 0 auto; }
@@ -547,7 +569,7 @@ body.anp-drawer-open { overflow: hidden; }
 	.anp-card--archive .anp-card__excerpt { display: none; }
 	.anp-archive__title { font-size: 24px; }
 	.anp-archive__list > .anp-card--lead .anp-card__title { font-size: 20px; }
-	.anp-related__grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+	.anp-related__grid { gap: 12px; }
 
 	/* Lead + bullets become thumbnail rows (REF mobile: thumb ≈ 40% width, 2.5:1). */
 	.anp-card--lead-compact, .anp-card--bullet { display: grid; grid-template-columns: 41% 1fr; gap: 12px; align-items: center; margin: 0; padding: 7px 0; border-bottom: 1px solid var(--anp-border); }
