@@ -36,3 +36,23 @@
 .anp-posts__results li.is-empty { cursor: default; color: #787c82; }
 
 .anp-image__preview img { display: block; max-width: 150px; height: auto; margin-bottom: 6px; border: 1px solid #dcdcde; }
+
+/* Social Media Feeds (v1.1.0) */
+.anp-social-status { max-width: 960px; margin-top: 16px; }
+.anp-social-table th { width: 240px; font-weight: 600; }
+.anp-social-badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; line-height: 1.8; }
+.anp-social-badge--ok { background: #E6F4EA; color: #1E6B34; }
+.anp-social-badge--error { background: #FCE8E6; color: #A50E0E; }
+.anp-social-badge--wait { background: #FEF7E0; color: #7A4F01; }
+.anp-social-badge--off { background: #F0F0F1; color: #50575E; }
+.anp-social-error { color: #A50E0E; }
+.anp-social-item { display: flex; gap: 12px; align-items: flex-start; }
+.anp-social-item img { width: 120px; height: 68px; object-fit: cover; border-radius: 4px; background: #F0F0F1; flex: none; }
+.anp-social-actions { display: flex; gap: 8px; margin: 12px 0 4px; }
+.anp-social-form { max-width: 960px; margin-top: 24px; }
+.anp-social-remove { display: block; margin-top: 6px; }
+.anp-social-guide { max-width: 960px; margin: 8px 0 24px; padding: 12px 16px; background: #fff; border: 1px solid #DCDCDE; border-radius: 4px; }
+.anp-social-guide summary { cursor: pointer; font-weight: 600; }
+.anp-social-guide li { margin-bottom: 6px; }
+.anp-social-log { max-width: 1100px; }
+@media (max-width: 782px) { .anp-social-table th { width: auto; } .anp-social-actions { flex-wrap: wrap; } }

@@ -19,6 +19,10 @@ inc/
   integrations.php         Advercio Visual Builder / Story Studio / SEO contracts, layout hooks, Panchang filter
   performance.php          Emoji removal, preconnect, per-block CSS
   theme-settings.php       Admin page (admin only), schema-driven renderer
+  social-feeds.php         v1.1.0 shared feed engine: settings, secrets, state, HTTP, locks, cron, logging, advercio_np_social_latest()
+  social-youtube.php       YouTube channel URL parsing, channel ID resolution, Atom feed parsing
+  social-facebook.php      Graph API requests, error mapping, post normalisation
+  social-admin.php         Appearance → Social Media Feeds screen (admin only)
 header.php / footer.php    Chrome; fire layout hooks
 front-page.php             Homepage composer: iterates Homepage Layout rows → template-parts/homepage/section-{type}.php
 single.php, page.php, archive.php, search.php, 404.php, index.php, sidebar.php, comments.php, searchform.php
@@ -26,7 +30,7 @@ template-parts/
   header/                  topbar, masthead
   navigation/              primary (desktop), catbar (mobile), drawer, bottom-nav
   homepage/                ticker, section-{featured,shortcuts,category,latest,video,special,gallery,banner,ad}
-  cards/                   card-{slide,row,lead,grid,overlay,video,archive}
+  cards/                   card-{slide,row,lead,grid,overlay,video,archive}, card-social-{video,post}
   article/                 header, share, footer, author, post-nav, related
   archive/                 loop, none
   footer/                  site-footer, newsletter
@@ -69,6 +73,8 @@ front-page.php ─ reads sections.items ─▶ section-{type}.php ─▶ data pr
 | `advercio_np_before_home_section` / `advercio_np_after_home_section` ($section, $index) | Around each homepage section |
 | `advercio_np_article_before_content` / `advercio_np_article_after_content` ($post_id) | Around article content |
 | `advercio_np_cache_flushed` | After content cache invalidation |
+| `advercio_np_social_updated` ($source, $item) | A feed's newest item changed (purge page caches here) |
+| `advercio_np_social_sync_event` ($source, $context) | Cron hook that runs a sync; context `cron`, `retry` or `initial` |
 
 ### Filters
 | Filter | Purpose |
@@ -87,7 +93,34 @@ front-page.php ─ reads sections.items ─▶ section-{type}.php ─▶ data pr
 | `advercio_np_show_ad`, `advercio_np_ad_allow_repeat` | Ad control |
 | `advercio_np_design_tokens`, `advercio_np_icons` | Tokens and icons |
 | `advercio_np_category_icon` | Icon suggested for a category on first run |
+| `advercio_np_social_latest` ($item, $source) | Adjust or hide (return null) the item shown on the homepage |
+| `advercio_np_social_http_attempts` | Attempts per feed request (default 2) |
 | `advercio_np_shortcut_items`, `advercio_np_bottom_nav_items`, `advercio_np_related_count`, `advercio_np_content_width` | Misc |
+
+## Social feeds (v1.1.0)
+
+| Option | Contents | Autoload |
+|---|---|---|
+| `advercio_np_social_settings` | Per source: enabled, URL/ID, interval, max_age_days, (YouTube) exclude_shorts, (Facebook) api_version | yes |
+| `advercio_np_social_secrets` | `fb_token`, `fb_app_secret`; overridden by `ADVERCIO_NP_FB_PAGE_TOKEN` / `ADVERCIO_NP_FB_APP_SECRET` | **no** |
+| `advercio_np_social_state_{youtube,facebook}` | Normalised items (newest first), status, last_success, last_attempt, last_error (redacted), error_code, failures, meta (resolved channel ID, Page name) | yes |
+| `advercio_np_social_log` | Last 50 events (redacted) | no |
+| `advercio_np_social_lock_{source}` | Sync lock; created with `add_option()` so only one process wins; stale after 5 minutes | no |
+
+Flow: the cron event `advercio_np_social_sync_event` runs `advercio_np_social_sync()`:
+
+1. Take the lock.
+2. Fetch with `advercio_np_social_http_get()`: one retry on network error, 429 or 5xx; 2 MB cap.
+3. Parse and normalise.
+4. On success, replace the items. On failure, keep them and record the error.
+
+After a failure, a one-off retry is scheduled after 5, 10, 20… minutes (capped at the interval). Configuration and authorisation errors are not retried early.
+
+Recurring events use custom schedules `advercio_np_{N}min`. They are re-created on settings change, healed on `init`, and removed on `switch_theme`.
+
+The homepage calls only `advercio_np_social_latest()`, which reads the stored option. `section-video.php` uses the YouTube item as the first card and removes any post with the same YouTube ID. `section-special.php` puts the Facebook item first. Both keep the configured item count.
+
+Item shape: common `id, title, url, published` (timestamp); YouTube adds `channel_title, thumbnail, description, is_short`; Facebook adds `message, type` (image, video, link, text, other), `image, link_url`. Only http(s) URLs on the platform's own hosts are kept for permalinks and images.
 
 ## Homepage grid and menu conventions
 
@@ -112,4 +145,10 @@ No undocumented plugin internals are called; the only third-party function used 
 - Ad code: raw scripts kept only when the saving user has `unfiltered_html`; otherwise `wp_kses_post`.
 - Post meta: `register_post_meta` with `auth_callback` (edit_post) + meta box nonce.
 - All output escaped late; SVG icons pass `wp_kses` with an explicit allow-list.
+- Social feeds:
+  - Separate settings page (`manage_options`, Settings API nonce, `show_in_rest` false).
+  - Refresh and Test go through `admin-post.php` with `check_admin_referer` and a capability check.
+  - Tokens are write-only and stored non-autoloaded (or set as constants), then redacted by `advercio_np_social_redact()` from everything stored or shown.
+  - Feeds are fetched only server-side in cron or on an admin action.
+  - YouTube XML is parsed with `LIBXML_NONET`; DOCTYPE and ENTITY declarations are rejected.
 - No direct SQL. Queries exclude non-published and password-protected posts.

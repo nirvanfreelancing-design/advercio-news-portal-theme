@@ -1,8 +1,16 @@
 # Development Status
 
-_Last updated: 2026-12-09 — session 2 (release 1.0.0)_
+_Last updated: 2026-12-09 — session 3 (1.1.0 release candidate)_
 
 ## Current phase
+
+**1.1.0 release candidate: automatic YouTube RSS and Facebook Graph API feeds.**
+
+- Implemented on the existing architecture: four new `inc/social-*.php` modules, two card templates, and small edits to `section-video.php` and `section-special.php`.
+- All 1.0.0 suites still pass with the feeds off and on.
+- Waiting for: a real Facebook Page token, and a live YouTube feed check from the production host (see *Not yet verified*).
+
+### 1.0.0
 
 **All 12 phases complete for release 1.0.0.** The visual implementation was built against the two design references (now committed in `design-references/`) and checked with automated geometry tests plus side-by-side screenshot review. Remaining open items are verification on the production stack, listed under *Not yet verified*.
 
@@ -75,11 +83,34 @@ Side-by-side sheets: run `tests/e2e/visual.test.js`, then `python3 tests/visual/
 | PHPCS WordPress-Extra + PHPCompatibilityWP | ✅ 0 / 0 |
 | Packaging, fresh-site install | ✅ |
 
+## Test results (1.1.0)
+
+Feeds off:
+
+- integration 94/94, social integration 118/118;
+- browser 33/33, admin 6/6, visual 2/2, devices 7/7.
+
+Feeds on (fixtures):
+
+- browser 33/33, visual 2/2, devices 7/7, social E2E 5/5.
+
+Also: PHPCS 0 / 0, and the ZIP upgrade 1.0.0 → 1.1.0 on a fresh site. Mocked versus live checks are listed in TESTING.md.
+
 ## Test results (1.0.0)
 
 Integration 94/94 · browser 33/33 · admin 6/6 · visual 2/2 · devices 7/7 · PHPCS 0 errors / 0 warnings · ZIP install on a fresh WordPress 7.2 site · no theme notices in `debug.log`. The same suites also pass on MariaDB 10.11 under `php -S`, Nginx with PHP-FPM 8.3, Apache 2.4 with mod_php, and behind a full-page cache. Lighthouse, local: homepage performance 90–95 (mobile) and 99–100 (desktop), accessibility 100, best practices 100, SEO 92. The open audits are explained in TESTING.md. Details in TESTING.md.
 
 ## Not yet verified (known limitations)
+
+**1.1.0:**
+
+- Facebook with a real Page token and Page; Meta App Review and Live mode.
+- A live YouTube feed. From this cloud environment YouTube answered 503; channel-handle resolution worked live.
+- New admin and error strings of the Social Media Feeds screen are English in `hi_IN` (172 untranslated). Front-end strings are Hindi or brand names.
+- WP-Cron depends on visits: use a system cron in production (README).
+
+**1.0.0:**
+
 
 - Real production hosting and specific page-cache plugins (WP Rocket, LiteSpeed Cache). Apache, Nginx, MariaDB and a generic full-page cache are verified locally.
 - Safari (WebKit), Firefox and physical phones. Seven phone and tablet profiles are emulated in Chromium.
@@ -94,3 +125,13 @@ Integration 94/94 · browser 33/33 · admin 6/6 · visual 2/2 · devices 7/7 · 
 **Session 1 (2026-12-09):** Repository empty, references missing → reported. Built staging (WordPress 7.2, SQLite, WP-CLI), the full theme, seeder and test suites. Bugs found and fixed via tests: cache flush skipped after the first change in a process; featured module hid unrendered supporting posts; admin tabs ignored hash changes; mobile special-card overflow; gallery holes.
 
 **Session 2 (2026-12-09):** References supplied and committed. Measured both; rebuilt header, nav, ticker, featured, shortcuts, category blocks, the video/special/campaign row, footer and mobile composition to the measurements; added the wordmark, solid/brand icon set, menu icon classes, 24-column grid with new widths and dividers, lead-bullets layout and campaign text box. Added visual geometry tests and comparison sheets; updated the seeder and integration tests. Fixed during testing: tablet dropdowns overflowing the viewport (right-edge items now open leftwards); dangling views separator in the wrapped mobile byline; seeder rewrite flush on fresh installs. Released 1.0.0.
+
+**Session 3 (2026-12-09):** 1.1.0 social feeds. Added YouTube (Atom feed, handle resolution, XXE-safe parsing) and Facebook (Graph API, appsecret_proof, error mapping), the shared cron, lock, retry and redaction engine, the admin screen, card templates, fixtures, 118 integration assertions and 5 browser tests.
+
+Fixed during testing:
+
+- `wp_safe_remote_get` failed behind a proxy (DNS pre-check).
+- `wp_http_validate_url` rejected Facebook link URLs without DNS.
+- Duplicate settings notices on first save.
+- The Facebook source label wrapped on desktop; it is now icon-only with screen-reader text.
+- The live YouTube 503 page now gets a clear message.

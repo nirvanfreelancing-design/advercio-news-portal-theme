@@ -163,6 +163,10 @@ function advercio_np_design_tokens() {
  * @param string $hook Admin page hook.
  */
 function advercio_np_admin_assets( $hook ) {
+	if ( 'appearance_page_advercio-np-social' === $hook ) {
+		wp_enqueue_style( 'advercio-np-admin', ADVERCIO_NP_URI . '/assets/css/admin.css', array(), advercio_np_asset_version( 'assets/css/admin.css' ) );
+		return;
+	}
 	if ( 'appearance_page_advercio-np-settings' !== $hook ) {
 		return;
 	}
