@@ -11,6 +11,8 @@ defined( 'ABSPATH' ) || exit;
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<?php // Light-only site: stops browser "auto dark" modes from darkening it (see main.css :root). ?>
+	<meta name="color-scheme" content="only light">
 	<?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>

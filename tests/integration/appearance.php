@@ -171,7 +171,7 @@ $css   = substr( advercio_np_ap_generate_css( array( 'body_size' => '18', 'body_
 anp_ap_assert( 'AP05 desktop value inside min-width:1024px', (bool) preg_match( '/@media \(min-width: 1024px\)\{[^@]*body\{font-size:18px\}/', $css ), $css );
 anp_ap_assert( 'AP05 tablet value inside 768–1023px', (bool) preg_match( '/@media \(min-width: 768px\) and \(max-width: 1023px\)\{[^@]*body\{font-size:17px\}/', $css ) );
 anp_ap_assert( 'AP05 phone value inside max-width:767px', (bool) preg_match( '/@media \(max-width: 767px\)\{[^@]*font-size:15px/', $css ) );
-anp_ap_assert( 'AP05 mobile-only colour only in the phone query', (bool) preg_match( '/@media \(max-width: 767px\)\{[^@]*background-color:#FAFAFA/', $css ) && 1 === substr_count( $css, '#FAFAFA' ) );
+anp_ap_assert( 'AP05 mobile-only colour only in the phone query', (bool) preg_match( '/@media \(max-width: 767px\)\{[^@]*--anp-page-bg:#FAFAFA/', $css ) && 1 === substr_count( $css, '#FAFAFA' ) );
 anp_ap_assert( 'AP05 non-responsive setting applies everywhere', 0 === strpos( $css, '.anp-footer{background:#222222}' ) );
 $only_mobile = substr( advercio_np_ap_generate_css( array( 'm_hide_ticker' => 'hide', 'body_size_mobile' => '15' ) ), strlen( $guard ) );
 anp_ap_assert( 'AP05 overflow protection added to customised designs', 0 === strpos( advercio_np_ap_generate_css( array( 'nav_size' => '20' ) ), $guard ) );

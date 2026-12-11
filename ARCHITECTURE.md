@@ -181,6 +181,12 @@ Snapshots (export, backup, preset) contain generator, type, version, created, ap
 - **Related news (v1.2.2):** `advercio_np_related_layout()` picks the desktop columns and the count. `related.php` prints `anp-related--c{1–4}` (and `--odd`), and `.anp-related` is a size container: `@container` rules switch 4 → 2 columns below 720px and 3 → 2 below 560px, where an odd first card spans the row.
 - With Customizer → Sidebar → Sidebar design → Classic (`advercio_np_ap( 'sidebar_style' )`), none of the above runs and the v1.1.1 output is unchanged.
 
+## Page background and colour scheme (v1.2.3)
+
+- The site is light-only. `header.php` prints `<meta name="color-scheme" content="only light">` and `main.css` sets `color-scheme: only light` on `:root`. "only light" is what makes browsers' automatic dark modes for websites (Chromium Auto Dark Theme and others) leave the page alone; `light` alone does not. There is no dark theme and no `prefers-color-scheme` rule; `tests/integration/background.php` checks that none is added.
+- `--anp-page-bg` (default `#FFFFFF`) is the page canvas, painted by `html` and `body`. The Customizer settings `bg_color`, `color_desktop_page_bg` and `color_mobile_page_bg` write this variable on `:root`. `.anp-main` stays transparent, so a Customizer background image or gradient on `body` still shows through; `bg_content` colours it when wanted.
+- Intentional tints stay as they are: navy menu bar and footer, saffron accents, peach shortcut tiles, the ticker's light grey, card image placeholders, and the optional "light grey band" homepage section background.
+
 ## Media display modes
 
 | Mode | Where | Rule |

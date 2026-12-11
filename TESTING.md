@@ -128,6 +128,10 @@ wp eval-file tests/seed/seed-sidebar.php           # or "full" for a very tall s
 ANP_ARTICLE_URL=<url> ANP_BASE_URL=http://localhost:8890 node --test tests/e2e/article.test.js
 wp eval-file tests/seed/seed-sidebar.php off
 
+# White page background, light-only colour scheme (v1.2.3).
+ANP_BASE_URL=http://localhost:8890 wp eval-file tests/integration/background.php
+ANP_BASE_URL=http://localhost:8890 node --test tests/e2e/background.test.js
+
 # Homepage Video & Vishesh row (v1.2.1). Needs the social fixtures.
 wp eval-file tests/seed/seed-social.php
 ANP_BASE_URL=http://localhost:8890 wp eval-file tests/integration/homepage-pair.php   # sets and restores its own layout
@@ -143,6 +147,26 @@ bin/package.sh
 ```
 
 Admin tests use `admin` / `admin` (override with `ANP_ADMIN_USER` / `ANP_ADMIN_PASS`). **Never run the seeder or tests against production** — they create and delete content.
+
+## Results — 2026-12-11 (1.2.3: white page in browser dark mode)
+
+Run on staging (Apache, MariaDB, WordPress, headless Chromium).
+
+| Suite | Result |
+|---|---|
+| `tests/integration/background.php` (new) | 13/13 |
+| `tests/e2e/background.test.js` (new) | 2/2 (fails 0/2 on the 1.2.2 code) |
+| Integration: run / appearance / sidebar / social / article / homepage-pair | 94/94, 94/94, 47/47, 118/118, 10/10, 30/30 |
+| Browser: browser / visual / devices / admin / appearance | 33/33, 2/2, 7/7, 6/6, 11/11 |
+| Browser: social / media (social seed) / homepage-pair (pair seed) | 5/5, 23/23, 10/10 |
+| Browser: article (article seed) | 11/11 |
+| PHPCS, JS lint | clean |
+
+The background tests open home, category, article, search and 404 pages at 1440×900 and 390×844 in three modes: browser light mode, browser dark mode, and dark mode with Chromium's Auto Dark Theme forced on (`--blink-settings=forceDarkModeEnabled=true`). In each: `html` and `body` are `rgb(255, 255, 255)`, the computed `color-scheme` is `only light` (also on form fields), the meta tag is present, and the share of white and near-black pixels in a full-page screenshot matches light mode within 2 points.
+
+Measured before the fix (1.2.2) with forced auto-dark: 0–1% white pixels and 52–76% near-black on every page. After: the same as light mode (for example homepage 54% white on desktop, 43% on a phone).
+
+`social` and `media` must run without the pair seed (`seed-pair.php off`); with it the homepage layout they expect changes, and in this run social failed 2 of 5 and media stalled. Both passed once the seed was switched off; the cause is the test setup, not the theme.
 
 ## Results — 2026-12-09 (1.2.2: sticky sidebar, related news, Video widget)
 

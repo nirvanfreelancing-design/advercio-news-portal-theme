@@ -319,9 +319,9 @@ function advercio_np_ap_schema() {
 	$s['color_footer_strip_bg'] = $color( 'colors_footer', __( 'Copyright strip background', 'advercio-news-portal-theme' ), array( array( '.anp-footer__bottom', 'background' ) ), '#0E2036' );
 	$s['color_footer_strip']   = $color( 'colors_footer', __( 'Copyright strip text', 'advercio-news-portal-theme' ), array( array( '.anp-footer__bottom', 'color' ) ), '#C9D2DC' );
 
-	$s['color_desktop_page_bg'] = $color( 'colors_devices', __( 'Page background — desktop only', 'advercio-news-portal-theme' ), array( array( 'body', 'background-color' ) ), '#FFFFFF', array( 'device' => 'desktop' ) );
+	$s['color_desktop_page_bg'] = $color( 'colors_devices', __( 'Page background — desktop only', 'advercio-news-portal-theme' ), array( array( ':root', '--anp-page-bg' ) ), '#FFFFFF', array( 'device' => 'desktop' ) );
 	$s['color_desktop_header']  = $color( 'colors_devices', __( 'Header background — desktop only', 'advercio-news-portal-theme' ), array( array( '.anp-masthead', 'background' ) ), '#FFFFFF', array( 'device' => 'desktop' ) );
-	$s['color_mobile_page_bg']  = $color( 'colors_devices', __( 'Page background — mobile only', 'advercio-news-portal-theme' ), array( array( 'body', 'background-color' ) ), '#FFFFFF', array( 'device' => 'mobile' ) );
+	$s['color_mobile_page_bg']  = $color( 'colors_devices', __( 'Page background — mobile only', 'advercio-news-portal-theme' ), array( array( ':root', '--anp-page-bg' ) ), '#FFFFFF', array( 'device' => 'mobile' ) );
 	$s['color_mobile_header']   = $color( 'colors_devices', __( 'Header background — mobile only', 'advercio-news-portal-theme' ), array( array( '.anp-masthead', 'background' ) ), '#FFFFFF', array( 'device' => 'mobile' ) );
 	$s['color_mobile_catbar']   = $color( 'colors_devices', __( 'Category bar background — mobile only', 'advercio-news-portal-theme' ), array( array( '.anp-catbar', 'background' ) ), '#142B45', array( 'device' => 'mobile' ) );
 	$s['color_bottom_nav_bg']   = $color( 'colors_devices', __( 'Bottom navigation background — mobile', 'advercio-news-portal-theme' ), array( array( '.anp-bottom-nav', 'background' ) ), '#FFFFFF', array( 'device' => 'mobile' ) );
@@ -699,7 +699,7 @@ function advercio_np_ap_schema() {
 	$s['m_hide_tagline']  = array( 'section' => 'mobile_visible', 'label' => __( 'Tagline', 'advercio-news-portal-theme' ), 'type' => 'select', 'alias' => 'tagline_visible' );
 
 	/* ----------------------------------------------------------- Backgrounds */
-	$s['bg_color']        = $color( 'bg_page', __( 'Website background colour', 'advercio-news-portal-theme' ), array( array( 'body', 'background-color' ) ), '#FFFFFF' );
+	$s['bg_color']        = $color( 'bg_page', __( 'Website background colour', 'advercio-news-portal-theme' ), array( array( ':root', '--anp-page-bg' ) ), '#FFFFFF' );
 	$s['bg_image']        = array( 'section' => 'bg_page', 'label' => __( 'Background image', 'advercio-news-portal-theme' ), 'type' => 'url', 'rules' => array( array( 'body', 'background-image', 'url("{v}")' ) ), 'description' => __( 'Optional. An image from this site’s Media Library. Content areas stay white unless you change their colour.', 'advercio-news-portal-theme' ) );
 	$s['bg_position']     = $select( 'bg_page', __( 'Background position', 'advercio-news-portal-theme' ), array( 'top' => __( 'Top', 'advercio-news-portal-theme' ), 'center' => __( 'Centre', 'advercio-news-portal-theme' ), 'bottom' => __( 'Bottom', 'advercio-news-portal-theme' ) ), array( 'top' => array( 'body' => 'background-position:50% 0' ), 'center' => array( 'body' => 'background-position:50% 50%' ), 'bottom' => array( 'body' => 'background-position:50% 100%' ) ) );
 	$s['bg_repeat']       = $select( 'bg_page', __( 'Background repeat', 'advercio-news-portal-theme' ), array( 'no-repeat' => __( 'No repeat', 'advercio-news-portal-theme' ), 'repeat' => __( 'Tile', 'advercio-news-portal-theme' ), 'repeat-x' => __( 'Repeat across', 'advercio-news-portal-theme' ) ), array( 'no-repeat' => array( 'body' => 'background-repeat:no-repeat' ), 'repeat' => array( 'body' => 'background-repeat:repeat' ), 'repeat-x' => array( 'body' => 'background-repeat:repeat-x' ) ) );

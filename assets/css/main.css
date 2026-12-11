@@ -56,18 +56,27 @@
 	--anp-nav-h: 42px;         /* REF desktop 128–170 */
 	--anp-ticker-h: 38px;      /* REF desktop 184–222 */
 	--anp-bottom-nav-h: 56px;  /* REF mobile */
+	--anp-page-bg: #FFFFFF;    /* page canvas (html, body); Customizer page-background settings set this */
+
+	/*
+	 * Light-only site. "only light" (not just "light") is what stops browser
+	 * auto-dark modes (Chrome/Android "dark theme for sites", Samsung Internet,
+	 * Opera) from inverting the page; it also keeps form controls, scrollbars
+	 * and other browser-drawn parts light. Matching <meta> in header.php.
+	 */
+	color-scheme: only light;
 }
 
 /* Base ------------------------------------------------------------------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background-color: var(--anp-page-bg); }
 body {
 	margin: 0;
 	font-family: var(--anp-font);
 	font-size: 16px;
 	line-height: 1.6;
 	color: var(--anp-text);
-	background: var(--anp-white);
+	background-color: var(--anp-page-bg);
 	overflow-x: hidden;
 	-webkit-font-smoothing: antialiased;
 	text-rendering: optimizeLegibility;

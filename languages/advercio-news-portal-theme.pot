@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-09T11:38:04+00:00\n"
-"Project-Id-Version: Advercio News Portal Theme 1.2.2\n"
+"POT-Creation-Date: 2026-12-11T07:32:39+00:00\n"
+"Project-Id-Version: Advercio News Portal Theme 1.2.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/advercio-news-portal-theme\n"
 "X-Domain: advercio-news-portal-theme\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -70,7 +70,7 @@ msgstr[1] ""
 msgid "मुख्य समाचार"
 msgstr ""
 
-#: header.php:18
+#: header.php:20
 msgid "सामग्री पर जाएं"
 msgstr ""
 

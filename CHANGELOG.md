@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.2.3 — 2026-12-11 (white page in browser dark mode)
+
+The page background stays white for visitors whose browser or phone is set to dark mode. Layout, colours and Customizer settings are otherwise unchanged from 1.2.2.
+
+### Fixed
+- **Site turned dark in browser dark mode:**
+  - **Cause:** the theme never told browsers it is a light-only site. Browsers with an automatic dark mode for websites (Chrome's "dark theme for sites" on Android, Samsung Internet, Opera and similar) then inverted its colours: on staging, Chromium's Auto Dark Theme turned the white page near-black (`18,18,18`) on every template. The theme itself has no dark styles (`prefers-color-scheme` appears nowhere).
+  - **Now:** `<meta name="color-scheme" content="only light">` in `<head>` and `color-scheme: only light` on `:root`. "only light" is needed: plain `color-scheme: light` did not stop the inversion in testing. Form fields, scrollbars and other browser-drawn parts stay light too.
+- **Page background:** `html` and `body` both paint `--anp-page-bg` (white, `#FFFFFF`). Before, `html` was transparent and only `body` was white.
+
+### Changed
+- Customizer → Backgrounds → **Website background colour** and Colours → Devices → **Page background — desktop/mobile only** now set `--anp-page-bg`, so `html` and `body` change together. Saved values keep working.
+
+### Tests
+- New `tests/integration/background.php` (13 checks) and `tests/e2e/background.test.js` (desktop and phone; home, category, article, search and 404 pages in light mode, dark mode and forced auto-dark).
+
 ## 1.2.2 — 2026-12-09 (sticky sidebar, balanced related news, sidebar Video widget)
 
 Release candidate. Article pages change: the sidebar stays in view to the end of the article area, and related news is a balanced grid. Sidebars with more than one Advercio: Video widget show different videos. Everything else is identical to 1.2.1.

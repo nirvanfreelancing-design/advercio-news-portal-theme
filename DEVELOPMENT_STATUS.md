@@ -1,10 +1,18 @@
 # Development Status
 
-_Last updated: 2026-12-09 — session 7 (1.2.1: homepage Video & Vishesh row)_
+_Last updated: 2026-12-11 — session 8 (1.2.3: white page in browser dark mode)_
 
 ## Current phase
 
-**1.2.2 release candidate: sticky sidebar, balanced related news, sidebar Video widget.** 1.2.0 and 1.2.1 (homepage Video & Vishesh row) are tagged and published.
+**1.2.3 release candidate: consistent white page, also in browser dark mode.** 1.2.0, 1.2.1 and 1.2.2 are tagged and published.
+
+- **White background fix (1.2.3):**
+  - **Found:** `body` was already white and no theme CSS or JS reacts to dark mode (no `prefers-color-scheme` rule anywhere; `theme.json` sets no colours). But the theme declared no colour scheme (computed `color-scheme: normal`, no meta tag) and `html` was transparent, so browsers with an automatic dark mode for websites inverted the whole site. Reproduced in Chromium with Auto Dark Theme forced on: the white page became `18,18,18` on home, category, article, search, author and 404 pages, desktop and phone.
+  - **Tested what opts out** on a plain page in Chromium with forced dark: no declaration → dark; `color-scheme: light` → still dark; `only light` (meta tag, CSS on `:root`, or both) → white.
+  - **Fix:** `<meta name="color-scheme" content="only light">` and `:root { color-scheme: only light }`; `html` and `body` paint `--anp-page-bg` (`#FFFFFF`). The three Customizer page-background colours now set that variable, so `html` and `body` stay in step. No `!important`, no layout or component change.
+  - **Kept on purpose:** `.anp-main` stays transparent so the Customizer's background image and gradient still work. Navy menu and footer, saffron accents, peach shortcut tiles, the light-grey ticker, image placeholders, quote and author-box tints, and the optional "light grey band" homepage section (an editor's choice per section) are unchanged. The existing text colours (`#17212B` text, `#68717D` metadata, darkened saffron for small text) already meet WCAG AA on white and were not changed.
+  - **Files changed:** `header.php`, `assets/css/main.css`, `inc/appearance-schema.php`, `tests/integration/appearance.php` (AP05 now expects the variable), new `tests/integration/background.php` and `tests/e2e/background.test.js`, version 1.2.3 (`style.css`, `functions.php`, `package.json`, `readme.txt`), `CHANGELOG.md`, `README.md`, `ARCHITECTURE.md`, `TESTING.md`, this file.
+  - **Verified on staging (headless Chromium):** home, category, article, search, author and 404 at 1440×900 and 390×844, in light mode, dark mode and dark mode with forced Auto Dark Theme: `html` and `body` white, `color-scheme: only light` (also on form fields), white/near-black pixel share equal to light mode within 2 points. Before the fix, forced dark gave 0–1% white pixels; after, the same as light mode (homepage 54% desktop, 43% phone). New tests 13/13 and 2/2; the browser test fails 0/2 on the 1.2.2 code. All earlier suites pass (see TESTING.md).
 
 - New modules: `inc/appearance-schema.php` (panels, settings, presets), `inc/appearance.php` (values, sanitising, CSS generation and cache, markup hooks, warnings), `inc/appearance-customizer.php` (+ three control/setting classes) and `inc/appearance-admin.php` (Advercio Theme menu, dashboard, presets, backups, import/export).
 - Small template edits: section subtitle and icon filter, card author, keyed homepage sections, menu icon text, lazy-loading helper, video overlay.
@@ -143,6 +151,12 @@ Integration 94/94 · browser 33/33 · admin 6/6 · visual 2/2 · devices 7/7 · 
 
 ## Not yet verified (known limitations)
 
+**1.2.3:**
+
+- Tested only in Chromium (headless). Not tested on real phones, in Samsung Internet, Opera, Firefox or Safari, or on the live site. Firefox and Safari have no automatic dark mode for websites; the others are documented to honour "only light", but this was not checked.
+- In Chromium, the opt-out works when the browser also reports dark mode to the page, which is how Chrome's dark theme for sites works. With forced dark and a *light* preference (a combination only test flags produce), Chromium still darkened the page.
+- Dark-mode browser extensions (such as Dark Reader) rewrite page colours themselves and are not affected.
+
 **1.2.2:**
 
 - Sticky sidebar and related news: reproduced on staging with a long [TEST] article (`tests/seed/seed-article.php`) and checked against the owner's two screenshots by description, not pixel-for-pixel. The live site's own sidebar height and header settings were not measured; the offsets are computed in the browser, so they adapt.
@@ -180,6 +194,7 @@ Integration 94/94 · browser 33/33 · admin 6/6 · visual 2/2 · devices 7/7 · 
 - `screenshot.png` shows the staging fixtures (test images).
 
 ## Session log
+
 
 **Session 1 (2026-12-09):** Repository empty, references missing → reported. Built staging (WordPress 7.2, SQLite, WP-CLI), the full theme, seeder and test suites. Bugs found and fixed via tests: cache flush skipped after the first change in a process; featured module hid unrendered supporting posts; admin tabs ignored hash changes; mobile special-card overflow; gallery holes.
 
@@ -236,3 +251,5 @@ Fixed during testing:
 - Owner request (v1.2.2 spec): sticky sidebar through the whole article area and a balanced related-news grid.
   - **Causes:** `.anp-sidebar--tall { position: static }` switched sticky off for any sidebar taller than the screen, and the 3-column related grid showed 4 posts as 3 + 1. The default “sticky menu bar” is sticky only inside the header, so it does not stay on screen; the sidebar offset now counts only what really stays pinned.
   - Fixed both, added the Customizer settings, and added `tests/seed/seed-article.php`, `tests/integration/article.php` (10) and `tests/e2e/article.test.js` (11). All suites pass.
+
+**Session 8 (2026-12-11, 1.2.3):** Owner request: force a consistent white background and stop browser dark mode from darkening the site. Found no dark styles in the theme; the cause was the missing colour-scheme declaration, reproduced with Chromium's forced Auto Dark Theme. Added "only light" (meta and CSS), `--anp-page-bg` on `html` and `body`, and pointed the Customizer page-background colours at the variable. A first draft also made `.anp-main` white; it was reverted because it would hide the Customizer background image and gradient. New integration and browser tests; all suites pass.
