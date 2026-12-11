@@ -126,6 +126,39 @@
 		var paused = false;
 		var hovering = false;
 		var timer;
+		var tickerStyle = window.getComputedStyle( ticker );
+
+		// Continuous scroll (v1.2.4): all headlines move in one line; never with reduced motion.
+		if ( ! reduce && items.length && 'marquee' === tickerStyle.getPropertyValue( '--anp-ticker-mode' ).trim() ) {
+			var list = ticker.querySelector( '.anp-ticker__list' );
+			var speed = parseFloat( tickerStyle.getPropertyValue( '--anp-ticker-speed' ) ) || 70;
+			items.forEach( function ( item ) {
+				item.classList.remove( 'is-active' );
+				item.removeAttribute( 'aria-hidden' );
+				item.querySelector( 'a' ).removeAttribute( 'tabindex' );
+			} );
+			// A hidden copy, so the loop has no gap. Screen readers and keyboards skip it.
+			items.forEach( function ( item ) {
+				var copy = item.cloneNode( true );
+				copy.setAttribute( 'aria-hidden', 'true' );
+				copy.querySelector( 'a' ).setAttribute( 'tabindex', '-1' );
+				list.appendChild( copy );
+			} );
+			ticker.classList.add( 'anp-ticker--marquee' );
+			var fitDuration = function () {
+				ticker.style.setProperty( '--anp-marquee-duration', Math.max( 5, list.scrollWidth / 2 / Math.max( 10, speed ) ) + 's' );
+			};
+			fitDuration();
+			window.addEventListener( 'load', fitDuration );
+			if ( pauseBtn ) {
+				pauseBtn.addEventListener( 'click', function () {
+					paused = ! paused;
+					ticker.classList.toggle( 'is-paused', paused );
+					pauseBtn.setAttribute( 'aria-pressed', paused ? 'true' : 'false' );
+				} );
+			}
+			return;
+		}
 
 		if ( items.length < 2 ) {
 			return;
@@ -143,9 +176,10 @@
 			prev.querySelector( 'a' ).setAttribute( 'tabindex', '-1' );
 			if ( ! reduce ) {
 				prev.classList.add( 'is-leaving' );
+				// Keep the leaving state for the whole transition (the Customizer duration can be up to 2s).
 				window.setTimeout( function () {
 					prev.classList.remove( 'is-leaving' );
-				}, 500 );
+				}, ( parseFloat( window.getComputedStyle( prev ).transitionDuration ) || 0.45 ) * 1000 + 50 );
 			}
 			cur.classList.add( 'is-active' );
 			cur.removeAttribute( 'aria-hidden' );

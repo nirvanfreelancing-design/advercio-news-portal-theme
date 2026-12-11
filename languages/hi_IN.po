@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: Advercio News Portal Theme 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/advercio-news-"
 "portal-theme\n"
-"POT-Creation-Date: 2026-12-11T07:32:39+00:00\n"
+"POT-Creation-Date: 2026-12-11T09:01:11+00:00\n"
 "PO-Revision-Date: 2026-12-09 00:00+0000\n"
 "Last-Translator: Advercio\n"
 "Language-Team: Hindi\n"
@@ -419,7 +419,7 @@ msgstr ""
 msgid "No saved presets yet."
 msgstr ""
 
-#: inc/appearance-admin.php:706 inc/appearance-schema.php:579
+#: inc/appearance-admin.php:706 inc/appearance-schema.php:609
 msgid "Date"
 msgstr ""
 
@@ -635,11 +635,11 @@ msgid "Headlines, articles & metadata"
 msgstr ""
 
 #: inc/appearance-schema.php:57 inc/appearance-schema.php:98
-#: inc/appearance-schema.php:886
+#: inc/appearance-schema.php:916
 msgid "Section headings"
 msgstr ""
 
-#: inc/appearance-schema.php:61 inc/appearance-schema.php:860
+#: inc/appearance-schema.php:61 inc/appearance-schema.php:890
 msgid "Header"
 msgstr ""
 
@@ -663,7 +663,7 @@ msgstr ""
 msgid "Background, border & sticky behaviour"
 msgstr ""
 
-#: inc/appearance-schema.php:71 inc/appearance-schema.php:868
+#: inc/appearance-schema.php:71 inc/appearance-schema.php:898
 msgid "Navigation"
 msgstr ""
 
@@ -775,7 +775,7 @@ msgstr ""
 msgid "Fit, borders & effects"
 msgstr ""
 
-#: inc/appearance-schema.php:122 inc/appearance-schema.php:615
+#: inc/appearance-schema.php:122 inc/appearance-schema.php:645
 #: inc/settings-schema.php:405 sidebar.php:10
 msgid "Sidebar"
 msgstr "साइडबार"
@@ -800,7 +800,7 @@ msgstr ""
 msgid "Buttons (campaign, newsletter, general) and text links."
 msgstr ""
 
-#: inc/appearance-schema.php:133 inc/appearance-schema.php:895
+#: inc/appearance-schema.php:133 inc/appearance-schema.php:925
 msgid "Buttons"
 msgstr ""
 
@@ -936,7 +936,7 @@ msgstr ""
 msgid "Natural (each image keeps its own shape)"
 msgstr ""
 
-#: inc/appearance-schema.php:261 inc/appearance-schema.php:580
+#: inc/appearance-schema.php:261 inc/appearance-schema.php:610
 #: inc/class-advercio-np-widget-posts.php:201
 msgid "Show"
 msgstr ""
@@ -949,11 +949,11 @@ msgstr ""
 msgid "Text smaller than 12px is hard to read for many visitors."
 msgstr ""
 
-#: inc/appearance-schema.php:272 inc/appearance-schema.php:657
+#: inc/appearance-schema.php:272 inc/appearance-schema.php:687
 msgid "Link colour (article text)"
 msgstr ""
 
-#: inc/appearance-schema.php:273 inc/appearance-schema.php:658
+#: inc/appearance-schema.php:273 inc/appearance-schema.php:688
 msgid "Link hover colour"
 msgstr ""
 
@@ -989,7 +989,7 @@ msgstr ""
 msgid "Top bar background"
 msgstr ""
 
-#: inc/appearance-schema.php:282 inc/appearance-schema.php:915
+#: inc/appearance-schema.php:282 inc/appearance-schema.php:945
 msgid "Top bar text"
 msgstr ""
 
@@ -1029,7 +1029,7 @@ msgstr ""
 msgid "Dropdown background"
 msgstr ""
 
-#: inc/appearance-schema.php:292 inc/appearance-schema.php:917
+#: inc/appearance-schema.php:292 inc/appearance-schema.php:947
 msgid "Dropdown text"
 msgstr ""
 
@@ -1057,11 +1057,11 @@ msgstr ""
 msgid "Ticker label background"
 msgstr ""
 
-#: inc/appearance-schema.php:300 inc/appearance-schema.php:839
+#: inc/appearance-schema.php:300 inc/appearance-schema.php:869
 msgid "Ticker label text"
 msgstr ""
 
-#: inc/appearance-schema.php:301 inc/appearance-schema.php:919
+#: inc/appearance-schema.php:301 inc/appearance-schema.php:949
 msgid "Ticker headlines"
 msgstr ""
 
@@ -1105,12 +1105,12 @@ msgstr ""
 msgid "Video play button"
 msgstr ""
 
-#: inc/appearance-schema.php:314 inc/appearance-schema.php:668
+#: inc/appearance-schema.php:314 inc/appearance-schema.php:698
 msgid "Footer background"
 msgstr ""
 
-#: inc/appearance-schema.php:315 inc/appearance-schema.php:669
-#: inc/appearance-schema.php:927
+#: inc/appearance-schema.php:315 inc/appearance-schema.php:699
+#: inc/appearance-schema.php:957
 msgid "Footer text"
 msgstr ""
 
@@ -1118,8 +1118,8 @@ msgstr ""
 msgid "Footer headings & title"
 msgstr ""
 
-#: inc/appearance-schema.php:317 inc/appearance-schema.php:671
-#: inc/appearance-schema.php:928
+#: inc/appearance-schema.php:317 inc/appearance-schema.php:701
+#: inc/appearance-schema.php:958
 msgid "Footer links"
 msgstr ""
 
@@ -1127,12 +1127,12 @@ msgstr ""
 msgid "Footer link hover"
 msgstr ""
 
-#: inc/appearance-schema.php:319 inc/appearance-schema.php:672
+#: inc/appearance-schema.php:319 inc/appearance-schema.php:702
 msgid "Copyright strip background"
 msgstr ""
 
-#: inc/appearance-schema.php:320 inc/appearance-schema.php:673
-#: inc/appearance-schema.php:929
+#: inc/appearance-schema.php:320 inc/appearance-schema.php:703
+#: inc/appearance-schema.php:959
 msgid "Copyright strip text"
 msgstr ""
 
@@ -1223,18 +1223,18 @@ msgid "Light"
 msgstr ""
 
 #: inc/appearance-schema.php:338 inc/appearance-schema.php:345
-#: inc/appearance-schema.php:449 inc/appearance-schema.php:648
+#: inc/appearance-schema.php:449 inc/appearance-schema.php:678
 msgid "Regular"
 msgstr ""
 
-#: inc/appearance-schema.php:338 inc/appearance-schema.php:575
+#: inc/appearance-schema.php:338 inc/appearance-schema.php:605
 msgid "Medium"
 msgstr ""
 
 #: inc/appearance-schema.php:338 inc/appearance-schema.php:345
 #: inc/appearance-schema.php:361 inc/appearance-schema.php:449
-#: inc/appearance-schema.php:505 inc/appearance-schema.php:577
-#: inc/appearance-schema.php:648
+#: inc/appearance-schema.php:535 inc/appearance-schema.php:607
+#: inc/appearance-schema.php:678
 msgid "Semi-bold"
 msgstr ""
 
@@ -1270,7 +1270,7 @@ msgstr ""
 msgid "Bold (original)"
 msgstr ""
 
-#: inc/appearance-schema.php:345 inc/appearance-schema.php:648
+#: inc/appearance-schema.php:345 inc/appearance-schema.php:678
 msgid "Extra bold"
 msgstr ""
 
@@ -1334,12 +1334,12 @@ msgstr ""
 msgid "Section title weight"
 msgstr ""
 
-#: inc/appearance-schema.php:361 inc/appearance-schema.php:577
+#: inc/appearance-schema.php:361 inc/appearance-schema.php:607
 msgid "Bold"
 msgstr ""
 
-#: inc/appearance-schema.php:361 inc/appearance-schema.php:505
-#: inc/appearance-schema.php:577
+#: inc/appearance-schema.php:361 inc/appearance-schema.php:535
+#: inc/appearance-schema.php:607
 msgid "Extra bold (original)"
 msgstr ""
 
@@ -1359,13 +1359,13 @@ msgstr ""
 msgid "Header layout"
 msgstr ""
 
-#: inc/appearance-schema.php:370 inc/appearance-schema.php:557
-#: inc/appearance-schema.php:863 inc/appearance-schema.php:872
-#: inc/appearance-schema.php:880
+#: inc/appearance-schema.php:370 inc/appearance-schema.php:587
+#: inc/appearance-schema.php:893 inc/appearance-schema.php:902
+#: inc/appearance-schema.php:910
 msgid "Compact"
 msgstr ""
 
-#: inc/appearance-schema.php:371 inc/appearance-schema.php:864
+#: inc/appearance-schema.php:371 inc/appearance-schema.php:894
 msgid "Spacious"
 msgstr ""
 
@@ -1402,12 +1402,12 @@ msgid "Logo alignment"
 msgstr ""
 
 #: inc/appearance-schema.php:385 inc/appearance-schema.php:429
-#: inc/appearance-schema.php:704
+#: inc/appearance-schema.php:734
 msgid "Centre"
 msgstr ""
 
 #: inc/appearance-schema.php:385 inc/appearance-schema.php:429
-#: inc/appearance-schema.php:568 inc/appearance-schema.php:593
+#: inc/appearance-schema.php:598 inc/appearance-schema.php:623
 #: inc/settings-schema.php:280
 msgid "Right"
 msgstr ""
@@ -1428,15 +1428,15 @@ msgstr ""
 msgid "Divider between logo and title"
 msgstr ""
 
-#: inc/appearance-schema.php:388 inc/appearance-schema.php:699
+#: inc/appearance-schema.php:388 inc/appearance-schema.php:729
 msgid "Tagline"
 msgstr ""
 
-#: inc/appearance-schema.php:388 inc/appearance-schema.php:615
+#: inc/appearance-schema.php:388 inc/appearance-schema.php:645
 msgid "Hide everywhere"
 msgstr ""
 
-#: inc/appearance-schema.php:388 inc/appearance-schema.php:616
+#: inc/appearance-schema.php:388 inc/appearance-schema.php:646
 msgid "Hide on phones"
 msgstr ""
 
@@ -1444,7 +1444,7 @@ msgstr ""
 msgid "Search button style"
 msgstr ""
 
-#: inc/appearance-schema.php:389 inc/appearance-schema.php:502
+#: inc/appearance-schema.php:389 inc/appearance-schema.php:532
 msgid "Rounded square"
 msgstr ""
 
@@ -1456,8 +1456,8 @@ msgstr ""
 msgid "Filled circle"
 msgstr ""
 
-#: inc/appearance-schema.php:390 inc/appearance-schema.php:698
-#: inc/appearance-schema.php:714
+#: inc/appearance-schema.php:390 inc/appearance-schema.php:728
+#: inc/appearance-schema.php:744
 msgid "Skyline decoration on phones"
 msgstr ""
 
@@ -1490,7 +1490,7 @@ msgid "Header shadow"
 msgstr ""
 
 #: inc/appearance-schema.php:394 inc/appearance-schema.php:436
-#: inc/appearance-schema.php:575
+#: inc/appearance-schema.php:605
 msgid "Soft"
 msgstr ""
 
@@ -1566,8 +1566,8 @@ msgstr ""
 msgid "Menu item alignment"
 msgstr ""
 
-#: inc/appearance-schema.php:429 inc/appearance-schema.php:593
-#: inc/appearance-schema.php:617
+#: inc/appearance-schema.php:429 inc/appearance-schema.php:623
+#: inc/appearance-schema.php:647
 msgid "Left"
 msgstr ""
 
@@ -1607,7 +1607,7 @@ msgstr "पृष्ठभूमि"
 msgid "Theme default: light orange text."
 msgstr ""
 
-#: inc/appearance-schema.php:432 inc/appearance-schema.php:576
+#: inc/appearance-schema.php:432 inc/appearance-schema.php:606
 msgid "Hover effect"
 msgstr ""
 
@@ -1620,8 +1620,8 @@ msgid "Accent text colour"
 msgstr ""
 
 #: inc/appearance-schema.php:432 inc/appearance-schema.php:436
-#: inc/appearance-schema.php:576 inc/appearance-schema.php:596
-#: inc/appearance-schema.php:632 inc/appearance-schema.php:638
+#: inc/appearance-schema.php:606 inc/appearance-schema.php:626
+#: inc/appearance-schema.php:662 inc/appearance-schema.php:668
 #: inc/social-admin.php:354
 msgid "None"
 msgstr ""
@@ -1666,7 +1666,7 @@ msgstr ""
 msgid "The arrow buttons stay available to keyboard and screen-reader users."
 msgstr ""
 
-#: inc/appearance-schema.php:439 inc/appearance-schema.php:679
+#: inc/appearance-schema.php:439 inc/appearance-schema.php:709
 msgid "Mobile menu style"
 msgstr ""
 
@@ -1731,7 +1731,7 @@ msgstr ""
 msgid "Headline font size"
 msgstr ""
 
-#: inc/appearance-schema.php:449 inc/appearance-schema.php:577
+#: inc/appearance-schema.php:449 inc/appearance-schema.php:607
 msgid "Headline weight"
 msgstr ""
 
@@ -1759,9 +1759,9 @@ msgstr ""
 msgid "Thin border"
 msgstr ""
 
-#: inc/appearance-schema.php:451 inc/appearance-schema.php:485
-#: inc/appearance-schema.php:498 inc/appearance-schema.php:511
-#: inc/appearance-schema.php:890 inc/settings-schema.php:255
+#: inc/appearance-schema.php:451 inc/appearance-schema.php:515
+#: inc/appearance-schema.php:528 inc/appearance-schema.php:541
+#: inc/appearance-schema.php:920 inc/settings-schema.php:255
 msgid "Accent border"
 msgstr ""
 
@@ -1790,320 +1790,370 @@ msgid "Fade"
 msgstr ""
 
 #: inc/appearance-schema.php:460
+msgid "Zoom in"
+msgstr ""
+
+#: inc/appearance-schema.php:461
+msgid "Flip"
+msgstr ""
+
+#: inc/appearance-schema.php:462
+msgid "Blur into focus"
+msgstr ""
+
+#: inc/appearance-schema.php:463
+msgid "Drop in with a bounce"
+msgstr ""
+
+#: inc/appearance-schema.php:464
+msgid "Reveal from the left"
+msgstr ""
+
+#: inc/appearance-schema.php:465
+msgid "Continuous scroll (all headlines move right to left)"
+msgstr ""
+
+#: inc/appearance-schema.php:466
 msgid "No animation (switch instantly)"
 msgstr ""
 
-#: inc/appearance-schema.php:469
+#: inc/appearance-schema.php:484
 msgid ""
-"Theme default: slide upwards. Visitors who prefer reduced motion always get "
-"an instant switch."
+"Theme default: slide upwards. Continuous scroll moves all headlines in one "
+"line and pauses on hover; the previous/next buttons are hidden then. "
+"Visitors who prefer reduced motion always get an instant switch, one "
+"headline at a time."
 msgstr ""
 
-#: inc/appearance-schema.php:471
+#: inc/appearance-schema.php:487
+msgid "Continuous scroll speed"
+msgstr ""
+
+#: inc/appearance-schema.php:487
+msgid "Pixels per second, for “Continuous scroll”."
+msgstr ""
+
+#: inc/appearance-schema.php:490
+msgid "Label effect"
+msgstr ""
+
+#: inc/appearance-schema.php:492
+msgid "Blinking “live” dot"
+msgstr ""
+
+#: inc/appearance-schema.php:493
+msgid "Gentle pulse"
+msgstr ""
+
+#: inc/appearance-schema.php:499
+msgid "Theme default: no effect. Stops for visitors who prefer reduced motion."
+msgstr ""
+
+#: inc/appearance-schema.php:501
 msgid "Animation duration"
 msgstr ""
 
-#: inc/appearance-schema.php:474
+#: inc/appearance-schema.php:504
 msgid "Space between rows of sections"
 msgstr ""
 
-#: inc/appearance-schema.php:475
+#: inc/appearance-schema.php:505
 msgid "Space between side-by-side sections"
 msgstr ""
 
-#: inc/appearance-schema.php:476
+#: inc/appearance-schema.php:506
 msgid "Full-width band padding (top & bottom)"
 msgstr ""
 
-#: inc/appearance-schema.php:477
+#: inc/appearance-schema.php:507
 msgid "Thin column dividers"
 msgstr ""
 
-#: inc/appearance-schema.php:482
+#: inc/appearance-schema.php:512
 msgid "Section heading style"
 msgstr ""
 
-#: inc/appearance-schema.php:484 inc/appearance-schema.php:498
-#: inc/appearance-schema.php:511 inc/settings-schema.php:254
+#: inc/appearance-schema.php:514 inc/appearance-schema.php:528
+#: inc/appearance-schema.php:541 inc/settings-schema.php:254
 msgid "Underlined title"
 msgstr ""
 
-#: inc/appearance-schema.php:486 inc/appearance-schema.php:498
-#: inc/appearance-schema.php:511 inc/appearance-schema.php:559
-#: inc/appearance-schema.php:882 inc/appearance-schema.php:891
+#: inc/appearance-schema.php:516 inc/appearance-schema.php:528
+#: inc/appearance-schema.php:541 inc/appearance-schema.php:589
+#: inc/appearance-schema.php:912 inc/appearance-schema.php:921
 #: inc/settings-schema.php:256
 msgid "Minimal"
 msgstr ""
 
-#: inc/appearance-schema.php:489
+#: inc/appearance-schema.php:519
 msgid ""
 "“Theme default”: icon, red title and a thin rule. Individual sections can "
 "override this in the Homepage Layout manager."
 msgstr ""
 
-#: inc/appearance-schema.php:491
+#: inc/appearance-schema.php:521
 msgid "Section heading icons"
 msgstr ""
 
-#: inc/appearance-schema.php:492
+#: inc/appearance-schema.php:522
 msgid "“More articles” links"
 msgstr ""
 
-#: inc/appearance-schema.php:493
+#: inc/appearance-schema.php:523
 msgid "Heading rule thickness"
 msgstr ""
 
-#: inc/appearance-schema.php:494
+#: inc/appearance-schema.php:524
 msgid "Space below headings"
 msgstr ""
 
-#: inc/appearance-schema.php:496
+#: inc/appearance-schema.php:526
 msgid "Video heading icon"
 msgstr ""
 
-#: inc/appearance-schema.php:496 inc/appearance-schema.php:509
+#: inc/appearance-schema.php:526 inc/appearance-schema.php:539
 msgid "Theme default (set per section)"
 msgstr ""
 
-#: inc/appearance-schema.php:496 inc/appearance-schema.php:509
+#: inc/appearance-schema.php:526 inc/appearance-schema.php:539
 msgid "No icon"
 msgstr ""
 
-#: inc/appearance-schema.php:497
+#: inc/appearance-schema.php:527
 msgid "Video section background"
 msgstr ""
 
-#: inc/appearance-schema.php:498
+#: inc/appearance-schema.php:528
 msgid "Video heading style"
 msgstr ""
 
-#: inc/appearance-schema.php:499
+#: inc/appearance-schema.php:529
 msgid "Video player & thumbnail ratio"
 msgstr ""
 
-#: inc/appearance-schema.php:499
+#: inc/appearance-schema.php:529
 msgid "21 : 9 (YouTube frame shown complete, with side bars)"
 msgstr ""
 
-#: inc/appearance-schema.php:499
+#: inc/appearance-schema.php:529
 msgid ""
 "Theme default: 16 : 9. The YouTube frame is never cropped: with other ratios "
 "it is shown complete inside the player."
 msgstr ""
 
-#: inc/appearance-schema.php:500
+#: inc/appearance-schema.php:530
 msgid "Thumbnail fit (article images)"
 msgstr ""
 
-#: inc/appearance-schema.php:500
+#: inc/appearance-schema.php:530
 msgid "Fill the player (may crop non-YouTube images)"
 msgstr ""
 
-#: inc/appearance-schema.php:500
+#: inc/appearance-schema.php:530
 msgid ""
 "Theme default: complete image. YouTube thumbnails always show the full frame."
 msgstr ""
 
-#: inc/appearance-schema.php:501
+#: inc/appearance-schema.php:531
 msgid "Play button size"
 msgstr ""
 
-#: inc/appearance-schema.php:501
+#: inc/appearance-schema.php:531
 msgid "Buttons smaller than 44px are hard to tap on phones."
 msgstr ""
 
-#: inc/appearance-schema.php:502
+#: inc/appearance-schema.php:532
 msgid "Play button shape"
 msgstr ""
 
-#: inc/appearance-schema.php:502 inc/appearance-schema.php:642
-#: inc/appearance-schema.php:897
+#: inc/appearance-schema.php:532 inc/appearance-schema.php:672
+#: inc/appearance-schema.php:927
 msgid "Square"
 msgstr ""
 
-#: inc/appearance-schema.php:502
+#: inc/appearance-schema.php:532
 msgid "Icon only, no ring"
 msgstr ""
 
-#: inc/appearance-schema.php:503
+#: inc/appearance-schema.php:533
 msgid "Play button position"
 msgstr ""
 
-#: inc/appearance-schema.php:503
+#: inc/appearance-schema.php:533
 msgid "Bottom left"
 msgstr ""
 
-#: inc/appearance-schema.php:503
+#: inc/appearance-schema.php:533
 msgid "Top left"
 msgstr ""
 
-#: inc/appearance-schema.php:504
+#: inc/appearance-schema.php:534
 msgid "Video title size"
 msgstr ""
 
-#: inc/appearance-schema.php:505
+#: inc/appearance-schema.php:535
 msgid "Video title weight"
 msgstr ""
 
-#: inc/appearance-schema.php:506
+#: inc/appearance-schema.php:536
 msgid "Video dates"
 msgstr ""
 
-#: inc/appearance-schema.php:507
+#: inc/appearance-schema.php:537
 msgid "Video card layout"
 msgstr ""
 
-#: inc/appearance-schema.php:507
+#: inc/appearance-schema.php:537
 msgid "Title below the video"
 msgstr ""
 
-#: inc/appearance-schema.php:507
+#: inc/appearance-schema.php:537
 msgid "Title over the video"
 msgstr ""
 
-#: inc/appearance-schema.php:507
+#: inc/appearance-schema.php:537
 msgid ""
 "Theme default: title over the bottom of the video; below the video when "
 "Video and Vishesh share a row on their own."
 msgstr ""
 
-#: inc/appearance-schema.php:509
+#: inc/appearance-schema.php:539
 msgid "Vishesh heading icon"
 msgstr ""
 
-#: inc/appearance-schema.php:510
+#: inc/appearance-schema.php:540
 msgid "Vishesh section background"
 msgstr ""
 
-#: inc/appearance-schema.php:511
+#: inc/appearance-schema.php:541
 msgid "Vishesh heading style"
 msgstr ""
 
-#: inc/appearance-schema.php:512
+#: inc/appearance-schema.php:542
 msgid "Facebook image box ratio"
 msgstr ""
 
-#: inc/appearance-schema.php:512
+#: inc/appearance-schema.php:542
 msgid ""
 "Theme default: 16 : 9. The complete Facebook image is always shown inside "
 "the box."
 msgstr ""
 
-#: inc/appearance-schema.php:513
+#: inc/appearance-schema.php:543
 msgid "Vishesh post thumbnail ratio"
 msgstr ""
 
-#: inc/appearance-schema.php:513
+#: inc/appearance-schema.php:543
 msgid "Theme default: 9 : 4 (phones 5 : 2)."
 msgstr ""
 
-#: inc/appearance-schema.php:514
+#: inc/appearance-schema.php:544
 msgid "Facebook image fit"
 msgstr ""
 
-#: inc/appearance-schema.php:514
+#: inc/appearance-schema.php:544
 msgid "Fill the box (may crop the image)"
 msgstr ""
 
-#: inc/appearance-schema.php:514
+#: inc/appearance-schema.php:544
 msgid "Theme default: complete image on a blurred background."
 msgstr ""
 
-#: inc/appearance-schema.php:514
+#: inc/appearance-schema.php:544
 msgid "With “Fill the box”, parts of Facebook images may be cut off."
 msgstr ""
 
-#: inc/appearance-schema.php:515
+#: inc/appearance-schema.php:545
 msgid "Image width in Vishesh rows"
 msgstr ""
 
-#: inc/appearance-schema.php:516
+#: inc/appearance-schema.php:546
 msgid "Text position"
 msgstr ""
 
-#: inc/appearance-schema.php:516
+#: inc/appearance-schema.php:546
 msgid "Text left, image right"
 msgstr ""
 
-#: inc/appearance-schema.php:516
+#: inc/appearance-schema.php:546
 msgid "Text below the image"
 msgstr ""
 
-#: inc/appearance-schema.php:517
+#: inc/appearance-schema.php:547
 msgid "Vishesh headline size"
 msgstr ""
 
-#: inc/appearance-schema.php:518
+#: inc/appearance-schema.php:548
 msgid "Vishesh dates"
 msgstr ""
 
-#: inc/appearance-schema.php:519
+#: inc/appearance-schema.php:549
 msgid "“Facebook” source label"
 msgstr ""
 
-#: inc/appearance-schema.php:520
+#: inc/appearance-schema.php:550
 msgid "Vishesh card layout"
 msgstr ""
 
-#: inc/appearance-schema.php:520
+#: inc/appearance-schema.php:550
 msgid "Boxed cards"
 msgstr ""
 
-#: inc/appearance-schema.php:520
+#: inc/appearance-schema.php:550
 msgid "Headlines only (no images)"
 msgstr ""
 
-#: inc/appearance-schema.php:521
+#: inc/appearance-schema.php:551
 msgid "Latest Facebook post"
 msgstr ""
 
-#: inc/appearance-schema.php:521
+#: inc/appearance-schema.php:551
 msgid "Featured card (large image, text below)"
 msgstr ""
 
-#: inc/appearance-schema.php:521
+#: inc/appearance-schema.php:551
 msgid "Small row beside the text (v1.1.1)"
 msgstr ""
 
-#: inc/appearance-schema.php:521
+#: inc/appearance-schema.php:551
 msgid ""
 "Theme default: a featured card when Video and Vishesh share a row on their "
 "own, otherwise a small row."
 msgstr ""
 
-#: inc/appearance-schema.php:522
+#: inc/appearance-schema.php:552
 msgid "Facebook post text under the headline"
 msgstr ""
 
-#: inc/appearance-schema.php:523
+#: inc/appearance-schema.php:553
 msgid "“Facebook पर देखें” link"
 msgstr ""
 
-#: inc/appearance-schema.php:528
+#: inc/appearance-schema.php:558
 msgid "Column proportions (desktop & tablet)"
 msgstr ""
 
-#: inc/appearance-schema.php:530
+#: inc/appearance-schema.php:560
 msgid "Wider video (58 : 42)"
 msgstr ""
 
-#: inc/appearance-schema.php:531
+#: inc/appearance-schema.php:561
 msgid "Slightly wider video (54 : 46)"
 msgstr ""
 
-#: inc/appearance-schema.php:532
+#: inc/appearance-schema.php:562
 msgid "Slightly wider Vishesh (46 : 54)"
 msgstr ""
 
-#: inc/appearance-schema.php:533
+#: inc/appearance-schema.php:563
 msgid "Wider Vishesh (42 : 58)"
 msgstr ""
 
-#: inc/appearance-schema.php:534
+#: inc/appearance-schema.php:564
 msgid "Use the widths set in Homepage Sections"
 msgstr ""
 
-#: inc/appearance-schema.php:544
+#: inc/appearance-schema.php:574
 msgid ""
 "Applies when Video and Vishesh share a homepage row on their own. Theme "
 "default: two equal columns that fill the row. Phones always stack the two "
@@ -2111,342 +2161,342 @@ msgid ""
 "sections."
 msgstr ""
 
-#: inc/appearance-schema.php:547
+#: inc/appearance-schema.php:577
 msgid "Space between image and headline"
 msgstr ""
 
-#: inc/appearance-schema.php:548
+#: inc/appearance-schema.php:578
 msgid "Headline size"
 msgstr ""
 
-#: inc/appearance-schema.php:551
+#: inc/appearance-schema.php:581
 msgid "Number of related news"
 msgstr ""
 
-#: inc/appearance-schema.php:551
+#: inc/appearance-schema.php:581
 msgid ""
 "Theme default: 4. When fewer related posts exist, the grid shows a balanced "
 "number of them (for example 4 of 5), so no row holds a lone card."
 msgstr ""
 
-#: inc/appearance-schema.php:552
+#: inc/appearance-schema.php:582
 msgid "Related news layout"
 msgstr ""
 
-#: inc/appearance-schema.php:552
+#: inc/appearance-schema.php:582
 msgid "Two larger cards per row"
 msgstr ""
 
-#: inc/appearance-schema.php:552
+#: inc/appearance-schema.php:582
 msgid ""
 "Theme default: balanced: 4 in one row, 3 in one row, 6 or 8 in two rows; two "
 "per row on narrow screens."
 msgstr ""
 
-#: inc/appearance-schema.php:555
+#: inc/appearance-schema.php:585
 msgid "Card preset"
 msgstr ""
 
-#: inc/appearance-schema.php:558 inc/appearance-schema.php:881
+#: inc/appearance-schema.php:588 inc/appearance-schema.php:911
 msgid "Image-focused"
 msgstr ""
 
-#: inc/appearance-schema.php:566
+#: inc/appearance-schema.php:596
 msgid ""
 "“Theme default” is the original editorial card. Presets are a starting "
 "point: the settings below still apply on top."
 msgstr ""
 
-#: inc/appearance-schema.php:568
+#: inc/appearance-schema.php:598
 msgid "Thumbnail position (list cards)"
 msgstr ""
 
-#: inc/appearance-schema.php:568
+#: inc/appearance-schema.php:598
 msgid "Above the text"
 msgstr ""
 
-#: inc/appearance-schema.php:568
+#: inc/appearance-schema.php:598
 msgid "Theme default: left."
 msgstr ""
 
-#: inc/appearance-schema.php:569
+#: inc/appearance-schema.php:599
 msgid "Thumbnail width (list cards)"
 msgstr ""
 
-#: inc/appearance-schema.php:570
+#: inc/appearance-schema.php:600
 msgid "Card padding"
 msgstr ""
 
-#: inc/appearance-schema.php:570
+#: inc/appearance-schema.php:600
 msgid ""
 "Space inside list cards; with a card background or border it frames the "
 "content."
 msgstr ""
 
-#: inc/appearance-schema.php:571
+#: inc/appearance-schema.php:601
 msgid "Space between cards"
 msgstr ""
 
-#: inc/appearance-schema.php:572
+#: inc/appearance-schema.php:602
 msgid "Corner radius"
 msgstr ""
 
-#: inc/appearance-schema.php:573
+#: inc/appearance-schema.php:603
 msgid "Card border"
 msgstr ""
 
-#: inc/appearance-schema.php:573
+#: inc/appearance-schema.php:603
 msgid "Thin solid border"
 msgstr ""
 
-#: inc/appearance-schema.php:573
+#: inc/appearance-schema.php:603
 msgid "Dashed divider lines"
 msgstr ""
 
-#: inc/appearance-schema.php:573
+#: inc/appearance-schema.php:603
 msgid "No divider lines"
 msgstr ""
 
-#: inc/appearance-schema.php:574
+#: inc/appearance-schema.php:604
 msgid "Divider line thickness"
 msgstr ""
 
-#: inc/appearance-schema.php:575
+#: inc/appearance-schema.php:605
 msgid "Card shadow"
 msgstr ""
 
-#: inc/appearance-schema.php:576
+#: inc/appearance-schema.php:606
 msgid "Lift"
 msgstr ""
 
-#: inc/appearance-schema.php:576
+#: inc/appearance-schema.php:606
 msgid "Zoom image"
 msgstr ""
 
-#: inc/appearance-schema.php:578
+#: inc/appearance-schema.php:608
 msgid "Headline line limit"
 msgstr ""
 
-#: inc/appearance-schema.php:580
+#: inc/appearance-schema.php:610
 msgid "Author name"
 msgstr ""
 
-#: inc/appearance-schema.php:580
+#: inc/appearance-schema.php:610
 msgid "Theme default: hidden on cards (shown on articles)."
 msgstr ""
 
-#: inc/appearance-schema.php:581
+#: inc/appearance-schema.php:611
 msgid "Category badge"
 msgstr ""
 
-#: inc/appearance-schema.php:582
+#: inc/appearance-schema.php:612
 msgid "Excerpt"
 msgstr ""
 
-#: inc/appearance-schema.php:583
+#: inc/appearance-schema.php:613
 msgid "Whole metadata line"
 msgstr ""
 
-#: inc/appearance-schema.php:584
+#: inc/appearance-schema.php:614
 msgid "View counts (when a counter is configured)"
 msgstr ""
 
-#: inc/appearance-schema.php:587
+#: inc/appearance-schema.php:617
 msgid "Featured slider image"
 msgstr ""
 
-#: inc/appearance-schema.php:587
+#: inc/appearance-schema.php:617
 msgid "Theme default: 695 : 370 (phones 25 : 12)."
 msgstr ""
 
-#: inc/appearance-schema.php:588
+#: inc/appearance-schema.php:618
 msgid "Supporting story thumbnails"
 msgstr ""
 
-#: inc/appearance-schema.php:588
+#: inc/appearance-schema.php:618
 msgid "Theme default: 15 : 8."
 msgstr ""
 
-#: inc/appearance-schema.php:589
+#: inc/appearance-schema.php:619
 msgid "Category lead image"
 msgstr ""
 
-#: inc/appearance-schema.php:589
+#: inc/appearance-schema.php:619
 msgid "Theme default: 16 : 9 (compact lead 5 : 2)."
 msgstr ""
 
-#: inc/appearance-schema.php:590
+#: inc/appearance-schema.php:620
 msgid "Category list & grid thumbnails"
 msgstr ""
 
-#: inc/appearance-schema.php:590
+#: inc/appearance-schema.php:620
 msgid "Theme default: 15 : 8 (lists), 16 : 9 (grids)."
 msgstr ""
 
-#: inc/appearance-schema.php:591
+#: inc/appearance-schema.php:621
 msgid "Gallery tiles"
 msgstr ""
 
-#: inc/appearance-schema.php:591
+#: inc/appearance-schema.php:621
 msgid "Theme default: 16 : 9."
 msgstr ""
 
-#: inc/appearance-schema.php:592
+#: inc/appearance-schema.php:622
 msgid "Editorial thumbnails: fit"
 msgstr ""
 
-#: inc/appearance-schema.php:592
+#: inc/appearance-schema.php:622
 msgid "Show the complete image (may leave bars)"
 msgstr ""
 
-#: inc/appearance-schema.php:592
+#: inc/appearance-schema.php:622
 msgid ""
 "Theme default: fill the card (a deliberate editorial crop). Complete media — "
 "YouTube and Facebook — always stays complete."
 msgstr ""
 
-#: inc/appearance-schema.php:593
+#: inc/appearance-schema.php:623
 msgid "Editorial thumbnails: focus point"
 msgstr ""
 
-#: inc/appearance-schema.php:593
+#: inc/appearance-schema.php:623
 msgid "Top (keeps faces)"
 msgstr ""
 
-#: inc/appearance-schema.php:593 inc/appearance-schema.php:704
+#: inc/appearance-schema.php:623 inc/appearance-schema.php:734
 msgid "Bottom"
 msgstr ""
 
-#: inc/appearance-schema.php:593
+#: inc/appearance-schema.php:623
 msgid "Theme default: centre."
 msgstr ""
 
-#: inc/appearance-schema.php:594
+#: inc/appearance-schema.php:624
 msgid "Image corner radius"
 msgstr ""
 
-#: inc/appearance-schema.php:595
+#: inc/appearance-schema.php:625
 msgid "Image border"
 msgstr ""
 
-#: inc/appearance-schema.php:595
+#: inc/appearance-schema.php:625
 msgid "Thin grey"
 msgstr ""
 
-#: inc/appearance-schema.php:595 inc/appearance-schema.php:713
+#: inc/appearance-schema.php:625 inc/appearance-schema.php:743
 msgid "Accent colour"
 msgstr ""
 
-#: inc/appearance-schema.php:596
+#: inc/appearance-schema.php:626
 msgid "Image hover effect"
 msgstr ""
 
-#: inc/appearance-schema.php:596
+#: inc/appearance-schema.php:626
 msgid "Zoom"
 msgstr ""
 
-#: inc/appearance-schema.php:596
+#: inc/appearance-schema.php:626
 msgid "Brighten"
 msgstr ""
 
-#: inc/appearance-schema.php:597
+#: inc/appearance-schema.php:627
 msgid "Text overlay on images (slider, gallery, video)"
 msgstr ""
 
-#: inc/appearance-schema.php:597
+#: inc/appearance-schema.php:627
 msgid "Lighter"
 msgstr ""
 
-#: inc/appearance-schema.php:597
+#: inc/appearance-schema.php:627
 msgid "Stronger"
 msgstr ""
 
-#: inc/appearance-schema.php:597
+#: inc/appearance-schema.php:627
 msgid "A lighter overlay can reduce the contrast of white headlines."
 msgstr ""
 
-#: inc/appearance-schema.php:598
+#: inc/appearance-schema.php:628
 msgid "Lazy loading"
 msgstr ""
 
-#: inc/appearance-schema.php:598
+#: inc/appearance-schema.php:628
 msgid "Load all images immediately"
 msgstr ""
 
-#: inc/appearance-schema.php:598
+#: inc/appearance-schema.php:628
 msgid ""
 "Theme default: WordPress lazy-loads images further down the page, which is "
 "faster for visitors."
 msgstr ""
 
-#: inc/appearance-schema.php:598
+#: inc/appearance-schema.php:628
 msgid "Loading every image immediately makes the homepage slower on phones."
 msgstr ""
 
-#: inc/appearance-schema.php:614
+#: inc/appearance-schema.php:644
 msgid "Sidebar design"
 msgstr ""
 
-#: inc/appearance-schema.php:614
+#: inc/appearance-schema.php:644
 msgid "Classic (plain widgets, as in v1.1.1)"
 msgstr ""
 
-#: inc/appearance-schema.php:614
+#: inc/appearance-schema.php:644
 msgid ""
 "Theme default: editorial widget cards with matching headings, search, video "
 "and link lists. The widget settings below apply to this design."
 msgstr ""
 
-#: inc/appearance-schema.php:615
+#: inc/appearance-schema.php:645
 msgid "Hide on articles"
 msgstr ""
 
-#: inc/appearance-schema.php:615
+#: inc/appearance-schema.php:645
 msgid "Hide on category & archive pages"
 msgstr ""
 
-#: inc/appearance-schema.php:615
+#: inc/appearance-schema.php:645
 msgid "Theme default: shown when it contains widgets."
 msgstr ""
 
-#: inc/appearance-schema.php:616
+#: inc/appearance-schema.php:646
 msgid "Sidebar on smaller screens"
 msgstr ""
 
-#: inc/appearance-schema.php:616
+#: inc/appearance-schema.php:646
 msgid "Hide on tablets and phones"
 msgstr ""
 
-#: inc/appearance-schema.php:616
+#: inc/appearance-schema.php:646
 msgid ""
 "Theme default: after the article (two columns on tablets, one on phones)."
 msgstr ""
 
-#: inc/appearance-schema.php:617
+#: inc/appearance-schema.php:647
 msgid "Sidebar position"
 msgstr ""
 
-#: inc/appearance-schema.php:617
+#: inc/appearance-schema.php:647
 msgid "Theme default: right."
 msgstr ""
 
-#: inc/appearance-schema.php:618
+#: inc/appearance-schema.php:648
 msgid "Sidebar width"
 msgstr ""
 
-#: inc/appearance-schema.php:619
+#: inc/appearance-schema.php:649
 msgid "Gap between content and sidebar"
 msgstr ""
 
-#: inc/appearance-schema.php:620
+#: inc/appearance-schema.php:650
 msgid "Sticky sidebar"
 msgstr ""
 
-#: inc/appearance-schema.php:620
+#: inc/appearance-schema.php:650
 msgid "Off: scrolls with the page"
 msgstr ""
 
-#: inc/appearance-schema.php:620
+#: inc/appearance-schema.php:650
 msgid ""
 "Theme default: stays in view on computers through the whole article, "
 "previous/next links, related news and comments. A sidebar taller than the "
@@ -2454,712 +2504,712 @@ msgid ""
 "the footer."
 msgstr ""
 
-#: inc/appearance-schema.php:621
+#: inc/appearance-schema.php:651
 msgid "Sticky sidebar: space below the menu bar"
 msgstr ""
 
-#: inc/appearance-schema.php:621
+#: inc/appearance-schema.php:651
 msgid ""
 "Also the space kept below a tall sidebar. The menu bar and the WordPress "
 "toolbar are measured automatically."
 msgstr ""
 
-#: inc/appearance-schema.php:622
+#: inc/appearance-schema.php:652
 msgid "Sidebar background"
 msgstr ""
 
-#: inc/appearance-schema.php:623
+#: inc/appearance-schema.php:653
 msgid "YouTube videos in the sidebar"
 msgstr ""
 
-#: inc/appearance-schema.php:623
+#: inc/appearance-schema.php:653
 msgid "Standard YouTube player"
 msgstr ""
 
-#: inc/appearance-schema.php:623
+#: inc/appearance-schema.php:653
 msgid ""
 "Theme default: the video’s thumbnail with a play button and its title; the "
 "player loads when a visitor presses play."
 msgstr ""
 
-#: inc/appearance-schema.php:625
+#: inc/appearance-schema.php:655
 msgid "Space between widgets"
 msgstr ""
 
-#: inc/appearance-schema.php:626
+#: inc/appearance-schema.php:656
 msgid "Widget padding"
 msgstr ""
 
-#: inc/appearance-schema.php:627
+#: inc/appearance-schema.php:657
 msgid "Widget corner radius"
 msgstr ""
 
-#: inc/appearance-schema.php:628
+#: inc/appearance-schema.php:658
 msgid "Widget frame"
 msgstr ""
 
-#: inc/appearance-schema.php:628
+#: inc/appearance-schema.php:658
 msgid "None (flat, no padding)"
 msgstr ""
 
-#: inc/appearance-schema.php:628
+#: inc/appearance-schema.php:658
 msgid "Soft shadow"
 msgstr ""
 
-#: inc/appearance-schema.php:628
+#: inc/appearance-schema.php:658
 msgid "Navy top line"
 msgstr ""
 
-#: inc/appearance-schema.php:628
+#: inc/appearance-schema.php:658
 msgid "Theme default: thin border."
 msgstr ""
 
-#: inc/appearance-schema.php:629
+#: inc/appearance-schema.php:659
 msgid "Widget background"
 msgstr ""
 
-#: inc/appearance-schema.php:630
+#: inc/appearance-schema.php:660
 msgid "Widget border colour"
 msgstr ""
 
-#: inc/appearance-schema.php:631
+#: inc/appearance-schema.php:661
 msgid "Widget heading style"
 msgstr ""
 
-#: inc/appearance-schema.php:631
+#: inc/appearance-schema.php:661
 msgid "Navy line with saffron underline (v1.1.1)"
 msgstr ""
 
-#: inc/appearance-schema.php:631
+#: inc/appearance-schema.php:661
 msgid "Navy box"
 msgstr ""
 
-#: inc/appearance-schema.php:631
+#: inc/appearance-schema.php:661
 msgid "Simple (no lines)"
 msgstr ""
 
-#: inc/appearance-schema.php:631
+#: inc/appearance-schema.php:661
 msgid "Theme default: saffron marker, thin line and a short saffron underline."
 msgstr ""
 
-#: inc/appearance-schema.php:632
+#: inc/appearance-schema.php:662
 msgid "Heading marker"
 msgstr ""
 
-#: inc/appearance-schema.php:632
+#: inc/appearance-schema.php:662
 msgid "Theme default: a short saffron bar before the heading."
 msgstr ""
 
-#: inc/appearance-schema.php:633
+#: inc/appearance-schema.php:663
 msgid "Widget heading size"
 msgstr ""
 
-#: inc/appearance-schema.php:634
+#: inc/appearance-schema.php:664
 msgid "Widget heading colour"
 msgstr ""
 
-#: inc/appearance-schema.php:635
+#: inc/appearance-schema.php:665
 msgid "Widget text colour"
 msgstr ""
 
-#: inc/appearance-schema.php:636
+#: inc/appearance-schema.php:666
 msgid "Widget link colour"
 msgstr ""
 
-#: inc/appearance-schema.php:637
+#: inc/appearance-schema.php:667
 msgid "Widget accent colour"
 msgstr ""
 
-#: inc/appearance-schema.php:637
+#: inc/appearance-schema.php:667
 msgid "Heading marker, underline and list arrows."
 msgstr ""
 
-#: inc/appearance-schema.php:638
+#: inc/appearance-schema.php:668
 msgid "Arrows before links in lists"
 msgstr ""
 
-#: inc/appearance-schema.php:638
+#: inc/appearance-schema.php:668
 msgid ""
 "Theme default: a small saffron arrow before menu, page and category links."
 msgstr ""
 
-#: inc/appearance-schema.php:642
+#: inc/appearance-schema.php:672
 msgid "Button shape"
 msgstr ""
 
-#: inc/appearance-schema.php:642 inc/appearance-schema.php:898
+#: inc/appearance-schema.php:672 inc/appearance-schema.php:928
 msgid "Slightly rounded"
 msgstr ""
 
-#: inc/appearance-schema.php:642
+#: inc/appearance-schema.php:672
 msgid "Pill-shaped"
 msgstr ""
 
-#: inc/appearance-schema.php:643
+#: inc/appearance-schema.php:673
 msgid "Button height"
 msgstr ""
 
-#: inc/appearance-schema.php:643
+#: inc/appearance-schema.php:673
 msgid "Buttons lower than 32px are hard to tap."
 msgstr ""
 
-#: inc/appearance-schema.php:644
+#: inc/appearance-schema.php:674
 msgid "Button padding (left & right)"
 msgstr ""
 
-#: inc/appearance-schema.php:645
+#: inc/appearance-schema.php:675
 msgid "Button border width"
 msgstr ""
 
-#: inc/appearance-schema.php:646
+#: inc/appearance-schema.php:676
 msgid "Button border colour"
 msgstr ""
 
-#: inc/appearance-schema.php:647
+#: inc/appearance-schema.php:677
 msgid "Button font size"
 msgstr ""
 
-#: inc/appearance-schema.php:648
+#: inc/appearance-schema.php:678
 msgid "Button font weight"
 msgstr ""
 
-#: inc/appearance-schema.php:649
+#: inc/appearance-schema.php:679
 msgid "Button background"
 msgstr ""
 
-#: inc/appearance-schema.php:650 inc/appearance-schema.php:925
+#: inc/appearance-schema.php:680 inc/appearance-schema.php:955
 #: inc/settings-schema.php:328
 msgid "Button text"
 msgstr "बटन का पाठ"
 
-#: inc/appearance-schema.php:651
+#: inc/appearance-schema.php:681
 msgid "Button hover background"
 msgstr ""
 
-#: inc/appearance-schema.php:652
+#: inc/appearance-schema.php:682
 msgid "Button hover text"
 msgstr ""
 
-#: inc/appearance-schema.php:653
+#: inc/appearance-schema.php:683
 msgid "Transition duration"
 msgstr ""
 
-#: inc/appearance-schema.php:654
+#: inc/appearance-schema.php:684
 msgid "Button icon size"
 msgstr ""
 
-#: inc/appearance-schema.php:655
+#: inc/appearance-schema.php:685
 msgid "Button icon position"
 msgstr ""
 
-#: inc/appearance-schema.php:655
+#: inc/appearance-schema.php:685
 msgid "Before the text"
 msgstr ""
 
-#: inc/appearance-schema.php:655
+#: inc/appearance-schema.php:685
 msgid "Theme default: after the text."
 msgstr ""
 
-#: inc/appearance-schema.php:656
+#: inc/appearance-schema.php:686
 msgid "Links in article text"
 msgstr ""
 
-#: inc/appearance-schema.php:656
+#: inc/appearance-schema.php:686
 msgid "Underline on hover only"
 msgstr ""
 
-#: inc/appearance-schema.php:656
+#: inc/appearance-schema.php:686
 msgid "Never underlined"
 msgstr ""
 
-#: inc/appearance-schema.php:656
+#: inc/appearance-schema.php:686
 msgid "Theme default: always underlined (recommended for accessibility)."
 msgstr ""
 
-#: inc/appearance-schema.php:656
+#: inc/appearance-schema.php:686
 msgid "Links without underline are hard to spot for colour-blind visitors."
 msgstr ""
 
-#: inc/appearance-schema.php:661
+#: inc/appearance-schema.php:691
 msgid "Footer layout"
 msgstr ""
 
-#: inc/appearance-schema.php:661
+#: inc/appearance-schema.php:691
 msgid "Stacked & centred"
 msgstr ""
 
-#: inc/appearance-schema.php:661
+#: inc/appearance-schema.php:691
 msgid "Spacious row"
 msgstr ""
 
-#: inc/appearance-schema.php:661
+#: inc/appearance-schema.php:691
 msgid "Theme default: compact navy row."
 msgstr ""
 
-#: inc/appearance-schema.php:662
+#: inc/appearance-schema.php:692
 msgid "Footer padding (top & bottom)"
 msgstr ""
 
-#: inc/appearance-schema.php:663
+#: inc/appearance-schema.php:693
 msgid "Space above the footer"
 msgstr ""
 
-#: inc/appearance-schema.php:664
+#: inc/appearance-schema.php:694
 msgid "Footer logo height"
 msgstr ""
 
-#: inc/appearance-schema.php:665
+#: inc/appearance-schema.php:695
 msgid "Social icon size"
 msgstr ""
 
-#: inc/appearance-schema.php:666
+#: inc/appearance-schema.php:696
 msgid "Columns in the extended footer"
 msgstr ""
 
-#: inc/appearance-schema.php:666
+#: inc/appearance-schema.php:696
 msgid "Theme default: automatic."
 msgstr ""
 
-#: inc/appearance-schema.php:667
+#: inc/appearance-schema.php:697
 msgid "Footer text size"
 msgstr ""
 
-#: inc/appearance-schema.php:670
+#: inc/appearance-schema.php:700
 msgid "Footer headings"
 msgstr ""
 
-#: inc/appearance-schema.php:676
+#: inc/appearance-schema.php:706
 msgid "Mobile header height"
 msgstr ""
 
-#: inc/appearance-schema.php:677
+#: inc/appearance-schema.php:707
 msgid "Mobile logo height"
 msgstr ""
 
-#: inc/appearance-schema.php:678
+#: inc/appearance-schema.php:708
 msgid "Mobile branding title size"
 msgstr ""
 
-#: inc/appearance-schema.php:680
+#: inc/appearance-schema.php:710
 msgid "Category bar height"
 msgstr ""
 
-#: inc/appearance-schema.php:681
+#: inc/appearance-schema.php:711
 msgid "Mobile body text size"
 msgstr ""
 
-#: inc/appearance-schema.php:682
+#: inc/appearance-schema.php:712
 msgid "Mobile card headline size"
 msgstr ""
 
-#: inc/appearance-schema.php:683
+#: inc/appearance-schema.php:713
 msgid "Mobile line height"
 msgstr ""
 
-#: inc/appearance-schema.php:684
+#: inc/appearance-schema.php:714
 msgid "Mobile space between sections"
 msgstr ""
 
-#: inc/appearance-schema.php:685
+#: inc/appearance-schema.php:715
 msgid "Mobile card padding"
 msgstr ""
 
-#: inc/appearance-schema.php:686
+#: inc/appearance-schema.php:716
 msgid "Mobile thumbnail width"
 msgstr ""
 
-#: inc/appearance-schema.php:687
+#: inc/appearance-schema.php:717
 msgid "Mobile list thumbnail ratio"
 msgstr ""
 
-#: inc/appearance-schema.php:687
+#: inc/appearance-schema.php:717
 msgid "Theme default: 5 : 2 rows."
 msgstr ""
 
-#: inc/appearance-schema.php:688
+#: inc/appearance-schema.php:718
 msgid "Mobile side margin"
 msgstr ""
 
-#: inc/appearance-schema.php:689
+#: inc/appearance-schema.php:719
 msgid "Mobile footer padding"
 msgstr ""
 
-#: inc/appearance-schema.php:690
+#: inc/appearance-schema.php:720
 msgid "Bottom navigation height"
 msgstr ""
 
-#: inc/appearance-schema.php:690
+#: inc/appearance-schema.php:720
 msgid "A bottom bar lower than 52px leaves little room for labels."
 msgstr ""
 
-#: inc/appearance-schema.php:691
+#: inc/appearance-schema.php:721
 msgid "Bottom navigation icon size"
 msgstr ""
 
-#: inc/appearance-schema.php:692
+#: inc/appearance-schema.php:722
 msgid "Bottom navigation label size"
 msgstr ""
 
-#: inc/appearance-schema.php:692
+#: inc/appearance-schema.php:722
 msgid "Labels below 11px are hard to read."
 msgstr ""
 
-#: inc/appearance-schema.php:693
+#: inc/appearance-schema.php:723
 msgid "Breaking-news ticker on phones"
 msgstr ""
 
-#: inc/appearance-schema.php:694
+#: inc/appearance-schema.php:724
 msgid "Category shortcut tiles on phones"
 msgstr ""
 
-#: inc/appearance-schema.php:695
+#: inc/appearance-schema.php:725
 msgid "Category bar on phones"
 msgstr ""
 
-#: inc/appearance-schema.php:695
+#: inc/appearance-schema.php:725
 msgid "The menu button still opens the full menu."
 msgstr ""
 
-#: inc/appearance-schema.php:696
+#: inc/appearance-schema.php:726
 msgid "Photo gallery on phones"
 msgstr ""
 
-#: inc/appearance-schema.php:697
+#: inc/appearance-schema.php:727
 msgid "Campaign banner on phones"
 msgstr ""
 
-#: inc/appearance-schema.php:702
+#: inc/appearance-schema.php:732
 msgid "Website background colour"
 msgstr ""
 
-#: inc/appearance-schema.php:703
+#: inc/appearance-schema.php:733
 msgid "Background image"
 msgstr ""
 
-#: inc/appearance-schema.php:703
+#: inc/appearance-schema.php:733
 msgid ""
 "Optional. An image from this site’s Media Library. Content areas stay white "
 "unless you change their colour."
 msgstr ""
 
-#: inc/appearance-schema.php:704
+#: inc/appearance-schema.php:734
 msgid "Background position"
 msgstr ""
 
-#: inc/appearance-schema.php:704
+#: inc/appearance-schema.php:734
 msgid "Top"
 msgstr ""
 
-#: inc/appearance-schema.php:705
+#: inc/appearance-schema.php:735
 msgid "Background repeat"
 msgstr ""
 
-#: inc/appearance-schema.php:705
+#: inc/appearance-schema.php:735
 msgid "No repeat"
 msgstr ""
 
-#: inc/appearance-schema.php:705
+#: inc/appearance-schema.php:735
 msgid "Tile"
 msgstr ""
 
-#: inc/appearance-schema.php:705
+#: inc/appearance-schema.php:735
 msgid "Repeat across"
 msgstr ""
 
-#: inc/appearance-schema.php:706
+#: inc/appearance-schema.php:736
 msgid "Background size"
 msgstr ""
 
-#: inc/appearance-schema.php:706
+#: inc/appearance-schema.php:736
 msgid "Cover the page"
 msgstr ""
 
-#: inc/appearance-schema.php:706
+#: inc/appearance-schema.php:736
 msgid "Fit"
 msgstr ""
 
-#: inc/appearance-schema.php:706
+#: inc/appearance-schema.php:736
 msgid "Original size"
 msgstr ""
 
-#: inc/appearance-schema.php:707
+#: inc/appearance-schema.php:737
 msgid "Subtle gradient"
 msgstr ""
 
-#: inc/appearance-schema.php:707
+#: inc/appearance-schema.php:737
 msgid "Warm (peach) from the top"
 msgstr ""
 
-#: inc/appearance-schema.php:707
+#: inc/appearance-schema.php:737
 msgid "Cool (grey-blue) from the top"
 msgstr ""
 
-#: inc/appearance-schema.php:707
+#: inc/appearance-schema.php:737
 msgid "Ignored when a background image is set."
 msgstr ""
 
-#: inc/appearance-schema.php:708
+#: inc/appearance-schema.php:738
 msgid "Content area background (with a page background)"
 msgstr ""
 
-#: inc/appearance-schema.php:709
+#: inc/appearance-schema.php:739
 msgid "“Light grey band” sections"
 msgstr ""
 
-#: inc/appearance-schema.php:710
+#: inc/appearance-schema.php:740
 msgid "“Navy band” sections"
 msgstr ""
 
-#: inc/appearance-schema.php:711
+#: inc/appearance-schema.php:741
 msgid "Pattern on band sections"
 msgstr ""
 
-#: inc/appearance-schema.php:711
+#: inc/appearance-schema.php:741
 msgid "Fine dots"
 msgstr ""
 
-#: inc/appearance-schema.php:711
+#: inc/appearance-schema.php:741
 msgid "Diagonal lines"
 msgstr ""
 
-#: inc/appearance-schema.php:712
+#: inc/appearance-schema.php:742
 msgid "Decorative border"
 msgstr ""
 
-#: inc/appearance-schema.php:712
+#: inc/appearance-schema.php:742
 msgid "Accent bar at the top of the page"
 msgstr ""
 
-#: inc/appearance-schema.php:712
+#: inc/appearance-schema.php:742
 msgid "Saffron–white–green bar at the top"
 msgstr ""
 
-#: inc/appearance-schema.php:713
+#: inc/appearance-schema.php:743
 msgid "Divider style (section rules & column dividers)"
 msgstr ""
 
-#: inc/appearance-schema.php:713
+#: inc/appearance-schema.php:743
 msgid "Dashed"
 msgstr ""
 
-#: inc/appearance-schema.php:713
+#: inc/appearance-schema.php:743
 msgid "Dotted"
 msgstr ""
 
-#: inc/appearance-schema.php:717
+#: inc/appearance-schema.php:747
 msgid "Article text width (without sidebar)"
 msgstr ""
 
-#: inc/appearance-schema.php:718
+#: inc/appearance-schema.php:748
 msgid "Side padding of the page"
 msgstr ""
 
-#: inc/appearance-schema.php:718
+#: inc/appearance-schema.php:748
 msgid "Less than 6px lets text touch the screen edge on phones."
 msgstr ""
 
-#: inc/appearance-schema.php:719
+#: inc/appearance-schema.php:749
 msgid "Section gap (homepage rows)"
 msgstr ""
 
-#: inc/appearance-schema.php:720
+#: inc/appearance-schema.php:750
 msgid "Column gap (homepage)"
 msgstr ""
 
-#: inc/appearance-schema.php:721
+#: inc/appearance-schema.php:751
 msgid "Row gap inside card grids"
 msgstr ""
 
-#: inc/appearance-schema.php:722
+#: inc/appearance-schema.php:752
 msgid "Section padding (full-width bands)"
 msgstr ""
 
-#: inc/appearance-schema.php:723
+#: inc/appearance-schema.php:753
 msgid "Header spacing"
 msgstr ""
 
-#: inc/appearance-schema.php:724
+#: inc/appearance-schema.php:754
 msgid "Footer spacing"
 msgstr ""
 
-#: inc/appearance-schema.php:725
+#: inc/appearance-schema.php:755
 msgid "Card spacing"
 msgstr ""
 
-#: inc/appearance-schema.php:726
+#: inc/appearance-schema.php:756
 msgid "Space above & below page content"
 msgstr ""
 
-#: inc/appearance-schema.php:826 inc/settings-schema.php:421
+#: inc/appearance-schema.php:856 inc/settings-schema.php:421
 msgid "Navy (primary)"
 msgstr "नेवी (प्राथमिक)"
 
-#: inc/appearance-schema.php:827 inc/settings-schema.php:422
+#: inc/appearance-schema.php:857 inc/settings-schema.php:422
 msgid "Saffron (accent)"
 msgstr "केसरिया (एक्सेंट)"
 
-#: inc/appearance-schema.php:828
+#: inc/appearance-schema.php:858
 msgid "Deep red (titles, breaking)"
 msgstr ""
 
-#: inc/appearance-schema.php:829 inc/settings-schema.php:424
+#: inc/appearance-schema.php:859 inc/settings-schema.php:424
 msgid "Light background"
 msgstr "हल्की पृष्ठभूमि"
 
-#: inc/appearance-schema.php:830 inc/settings-schema.php:425
+#: inc/appearance-schema.php:860 inc/settings-schema.php:425
 msgid "Primary text"
 msgstr "प्राथमिक पाठ"
 
-#: inc/appearance-schema.php:831 inc/settings-schema.php:426
+#: inc/appearance-schema.php:861 inc/settings-schema.php:426
 msgid "Secondary text"
 msgstr "द्वितीयक पाठ"
 
-#: inc/appearance-schema.php:832
+#: inc/appearance-schema.php:862
 msgid "Website maximum content width (px)"
 msgstr ""
 
-#: inc/appearance-schema.php:833
+#: inc/appearance-schema.php:863
 msgid "Show the top information bar"
 msgstr ""
 
-#: inc/appearance-schema.php:834
+#: inc/appearance-schema.php:864
 msgid "Show the search button"
 msgstr ""
 
-#: inc/appearance-schema.php:835
+#: inc/appearance-schema.php:865
 msgid "Show the heritage skyline decoration"
 msgstr ""
 
-#: inc/appearance-schema.php:836
+#: inc/appearance-schema.php:866
 msgid "Show the breaking-news ticker"
 msgstr ""
 
-#: inc/appearance-schema.php:837
+#: inc/appearance-schema.php:867
 msgid "Seconds per headline (scrolling speed)"
 msgstr ""
 
-#: inc/appearance-schema.php:838
+#: inc/appearance-schema.php:868
 msgid "Show previous / next arrows"
 msgstr ""
 
-#: inc/appearance-schema.php:840
+#: inc/appearance-schema.php:870
 msgid "Video section title"
 msgstr ""
 
-#: inc/appearance-schema.php:841
+#: inc/appearance-schema.php:871
 msgid "Number of videos (full-width layout)"
 msgstr ""
 
-#: inc/appearance-schema.php:842
+#: inc/appearance-schema.php:872
 msgid "Vishesh section title"
 msgstr ""
 
-#: inc/appearance-schema.php:843
+#: inc/appearance-schema.php:873
 msgid "Number of posts (full-width layout)"
 msgstr ""
 
-#: inc/appearance-schema.php:844
+#: inc/appearance-schema.php:874
 msgid "Show the newsletter form"
 msgstr ""
 
-#: inc/appearance-schema.php:845
+#: inc/appearance-schema.php:875
 msgid "Show the RSS icon"
 msgstr ""
 
-#: inc/appearance-schema.php:846 inc/settings-schema.php:351
+#: inc/appearance-schema.php:876 inc/settings-schema.php:351
 msgid "Show “Powered by Advercio”"
 msgstr "“Powered by Advercio” दिखाएँ"
 
-#: inc/appearance-schema.php:847
+#: inc/appearance-schema.php:877
 msgid "Show the bottom navigation on phones"
 msgstr ""
 
-#: inc/appearance-schema.php:862
+#: inc/appearance-schema.php:892
 msgid "Original VSK Awadh"
 msgstr ""
 
-#: inc/appearance-schema.php:870 inc/appearance-schema.php:888
+#: inc/appearance-schema.php:900 inc/appearance-schema.php:918
 #: inc/settings-schema.php:253
 msgid "Original"
 msgstr ""
 
-#: inc/appearance-schema.php:871
+#: inc/appearance-schema.php:901
 msgid "Standard"
 msgstr ""
 
-#: inc/appearance-schema.php:873
+#: inc/appearance-schema.php:903
 msgid "Centred"
 msgstr ""
 
-#: inc/appearance-schema.php:877
+#: inc/appearance-schema.php:907
 msgid "News cards"
 msgstr ""
 
-#: inc/appearance-schema.php:879
+#: inc/appearance-schema.php:909
 msgid "Original editorial"
 msgstr ""
 
-#: inc/appearance-schema.php:889
+#: inc/appearance-schema.php:919
 msgid "Underlined"
 msgstr ""
 
-#: inc/appearance-schema.php:899
+#: inc/appearance-schema.php:929
 msgid "Pill"
 msgstr ""
 
-#: inc/appearance-schema.php:914
+#: inc/appearance-schema.php:944
 msgid "Menu text on the menu bar"
 msgstr ""
 
-#: inc/appearance-schema.php:916
+#: inc/appearance-schema.php:946
 msgid "Branding title on the header"
 msgstr ""
 
-#: inc/appearance-schema.php:918 inc/settings-schema.php:118
+#: inc/appearance-schema.php:948 inc/settings-schema.php:118
 msgid "Ticker label"
 msgstr "टिकर लेबल"
 
-#: inc/appearance-schema.php:920
+#: inc/appearance-schema.php:950
 msgid "Section titles on the page background"
 msgstr ""
 
-#: inc/appearance-schema.php:921
+#: inc/appearance-schema.php:951
 msgid "Headlines on the page background"
 msgstr ""
 
-#: inc/appearance-schema.php:922
+#: inc/appearance-schema.php:952
 msgid "Dates and metadata"
 msgstr ""
 
-#: inc/appearance-schema.php:923
+#: inc/appearance-schema.php:953
 msgid "Links in articles"
 msgstr ""
 
-#: inc/appearance-schema.php:924
+#: inc/appearance-schema.php:954
 msgid "Shortcut tile labels"
 msgstr ""
 
-#: inc/appearance-schema.php:926
+#: inc/appearance-schema.php:956
 msgid "Button text on hover"
 msgstr ""
 
-#: inc/appearance-schema.php:930
+#: inc/appearance-schema.php:960
 msgid "Bottom navigation labels"
 msgstr ""
 
-#: inc/appearance-schema.php:931
+#: inc/appearance-schema.php:961
 msgid "Body text on the page background"
 msgstr ""
 
-#: inc/appearance-schema.php:932
+#: inc/appearance-schema.php:962
 msgid "Widget headings"
 msgstr ""
 
-#: inc/appearance-schema.php:933
+#: inc/appearance-schema.php:963
 msgid "Widget text"
 msgstr ""
 
-#: inc/appearance-schema.php:934
+#: inc/appearance-schema.php:964
 msgid "Widget links"
 msgstr ""
 

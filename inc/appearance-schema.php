@@ -457,6 +457,12 @@ function advercio_np_ap_schema() {
 			'left'  => __( 'Slide from the right', 'advercio-news-portal-theme' ),
 			'right' => __( 'Slide from the left', 'advercio-news-portal-theme' ),
 			'fade'  => __( 'Fade', 'advercio-news-portal-theme' ),
+			'zoom'    => __( 'Zoom in', 'advercio-news-portal-theme' ),
+			'flip'    => __( 'Flip', 'advercio-news-portal-theme' ),
+			'blur'    => __( 'Blur into focus', 'advercio-news-portal-theme' ),
+			'bounce'  => __( 'Drop in with a bounce', 'advercio-news-portal-theme' ),
+			'wipe'    => __( 'Reveal from the left', 'advercio-news-portal-theme' ),
+			'marquee' => __( 'Continuous scroll (all headlines move right to left)', 'advercio-news-portal-theme' ),
 			'none'  => __( 'No animation (switch instantly)', 'advercio-news-portal-theme' ),
 		),
 		array(
@@ -464,9 +470,33 @@ function advercio_np_ap_schema() {
 			'left'  => array( '.anp-ticker__item' => 'transform:translateX(100%)', '.anp-ticker__item.is-leaving' => 'transform:translateX(-100%)' ),
 			'right' => array( '.anp-ticker__item' => 'transform:translateX(-100%)', '.anp-ticker__item.is-leaving' => 'transform:translateX(100%)' ),
 			'fade'  => array( '.anp-ticker__item, .anp-ticker__item.is-leaving' => 'transform:none' ),
+			// v1.2.4 animations.
+			'zoom'    => array( '.anp-ticker__item' => 'transform:scale(.8)', '.anp-ticker__item.is-leaving' => 'transform:scale(1.15)' ),
+			'flip'    => array( '.anp-ticker__list' => 'perspective:600px', '.anp-ticker__item' => 'transform:rotateX(-90deg);transform-origin:50% 50%;backface-visibility:hidden', '.anp-ticker__item.is-leaving' => 'transform:rotateX(90deg)' ),
+			'blur'    => array( '.anp-ticker__item' => 'transform:none;filter:blur(8px);transition-property:opacity,filter', '.anp-ticker__item.is-active' => 'filter:none', '.anp-ticker__item.is-leaving' => 'transform:none;filter:blur(8px)' ),
+			'bounce'  => array( '.anp-ticker__item' => 'transform:translateY(-100%)', '.anp-ticker__item.is-active' => 'transition-timing-function:cubic-bezier(.34,1.7,.6,1)', '.anp-ticker__item.is-leaving' => 'transform:translateY(100%)' ),
+			'wipe'    => array( '.anp-ticker__item' => 'transform:none;clip-path:inset(0 100% 0 0);transition-property:opacity,clip-path;transition-timing-function:ease-out', '.anp-ticker__item.is-active' => 'clip-path:inset(0 0 0 0)', '.anp-ticker__item.is-leaving' => 'transform:none;clip-path:inset(0 0 0 0)' ),
+			'marquee' => array( '.anp-ticker' => '--anp-ticker-mode:marquee' ),
 			'none'  => array( '.anp-ticker__item, .anp-ticker__item.is-leaving' => 'transform:none;transition:none' ),
 		),
-		array( 'description' => __( 'Theme default: slide upwards. Visitors who prefer reduced motion always get an instant switch.', 'advercio-news-portal-theme' ) )
+		array(
+			'markup'      => true,
+			'description' => __( 'Theme default: slide upwards. Continuous scroll moves all headlines in one line and pauses on hover; the previous/next buttons are hidden then. Visitors who prefer reduced motion always get an instant switch, one headline at a time.', 'advercio-news-portal-theme' ),
+		)
+	);
+	$s['ticker_scroll_speed'] = array( 'section' => 'ticker_motion', 'label' => __( 'Continuous scroll speed', 'advercio-news-portal-theme' ), 'type' => 'size', 'unit' => 'px', 'min' => 20, 'max' => 200, 'step' => 5, 'rules' => array( array( '.anp-ticker', '--anp-ticker-speed' ) ), 'original' => '70', 'markup' => true, 'description' => __( 'Pixels per second, for “Continuous scroll”.', 'advercio-news-portal-theme' ) );
+	$s['ticker_label_fx'] = $select(
+		'ticker_motion',
+		__( 'Label effect', 'advercio-news-portal-theme' ),
+		array(
+			'dot'   => __( 'Blinking “live” dot', 'advercio-news-portal-theme' ),
+			'pulse' => __( 'Gentle pulse', 'advercio-news-portal-theme' ),
+		),
+		array(
+			'dot'   => array( '.anp-ticker__label::before' => 'display:inline-block' ),
+			'pulse' => array( '.anp-ticker__label' => 'animation:anp-ticker-pulse 2s ease-in-out infinite' ),
+		),
+		array( 'description' => __( 'Theme default: no effect. Stops for visitors who prefer reduced motion.', 'advercio-news-portal-theme' ) )
 	);
 	$s['ticker_speed'] = array( 'section' => 'ticker_motion', 'label' => __( 'Animation duration', 'advercio-news-portal-theme' ), 'type' => 'size', 'unit' => 'ms', 'min' => 100, 'max' => 2000, 'step' => 50, 'rules' => array( array( '.anp-ticker__item', 'transition-duration' ) ), 'original' => '450' );
 

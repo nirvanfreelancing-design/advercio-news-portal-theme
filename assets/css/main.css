@@ -265,6 +265,23 @@ body.anp-drawer-open { overflow: hidden; }
 .anp-ticker__item.is-leaving { opacity: 0; transform: translateY(-100%); }
 .anp-ticker__item a { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 17px; font-weight: 700; color: var(--anp-text); }
 .anp-ticker__item a:hover { color: var(--anp-red); }
+
+/* v1.2.4 ticker effects (Customizer → Breaking ticker → Motion & controls). */
+.anp-ticker__label::before { content: ""; display: none; flex: none; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: currentColor; animation: anp-ticker-blink 1.2s ease-in-out infinite; }
+@keyframes anp-ticker-blink { 50% { opacity: .2; transform: scale(.7); } }
+@keyframes anp-ticker-pulse { 50% { filter: brightness(1.25); } }
+
+/* Continuous scroll: home.js adds --marquee when the mode is chosen (never with reduced motion)
+   and appends a hidden copy of the headlines, so moving the list by half its width loops seamlessly. */
+.anp-ticker--marquee .anp-ticker__list { display: flex; width: max-content; height: 100%; animation: anp-ticker-marquee var(--anp-marquee-duration, 40s) linear infinite; }
+.anp-ticker--marquee .anp-ticker__item { position: relative; inset: auto; flex: none; opacity: 1; transform: none; filter: none; clip-path: none; transition: none; min-height: var(--anp-ticker-h); padding-right: 40px; }
+.anp-ticker--marquee .anp-ticker__item::after { content: ""; width: 7px; height: 7px; margin-left: 40px; border-radius: 50%; background: var(--anp-saffron); flex: none; }
+.anp-ticker--marquee .anp-ticker__item a { overflow: visible; }
+.anp-ticker--marquee:hover .anp-ticker__list, .anp-ticker--marquee.is-paused .anp-ticker__list { animation-play-state: paused; }
+/* Keyboard focus pauses too (a mouse click on the pause button must not keep it paused). Separate rule: older browsers without :has() skip only this one. */
+.anp-ticker--marquee:has(:focus-visible) .anp-ticker__list { animation-play-state: paused; }
+.anp-ticker--marquee [data-anp-ticker-prev], .anp-ticker--marquee [data-anp-ticker-next] { display: none; }
+@keyframes anp-ticker-marquee { to { transform: translateX(-50%); } }
 .anp-ticker__controls { flex: none; display: flex; align-items: center; gap: 0; padding: 0 10px 0 12px; }
 .anp-ticker__btn { width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; border: 0; background: transparent; border-radius: 50%; color: var(--anp-text); }
 .anp-ticker__btn .anp-icon { stroke-width: 2.4; }

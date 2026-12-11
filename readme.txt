@@ -3,7 +3,7 @@ Contributors: advercio
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.3
+Stable tag: 1.2.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,6 +20,11 @@ Noto Sans Devanagari, (C) 2022 The Noto Project Authors, SIL Open Font License 1
 Icons: original to this theme, GPLv2 or later.
 
 == Changelog ==
+= 1.2.4 =
+* Breaking-news ticker: six new animations in Customizer → Breaking News → Motion & controls: zoom in, flip, blur into focus, drop in with a bounce, reveal from the left, and continuous scroll (all headlines move in one line; pauses on hover, keyboard focus or the pause button; adjustable speed).
+* New ticker label effect: blinking "live" dot or gentle pulse.
+* Reduced-motion visitors keep an instant switch and no moving effects.
+
 = 1.2.3 =
 * The page stays white when a visitor's browser or phone uses dark mode: the theme now declares itself light-only (color-scheme "only light"), so automatic dark modes for websites no longer invert it. Form fields stay light too.
 * The page background is set on both html and body (--anp-page-bg, white); the Customizer page-background colours set it.

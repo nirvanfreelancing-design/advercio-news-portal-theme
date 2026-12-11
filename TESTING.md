@@ -132,6 +132,11 @@ wp eval-file tests/seed/seed-sidebar.php off
 ANP_BASE_URL=http://localhost:8890 wp eval-file tests/integration/background.php
 ANP_BASE_URL=http://localhost:8890 node --test tests/e2e/background.test.js
 
+# Breaking-ticker animations (v1.2.4). ANP_WP is the WP-CLI command for the staging site;
+# the browser test switches animations through tests/seed/seed-ticker.php and restores them.
+ANP_BASE_URL=http://localhost:8890 wp eval-file tests/integration/ticker.php
+ANP_WP="wp --path=/path/to/site" ANP_BASE_URL=http://localhost:8890 node --test tests/e2e/ticker.test.js
+
 # Homepage Video & Vishesh row (v1.2.1). Needs the social fixtures.
 wp eval-file tests/seed/seed-social.php
 ANP_BASE_URL=http://localhost:8890 wp eval-file tests/integration/homepage-pair.php   # sets and restores its own layout
@@ -147,6 +152,23 @@ bin/package.sh
 ```
 
 Admin tests use `admin` / `admin` (override with `ANP_ADMIN_USER` / `ANP_ADMIN_PASS`). **Never run the seeder or tests against production** — they create and delete content.
+
+## Results — 2026-12-11 (1.2.4: breaking-ticker animations)
+
+Run on staging (Apache, MariaDB, WordPress, headless Chromium).
+
+| Suite | Result |
+|---|---|
+| `tests/integration/ticker.php` (new) | 30/30 |
+| `tests/e2e/ticker.test.js` (new) | 15/15, three runs in a row |
+| Integration: run / appearance / sidebar / social / background / article / homepage-pair | 94/94, 94/94, 47/47, 118/118, 13/13, 10/10, 30/30 |
+| Browser: browser / visual / devices / admin / appearance / background | 33/33, 2/2, 7/7, 6/6, 11/11, 2/2 |
+| Browser: social / media / homepage-pair / article / sidebar (full fixture) | 5/5, 23/23, 10/10, 11/11, 9/9 |
+| PHPCS, JS lint | clean |
+
+The ticker test clicks "next" and reads the incoming headline two frames in: from below (default), from above, from either side, half-faded, scaled below 1 (zoom), a 3D matrix (flip), blurred, moving down from above (bounce) or clipped from the right (reveal). After 1.2 s it must be fully visible with no transform, filter or clip left, and the previous headline hidden. Continuous scroll, at 1440 and 390px: one hidden copy per headline (not focusable), duration matching the speed, moves right to left, stays still (within 3px) while hovered, paused by the button or with a headline keyboard-focused, and moves again after resume; no horizontal page scroll. Reduced motion: zoom, reveal and continuous scroll all switch instantly.
+
+Found and fixed while testing: after clicking pause and then resume, the continuous scroll stayed paused because the button kept focus (`:focus-within`). Keyboard focus now pauses it through `:has(:focus-visible)` instead. The sidebar browser test needs the full fixture (`seed-sidebar.php full`, as its header says); with the reported fixture 4 of its 9 tests fail as before.
 
 ## Results — 2026-12-11 (1.2.3: white page in browser dark mode)
 
