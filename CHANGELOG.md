@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.2.4 — 2026-12-11 (more breaking-ticker animations)
+
+More ways to animate the breaking-news ticker ("ताज़ा ख़बर"). Nothing changes until a new option is chosen; everything else is identical to 1.2.3.
+
+### Added
+- **Customizer → Advercio → Breaking News → Motion & controls → Animation**, six new choices (the five earlier ones stay):
+  - **Zoom in**, **Flip**, **Blur into focus**, **Drop in with a bounce**, **Reveal from the left**: how the next headline replaces the current one.
+  - **Continuous scroll:** all headlines move right to left in one line, separated by saffron dots, and loop without a gap. It pauses while the pointer is over it, while a headline has keyboard focus, and with the pause button; the previous/next buttons are hidden in this mode. New **Continuous scroll speed** setting (20–200 pixels per second, default 70).
+- **Label effect** (same panel): a blinking "live" dot or a gentle pulse on the ticker label.
+- Visitors whose device asks for reduced motion still get an instant switch, one headline at a time, and no moving or blinking effects.
+
+### Fixed
+- The leaving headline kept its leaving state for a fixed 0.5 s; it now lasts the whole animation, so slower animation durations (up to 2 s) finish cleanly.
+
+### Tests
+- New `tests/integration/ticker.php` (30 checks), `tests/e2e/ticker.test.js` (15 tests: every animation sampled mid-transition and when settled, continuous scroll at desktop and phone width, pause by hover / button / keyboard focus, label effects, reduced motion) and the staging helper `tests/seed/seed-ticker.php`.
+
 ## 1.2.3 — 2026-12-11 (white page in browser dark mode)
 
 The page background stays white for visitors whose browser or phone is set to dark mode. Layout, colours and Customizer settings are otherwise unchanged from 1.2.2.

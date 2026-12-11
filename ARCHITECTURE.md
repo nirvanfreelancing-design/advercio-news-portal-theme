@@ -187,6 +187,13 @@ Snapshots (export, backup, preset) contain generator, type, version, created, ap
 - `--anp-page-bg` (default `#FFFFFF`) is the page canvas, painted by `html` and `body`. The Customizer settings `bg_color`, `color_desktop_page_bg` and `color_mobile_page_bg` write this variable on `:root`. `.anp-main` stays transparent, so a Customizer background image or gradient on `body` still shows through; `bg_content` colours it when wanted.
 - Intentional tints stay as they are: navy menu bar and footer, saffron accents, peach shortcut tiles, the ticker's light grey, card image placeholders, and the optional "light grey band" homepage section background.
 
+## Breaking-ticker animations (v1.2.4)
+
+- **Switching animations** (`ticker_direction`): each choice is CSS only. `home.js` toggles `is-active` on the incoming headline and `is-leaving` on the outgoing one; the choice sets the start state on `.anp-ticker__item` and the exit state on `.is-leaving` (transforms, `filter`, `clip-path`), and `.is-active` is the settled state. `is-leaving` is removed after the element's own `transition-duration`.
+- **Continuous scroll** (`marquee`): the choice only sets `--anp-ticker-mode: marquee` on `.anp-ticker`. On load, `home.js` reads it (never with reduced motion), shows every headline, appends a copy of the list with `aria-hidden="true"` and `tabindex="-1"`, adds `.anp-ticker--marquee`, and sets `--anp-marquee-duration` from half the list width and `--anp-ticker-speed` (px per second). A keyframe moves the list by −50%, so the loop has no gap. Paused by `:hover`, `:has(:focus-visible)` and `.is-paused` (pause button). Because the mode is read on load, the setting reloads the Customizer preview.
+- **Label effect** (`ticker_label_fx`): `dot` shows `.anp-ticker__label::before` (defined in `main.css`, hidden by default); `pulse` animates the label's brightness.
+- The global reduced-motion rule stops all of these.
+
 ## Media display modes
 
 | Mode | Where | Rule |

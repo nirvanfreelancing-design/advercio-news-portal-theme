@@ -1,10 +1,14 @@
 # Development Status
 
-_Last updated: 2026-12-11 — session 8 (1.2.3: white page in browser dark mode)_
+_Last updated: 2026-12-11 — session 8 (1.2.4: breaking-ticker animations)_
 
 ## Current phase
 
-**1.2.3 release candidate: consistent white page, also in browser dark mode.** 1.2.0, 1.2.1 and 1.2.2 are tagged and published.
+**1.2.4 release candidate: more breaking-ticker animations.** 1.2.0 to 1.2.3 are tagged and published.
+
+- **Ticker animations (1.2.4):** Customizer → Breaking News → Motion & controls → Animation gains zoom in, flip, blur into focus, drop in with a bounce, reveal from the left, and continuous scroll (with a speed setting); a new Label effect adds a blinking "live" dot or a pulse. The theme default (slide up) is unchanged until a choice is made.
+  - **Files changed:** `inc/appearance-schema.php` (choices, CSS, speed and label-effect settings), `assets/css/main.css` (label dot, keyframes, continuous-scroll layout), `assets/js/home.js` (continuous-scroll set-up; leaving state now lasts the whole transition), new `tests/integration/ticker.php`, `tests/e2e/ticker.test.js`, `tests/seed/seed-ticker.php`, version 1.2.4 (`style.css`, `functions.php`, `package.json`, `readme.txt`), `CHANGELOG.md`, `README.md`, `ARCHITECTURE.md`, `TESTING.md`, POT, this file.
+  - **Verified on staging (headless Chromium):** each animation sampled mid-transition and settled; continuous scroll at 1440 and 390px (moves, loops, pauses on hover, pause button and keyboard focus, resumes, copies hidden from keyboards and screen readers, no page overflow); label effects; reduced motion. 30/30 and 15/15 (three runs); all earlier suites pass (TESTING.md).
 
 - **White background fix (1.2.3):**
   - **Found:** `body` was already white and no theme CSS or JS reacts to dark mode (no `prefers-color-scheme` rule anywhere; `theme.json` sets no colours). But the theme declared no colour scheme (computed `color-scheme: normal`, no meta tag) and `html` was transparent, so browsers with an automatic dark mode for websites inverted the whole site. Reproduced in Chromium with Auto Dark Theme forced on: the white page became `18,18,18` on home, category, article, search, author and 404 pages, desktop and phone.
@@ -151,6 +155,11 @@ Integration 94/94 · browser 33/33 · admin 6/6 · visual 2/2 · devices 7/7 · 
 
 ## Not yet verified (known limitations)
 
+**1.2.4:**
+
+- Tested only in headless Chromium on staging, not on the live site, real phones, Safari or Firefox. `:has()` (keyboard-focus pause in continuous scroll) needs Safari 15.4, Chrome 105 or Firefox 121; older browsers still pause on hover and with the pause button.
+- Continuous scroll speed is fixed per second, so a long list of headlines takes longer to go round; screen readers read the headlines as a list, not as they scroll.
+
 **1.2.3:**
 
 - Tested only in Chromium (headless). Not tested on real phones, in Samsung Internet, Opera, Firefox or Safari, or on the live site. Firefox and Safari have no automatic dark mode for websites; the others are documented to honour "only light", but this was not checked.
@@ -253,3 +262,5 @@ Fixed during testing:
   - Fixed both, added the Customizer settings, and added `tests/seed/seed-article.php`, `tests/integration/article.php` (10) and `tests/e2e/article.test.js` (11). All suites pass.
 
 **Session 8 (2026-12-11, 1.2.3):** Owner request: force a consistent white background and stop browser dark mode from darkening the site. Found no dark styles in the theme; the cause was the missing colour-scheme declaration, reproduced with Chromium's forced Auto Dark Theme. Added "only light" (meta and CSS), `--anp-page-bg` on `html` and `body`, and pointed the Customizer page-background colours at the variable. A first draft also made `.anp-main` white; it was reverted because it would hide the Customizer background image and gradient. New integration and browser tests; all suites pass.
+
+**Session 8, continued (1.2.4):** Owner asked to drop the light-mode white changes (reverted, never committed), then for more headline animations. Added six ticker animations, continuous-scroll speed and a label effect; fixed the leaving-state timer; found and fixed resume staying paused after a click. New integration, browser and seed scripts; all suites pass.

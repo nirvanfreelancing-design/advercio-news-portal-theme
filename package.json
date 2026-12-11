@@ -1,6 +1,6 @@
 {
   "name": "advercio-news-portal-theme",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "private": true,
   "description": "Advercio News Portal Theme — test tooling only (the theme has no JS build step).",
   "scripts": {
