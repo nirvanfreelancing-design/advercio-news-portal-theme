@@ -187,6 +187,12 @@ Snapshots (export, backup, preset) contain generator, type, version, created, ap
 - `--anp-page-bg` (default `#FFFFFF`) is the page canvas, painted by `html` and `body`. The Customizer settings `bg_color`, `color_desktop_page_bg` and `color_mobile_page_bg` write this variable on `:root`. `.anp-main` stays transparent, so a Customizer background image or gradient on `body` still shows through; `bg_content` colours it when wanted.
 - Intentional tints stay as they are: navy menu bar and footer, saffron accents, peach shortcut tiles, the ticker's light grey, card image placeholders, and the optional "light grey band" homepage section background.
 
+## Headline and bullet colours, Facebook image surround (v1.2.5)
+
+- `color_heading` colours `.anp-card__title` and `.anp-article__title`, and also emits `.anp-card--bullet .anp-card__title { color: var(--anp-bullet-title, var(--anp-text)) }`, so bullet headlines never take the headline colour. `color_bullet_title` sets `--anp-bullet-title` on `:root` and the same rule, so it works with or without a headline colour and regardless of the order the values are saved in. `color_bullet_marker` colours `.anp-card--bullet::before`.
+- `special_backdrop` (`white`, `dark`) hides `.anp-img--backdrop`, the blurred copy behind complete-media Facebook images, and sets the box background (`#FFFFFF` with a 1px inset border, or the existing `#26313D`). The image keeps `object-fit: contain`.
+- `tests/seed/seed-appearance.php key=value …` / `off` sets and restores appearance values for browser tests.
+
 ## Breaking-ticker animations (v1.2.4)
 
 - **Switching animations** (`ticker_direction`): each choice is CSS only. `home.js` toggles `is-active` on the incoming headline and `is-leaving` on the outgoing one; the choice sets the start state on `.anp-ticker__item` and the exit state on `.is-leaving` (transforms, `filter`, `clip-path`), and `.is-active` is the settled state. `is-leaving` is removed after the element's own `transition-duration`.

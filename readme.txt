@@ -3,7 +3,7 @@ Contributors: advercio
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.4
+Stable tag: 1.2.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,6 +20,10 @@ Noto Sans Devanagari, (C) 2022 The Noto Project Authors, SIL Open Font License 1
 Icons: original to this theme, GPLv2 or later.
 
 == Changelog ==
+= 1.2.5 =
+* The Customizer headline colour no longer changes the points listed under a lead story. New colours for those points and for their bullet markers (Colors → Text, links, borders & icons).
+* Vishesh: new "Space around Facebook images" setting: white or plain dark instead of a blurred copy of the image.
+
 = 1.2.4 =
 * Breaking-news ticker: six new animations in Customizer → Breaking News → Motion & controls: zoom in, flip, blur into focus, drop in with a bounce, reveal from the left, and continuous scroll (all headlines move in one line; pauses on hover, keyboard focus or the pause button; adjustable speed).
 * New ticker label effect: blinking "live" dot or gentle pulse.

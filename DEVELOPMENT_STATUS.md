@@ -1,10 +1,15 @@
 # Development Status
 
-_Last updated: 2026-12-11 — session 8 (1.2.4: breaking-ticker animations)_
+_Last updated: 2026-12-12 — session 8 (1.2.5: bullet headline colours, Facebook image surround)_
 
 ## Current phase
 
-**1.2.4 release candidate: more breaking-ticker animations.** 1.2.0 to 1.2.3 are tagged and published.
+**1.2.5 release candidate: bullet headline colours, white space around Facebook images.** 1.2.0 to 1.2.4 are tagged and published.
+
+- **Bullet headline colour (1.2.5):** the owner set a blue Headline colour and the points under each lead story turned blue too, because the setting targeted every `.anp-card__title`. The headline colour now leaves bullet headlines on their own colour (theme text colour by default); new settings colour the points and their markers separately.
+- **Facebook image surround (1.2.5):** in the owner's screenshot, a portrait Facebook graphic in Vishesh sat between blurred grey panels (the theme's blurred copy of the image). New Vishesh setting “Space around Facebook images”: white or plain dark. The default is unchanged until chosen.
+  - **Files changed:** `inc/appearance-schema.php` (headline colour rule, three new settings, contrast pair), new `tests/integration/news-colours.php`, `tests/e2e/news-colours.test.js`, `tests/seed/seed-appearance.php`, version 1.2.5 (`style.css`, `functions.php`, `package.json`, `readme.txt`), `CHANGELOG.md`, `README.md`, `ARCHITECTURE.md`, `TESTING.md`, POT, this file. No template, CSS file or JavaScript change.
+  - **Verified on staging (headless Chromium):** computed colours of headlines, points and markers in each combination at 1440 and 390px; the three Facebook surrounds with a portrait test image. New tests 13/13 and 4/4; all earlier suites pass (TESTING.md).
 
 - **Ticker animations (1.2.4):** Customizer → Breaking News → Motion & controls → Animation gains zoom in, flip, blur into focus, drop in with a bounce, reveal from the left, and continuous scroll (with a speed setting); a new Label effect adds a blinking "live" dot or a pulse. The theme default (slide up) is unchanged until a choice is made.
   - **Files changed:** `inc/appearance-schema.php` (choices, CSS, speed and label-effect settings), `assets/css/main.css` (label dot, keyframes, continuous-scroll layout), `assets/js/home.js` (continuous-scroll set-up; leaving state now lasts the whole transition), new `tests/integration/ticker.php`, `tests/e2e/ticker.test.js`, `tests/seed/seed-ticker.php`, version 1.2.4 (`style.css`, `functions.php`, `package.json`, `readme.txt`), `CHANGELOG.md`, `README.md`, `ARCHITECTURE.md`, `TESTING.md`, POT, this file.
@@ -155,6 +160,11 @@ Integration 94/94 · browser 33/33 · admin 6/6 · visual 2/2 · devices 7/7 · 
 
 ## Not yet verified (known limitations)
 
+**1.2.5:**
+
+- Not checked on the live site. Its saved Headline colour stays as it is; after updating, the points return to the dark text colour, and “News list points” can give them another colour.
+- The white surround applies to every complete-media Facebook image (Vishesh card and the featured Video & Vishesh card), not to the Video player, which keeps its black background.
+
 **1.2.4:**
 
 - Tested only in headless Chromium on staging, not on the live site, real phones, Safari or Firefox. `:has()` (keyboard-focus pause in continuous scroll) needs Safari 15.4, Chrome 105 or Firefox 121; older browsers still pause on hover and with the pause button.
@@ -264,3 +274,5 @@ Fixed during testing:
 **Session 8 (2026-12-11, 1.2.3):** Owner request: force a consistent white background and stop browser dark mode from darkening the site. Found no dark styles in the theme; the cause was the missing colour-scheme declaration, reproduced with Chromium's forced Auto Dark Theme. Added "only light" (meta and CSS), `--anp-page-bg` on `html` and `body`, and pointed the Customizer page-background colours at the variable. A first draft also made `.anp-main` white; it was reverted because it would hide the Customizer background image and gradient. New integration and browser tests; all suites pass.
 
 **Session 8, continued (1.2.4):** Owner asked to drop the light-mode white changes (reverted, never committed), then for more headline animations. Added six ticker animations, continuous-scroll speed and a label effect; fixed the leaving-state timer; found and fixed resume staying paused after a click. New integration, browser and seed scripts; all suites pass.
+
+**Session 8, continued (1.2.5):** Owner screenshot: blue headline colour also turned the bullet points blue; asked for a white backdrop. Read “backdrop” as the blurred panels beside the portrait Facebook image in Vishesh and added a white (or plain dark) option rather than changing the default. Separated the bullet headline colour, added point and marker colours, a seed helper for appearance values, and tests. All suites pass. Staging note: after a container restart, Apache reported “running” with a stale PID and did not listen on 8892; a clean stop/start fixed it.

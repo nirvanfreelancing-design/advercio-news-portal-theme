@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.2.5 — 2026-12-12 (bullet headline colour, white space around Facebook images)
+
+Two owner requests from a screenshot of the live homepage. Everything else is identical to 1.2.4.
+
+### Fixed
+- **Headline colour also coloured the points under a lead story.** Customizer → Colors → Text, links, borders & icons → **Headline colour** applied to every `.anp-card__title`, including the bullet list in category sections. It no longer changes those points: they keep the theme's text colour (#17212B) unless they get their own colour.
+
+### Added
+- **News list points (bullet headlines)** and **Bullet point markers** (same Customizer section): separate colours for the short headlines listed under a lead story and for the small squares in front of them. Both have the theme's original colours until changed; the points colour is included in the contrast warnings.
+- **Customizer → News Sections → Vishesh section → Space around Facebook images:** *White* or *Plain dark* instead of the theme default, a blurred copy of the image. The whole image stays visible either way.
+
+### Tests
+- New `tests/integration/news-colours.php` (13 checks), `tests/e2e/news-colours.test.js` (4 tests: default colours, blue headline colour with dark points at desktop and phone width, separate point and marker colours, the three Facebook surrounds) and the staging helper `tests/seed/seed-appearance.php` (sets and restores any Customizer values from WP-CLI).
+
 ## 1.2.4 — 2026-12-11 (more breaking-ticker animations)
 
 More ways to animate the breaking-news ticker ("ताज़ा ख़बर"). Nothing changes until a new option is chosen; everything else is identical to 1.2.3.
