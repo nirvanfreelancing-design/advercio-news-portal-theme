@@ -132,6 +132,11 @@ wp eval-file tests/seed/seed-sidebar.php off
 ANP_BASE_URL=http://localhost:8890 wp eval-file tests/integration/background.php
 ANP_BASE_URL=http://localhost:8890 node --test tests/e2e/background.test.js
 
+# Bullet headline colours and Facebook image surround (v1.2.5). Needs the social fixtures.
+wp eval-file tests/seed/seed-social.php
+ANP_BASE_URL=http://localhost:8890 wp eval-file tests/integration/news-colours.php
+ANP_WP="wp --path=/path/to/site" ANP_BASE_URL=http://localhost:8890 node --test tests/e2e/news-colours.test.js
+
 # Breaking-ticker animations (v1.2.4). ANP_WP is the WP-CLI command for the staging site;
 # the browser test switches animations through tests/seed/seed-ticker.php and restores them.
 ANP_BASE_URL=http://localhost:8890 wp eval-file tests/integration/ticker.php
@@ -152,6 +157,21 @@ bin/package.sh
 ```
 
 Admin tests use `admin` / `admin` (override with `ANP_ADMIN_USER` / `ANP_ADMIN_PASS`). **Never run the seeder or tests against production** — they create and delete content.
+
+## Results — 2026-12-12 (1.2.5: bullet headline colours, Facebook image surround)
+
+Run on staging (Apache, MariaDB, WordPress, headless Chromium).
+
+| Suite | Result |
+|---|---|
+| `tests/integration/news-colours.php` (new) | 13/13 |
+| `tests/e2e/news-colours.test.js` (new) | 4/4 (the "points stay dark" test fails on the 1.2.4 code) |
+| Integration: run / appearance / sidebar / social / background / ticker / article / homepage-pair | 94/94, 94/94, 47/47, 118/118, 13/13, 30/30, 10/10, 30/30 |
+| Browser: browser / visual / devices / admin / appearance / background / ticker | 33/33, 2/2, 7/7, 6/6, 11/11, 2/2, 15/15 |
+| Browser: social / media / homepage-pair / article / sidebar (full fixture) | 5/5, 23/23, 10/10, 11/11, 9/9 |
+| PHPCS, JS lint | clean |
+
+The browser test reads the computed colours of lead, row and grid headlines, bullet headlines and bullet markers on the homepage: theme default; headline colour #1E4FA3 (headlines blue, points stay #17212B, at 1440 and 390px); points #A51D16 and markers #138808 with and without a headline colour. It also reads the Facebook complete-media box for each surround: blurred copy shown on #26313D (default), white with the copy hidden, plain dark with the copy hidden; the image stays `object-fit: contain`.
 
 ## Results — 2026-12-11 (1.2.4: breaking-ticker animations)
 

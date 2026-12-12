@@ -271,7 +271,10 @@ function advercio_np_ap_schema() {
 	/* ---------------------------------------------------------------- Colors */
 	$s['color_link']         = $color( 'colors_text', __( 'Link colour (article text)', 'advercio-news-portal-theme' ), array( array( '.entry-content a', 'color' ) ), '#ED7015' );
 	$s['color_link_hover']   = $color( 'colors_text', __( 'Link hover colour', 'advercio-news-portal-theme' ), array( array( 'a:hover, .anp-card__title a:hover, .anp-section-head__more:hover, .anp-footer a:hover', 'color' ), array( '.entry-content a:hover', 'color' ) ), '#ED7015' );
-	$s['color_heading']      = $color( 'colors_text', __( 'Headline colour', 'advercio-news-portal-theme' ), array( array( '.anp-card__title, .anp-article__title', 'color' ) ), '#17212B' );
+	// v1.2.5: the headline colour no longer reaches the bullet list (the points under a lead story); it has its own setting.
+	$s['color_heading']      = $color( 'colors_text', __( 'Headline colour', 'advercio-news-portal-theme' ), array( array( '.anp-card__title, .anp-article__title', 'color' ), array( '.anp-card--bullet .anp-card__title', 'color', 'var(--anp-bullet-title, var(--anp-text))' ) ), '#17212B', array( 'description' => __( 'News cards and article titles. The points listed under a lead story keep their own colour (next setting).', 'advercio-news-portal-theme' ) ) );
+	$s['color_bullet_title'] = $color( 'colors_text', __( 'News list points (bullet headlines)', 'advercio-news-portal-theme' ), array( array( ':root', '--anp-bullet-title' ), array( '.anp-card--bullet .anp-card__title', 'color', 'var(--anp-bullet-title)' ) ), '#17212B', array( 'description' => __( 'The short headlines listed under the lead story in category sections. Not changed by the headline colour.', 'advercio-news-portal-theme' ) ) );
+	$s['color_bullet_marker'] = $color( 'colors_text', __( 'Bullet point markers', 'advercio-news-portal-theme' ), array( array( '.anp-card--bullet::before', 'background' ) ), '#ED7015', array( 'description' => __( 'The small squares in front of those points.', 'advercio-news-portal-theme' ) ) );
 	$s['color_meta']         = $color( 'colors_text', __( 'Metadata colour (dates, bylines)', 'advercio-news-portal-theme' ), array( array( '.anp-meta, .anp-byline, .anp-breadcrumbs', 'color' ) ), '#68717D' );
 	$s['color_border']       = $color( 'colors_text', __( 'Border colour', 'advercio-news-portal-theme' ), array( array( ':root', '--anp-border' ) ), '#E3E6EA' );
 	$s['color_divider']      = $color( 'colors_text', __( 'Column divider colour (homepage)', 'advercio-news-portal-theme' ), array( array( '.anp-home-grid > .anp-has-divider::before', 'background' ) ), '#E6E8EB' );
@@ -542,6 +545,19 @@ function advercio_np_ap_schema() {
 	$s['special_ratio']   = $select( 'sections_special', __( 'Facebook image box ratio', 'advercio-news-portal-theme' ), array_diff_key( advercio_np_ap_ratio_choices( true ), array( '' => '' ) ), advercio_np_ap_ratio_css( '.anp-special .anp-card--facebook .anp-card__media', true ), array( 'description' => __( 'Theme default: 16 : 9. The complete Facebook image is always shown inside the box.', 'advercio-news-portal-theme' ) ) );
 	$s['special_post_ratio'] = $select( 'sections_special', __( 'Vishesh post thumbnail ratio', 'advercio-news-portal-theme' ), array_diff_key( advercio_np_ap_ratio_choices(), array( '' => '' ) ), advercio_np_ap_ratio_css( '.anp-block--special .anp-card--row:not(.anp-card--facebook) .anp-card__media, .anp-special .anp-card--grid:not(.anp-card--facebook) .anp-card__media' ), array( 'description' => __( 'Theme default: 9 : 4 (phones 5 : 2).', 'advercio-news-portal-theme' ) ) );
 	$s['special_fit']     = $select( 'sections_special', __( 'Facebook image fit', 'advercio-news-portal-theme' ), array( 'cover' => __( 'Fill the box (may crop the image)', 'advercio-news-portal-theme' ) ), array( 'cover' => array( '.anp-card__media--contain > .anp-img:not(.anp-img--backdrop)' => 'object-fit:cover' ) ), array( 'description' => __( 'Theme default: complete image on a blurred background.', 'advercio-news-portal-theme' ), 'warn' => array( 'value' => 'cover', 'message' => __( 'With “Fill the box”, parts of Facebook images may be cut off.', 'advercio-news-portal-theme' ) ) ) );
+	$s['special_backdrop'] = $select(
+		'sections_special',
+		__( 'Space around Facebook images', 'advercio-news-portal-theme' ),
+		array(
+			'white' => __( 'White', 'advercio-news-portal-theme' ),
+			'dark'  => __( 'Plain dark', 'advercio-news-portal-theme' ),
+		),
+		array(
+			'white' => array( '.anp-card__media--contain' => 'background:#FFFFFF;box-shadow:inset 0 0 0 1px var(--anp-border)', '.anp-card__media--contain > .anp-img--backdrop' => 'display:none' ),
+			'dark'  => array( '.anp-card__media--contain > .anp-img--backdrop' => 'display:none' ),
+		),
+		array( 'description' => __( 'When the whole image is shown, what fills the space beside or above it. Theme default: a blurred copy of the image.', 'advercio-news-portal-theme' ) )
+	);
 	$s['special_img_width'] = array( 'section' => 'sections_special', 'label' => __( 'Image width in Vishesh rows', 'advercio-news-portal-theme' ), 'type' => 'size', 'unit' => '%', 'min' => 25, 'max' => 60, 'step' => 1, 'responsive' => true, 'rules' => array( array( '.anp-block--special .anp-card--row', 'grid-template-columns', '{v} minmax(0,1fr)' ) ), 'original' => '45 / 45 / 41' );
 	$s['special_text_pos'] = $select( 'sections_special', __( 'Text position', 'advercio-news-portal-theme' ), array( 'left' => __( 'Text left, image right', 'advercio-news-portal-theme' ), 'below' => __( 'Text below the image', 'advercio-news-portal-theme' ) ), array( 'left' => array( '.anp-block--special .anp-card--row > .anp-card__media' => 'order:2' ), 'below' => array( '.anp-block--special .anp-card--row' => 'grid-template-columns:1fr' ) ) );
 	$s['special_title_size'] = $size( 'sections_special', __( 'Vishesh headline size', 'advercio-news-portal-theme' ), 12, 26, array( array( '.anp-special .anp-card__title, .anp-block--special .anp-card--row .anp-card__title', 'font-size' ) ), array( 'original' => '16 / 16 / 15' ) );
@@ -949,6 +965,7 @@ function advercio_np_ap_contrast_pairs() {
 		array( 'color_ticker_text', 'color_ticker_bg', __( 'Ticker headlines', 'advercio-news-portal-theme' ), 4.5 ),
 		array( 'color_section_title', 'bg_color', __( 'Section titles on the page background', 'advercio-news-portal-theme' ), 3 ),
 		array( 'color_heading', 'bg_color', __( 'Headlines on the page background', 'advercio-news-portal-theme' ), 4.5 ),
+		array( 'color_bullet_title', 'bg_color', __( 'News list points on the page background', 'advercio-news-portal-theme' ), 4.5 ),
 		array( 'color_meta', 'bg_color', __( 'Dates and metadata', 'advercio-news-portal-theme' ), 4.5 ),
 		array( 'color_link', 'bg_color', __( 'Links in articles', 'advercio-news-portal-theme' ), 3 ),
 		array( 'color_shortcut_text', 'color_shortcut_bg', __( 'Shortcut tile labels', 'advercio-news-portal-theme' ), 4.5 ),
