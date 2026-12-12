@@ -1,10 +1,14 @@
 # Development Status
 
-_Last updated: 2026-12-12 — session 8 (1.2.5: bullet headline colours, Facebook image surround)_
+_Last updated: 2026-12-12 — session 8 (1.2.6: boxed site layout)_
 
 ## Current phase
 
-**1.2.5 release candidate: bullet headline colours, white space around Facebook images.** 1.2.0 to 1.2.4 are tagged and published.
+**1.2.6 release candidate: boxed site layout.** 1.2.0 to 1.2.5 are tagged and published.
+
+- **Boxed site layout (1.2.6):** the owner sent a screenshot of a site in a centred white box on a light grey page and asked for the same. New Customizer option Global Layout → Site layout (boxed) → Site layout on computers → Boxed, with box width (default 1220px), colour outside the box (#EEF0F3), space above and below (24px) and box edge (soft shadow, thin border, none). Computers only (1024px and wider); tablets and phones stay full width. The default stays full width until Boxed is chosen.
+  - **Files changed:** `inc/appearance-schema.php` (new section and five settings), new `tests/integration/boxed-layout.php`, `tests/e2e/boxed.test.js`, version 1.2.6 (`style.css`, `functions.php`, `package.json`, `readme.txt`), `CHANGELOG.md`, `README.md`, `ARCHITECTURE.md`, `TESTING.md`, POT and hi_IN files, this file. No template, CSS file or JavaScript change.
+  - **Verified on staging (headless Chromium):** box position, width, colours and shadow at 1440 and 1920px; full width at 820 and 390px; no sideways scroll; each box setting; article page with the sidebar still sticking inside the box. New tests 18/18 and 5/5; all earlier suites pass (TESTING.md).
 
 - **Bullet headline colour (1.2.5):** the owner set a blue Headline colour and the points under each lead story turned blue too, because the setting targeted every `.anp-card__title`. The headline colour now leaves bullet headlines on their own colour (theme text colour by default); new settings colour the points and their markers separately.
 - **Facebook image surround (1.2.5):** in the owner's screenshot, a portrait Facebook graphic in Vishesh sat between blurred grey panels (the theme's blurred copy of the image). New Vishesh setting “Space around Facebook images”: white or plain dark. The default is unchanged until chosen.
@@ -160,6 +164,12 @@ Integration 94/94 · browser 33/33 · admin 6/6 · visual 2/2 · devices 7/7 · 
 
 ## Not yet verified (known limitations)
 
+**1.2.6:**
+
+- Not checked on the live site, in Safari or Firefox, or with the WordPress admin bar on a real visit (the admin bar sits above the box; checked only in code).
+- The screenshot was used as a reference for the idea only; the result was not compared pixel by pixel with it.
+- A Customizer background image or gradient on the page now fills the box, not the whole window, in boxed mode.
+
 **1.2.5:**
 
 - Not checked on the live site. Its saved Headline colour stays as it is; after updating, the points return to the dark text colour, and “News list points” can give them another colour.
@@ -276,3 +286,5 @@ Fixed during testing:
 **Session 8, continued (1.2.4):** Owner asked to drop the light-mode white changes (reverted, never committed), then for more headline animations. Added six ticker animations, continuous-scroll speed and a label effect; fixed the leaving-state timer; found and fixed resume staying paused after a click. New integration, browser and seed scripts; all suites pass.
 
 **Session 8, continued (1.2.5):** Owner screenshot: blue headline colour also turned the bullet points blue; asked for a white backdrop. Read “backdrop” as the blurred panels beside the portrait Facebook image in Vishesh and added a white (or plain dark) option rather than changing the default. Separated the bullet headline colour, added point and marker colours, a seed helper for appearance values, and tests. All suites pass. Staging note: after a container restart, Apache reported “running” with a stale PID and did not listen on 8892; a clean stop/start fixed it.
+
+**Session 8, continued (1.2.6):** Owner screenshot: site in a centred white box on a light grey page; asked for a boxed background. Added a boxed site layout for computers in Global Layout, CSS only (`html` paints the outside, `body` is the box), with width, outside colour, space and edge settings. The default is unchanged. New integration and browser tests, including the sticky article sidebar inside the box. All suites pass.

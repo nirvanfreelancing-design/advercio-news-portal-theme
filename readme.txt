@@ -3,7 +3,7 @@ Contributors: advercio
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.5
+Stable tag: 1.2.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,6 +20,9 @@ Noto Sans Devanagari, (C) 2022 The Noto Project Authors, SIL Open Font License 1
 Icons: original to this theme, GPLv2 or later.
 
 == Changelog ==
+= 1.2.6 =
+* New boxed site layout (Customizer → Global Layout → Site layout (boxed)): on computers the site sits in a centred white box on a light grey background. Box width, outside colour, space above and below, and box edge are adjustable. Tablets and phones keep the full width.
+
 = 1.2.5 =
 * The Customizer headline colour no longer changes the points listed under a lead story. New colours for those points and for their bullet markers (Colors → Text, links, borders & icons).
 * Vishesh: new "Space around Facebook images" setting: white or plain dark instead of a blurred copy of the image.
