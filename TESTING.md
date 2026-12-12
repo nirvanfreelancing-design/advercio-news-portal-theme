@@ -132,6 +132,12 @@ wp eval-file tests/seed/seed-sidebar.php off
 ANP_BASE_URL=http://localhost:8890 wp eval-file tests/integration/background.php
 ANP_BASE_URL=http://localhost:8890 node --test tests/e2e/background.test.js
 
+# Boxed site layout (v1.2.6). The browser test sets and restores the layout through
+# tests/seed/seed-appearance.php; its article check expects the full sidebar fixture.
+wp eval-file tests/seed/seed-sidebar.php full
+ANP_BASE_URL=http://localhost:8890 wp eval-file tests/integration/boxed-layout.php
+ANP_WP="wp --path=/path/to/site" ANP_ARTICLE_URL=<url from seed-article.php> ANP_BASE_URL=http://localhost:8890 node --test tests/e2e/boxed.test.js
+
 # Bullet headline colours and Facebook image surround (v1.2.5). Needs the social fixtures.
 wp eval-file tests/seed/seed-social.php
 ANP_BASE_URL=http://localhost:8890 wp eval-file tests/integration/news-colours.php
@@ -157,6 +163,21 @@ bin/package.sh
 ```
 
 Admin tests use `admin` / `admin` (override with `ANP_ADMIN_USER` / `ANP_ADMIN_PASS`). **Never run the seeder or tests against production** — they create and delete content.
+
+## Results — 2026-12-12 (1.2.6: boxed site layout)
+
+Run on staging (Apache, MariaDB, WordPress, headless Chromium).
+
+| Suite | Result |
+|---|---|
+| `tests/integration/boxed-layout.php` (new) | 18/18 |
+| `tests/e2e/boxed.test.js` (new) | 5/5 |
+| Integration: run / appearance / sidebar / social / background / ticker / news-colours / article / homepage-pair | 94/94, 94/94, 47/47, 118/118, 13/13, 30/30, 13/13, 10/10, 30/30 |
+| Browser: browser / visual / devices / admin / appearance / background / ticker | 33/33, 2/2, 7/7, 6/6, 11/11, 2/2, 15/15 |
+| Browser: social / media / news-colours / homepage-pair / article / sidebar (full fixture) | 5/5, 23/23, 4/4, 10/10, 11/11, 9/9 |
+| PHPCS, JS lint | clean |
+
+The browser test measures `body` (the box) and reads the computed `html` and `body` colours and shadow. Default: full width, white. Boxed: 1220px wide and centred at 1440 and 1920px, 24px from the top, outside #EEF0F3, white box, shadow, header and footer inside, no sideways scroll. At 820 and 390px: full width, no gap, white. Settings: width 1300, outside #E2E6EA, gap 40, thin border; edge none with gap 0; box settings without Boxed change nothing. Article page: article, sidebar and related news inside the box, and the sidebar holds still on screen at two scroll positions. homepage-pair needs both the social fixtures and the pair seed.
 
 ## Results — 2026-12-12 (1.2.5: bullet headline colours, Facebook image surround)
 

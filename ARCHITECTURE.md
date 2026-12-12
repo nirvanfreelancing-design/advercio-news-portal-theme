@@ -187,6 +187,12 @@ Snapshots (export, backup, preset) contain generator, type, version, created, ap
 - `--anp-page-bg` (default `#FFFFFF`) is the page canvas, painted by `html` and `body`. The Customizer settings `bg_color`, `color_desktop_page_bg` and `color_mobile_page_bg` write this variable on `:root`. `.anp-main` stays transparent, so a Customizer background image or gradient on `body` still shows through; `bg_content` colours it when wanted.
 - Intentional tints stay as they are: navy menu bar and footer, saffron accents, peach shortcut tiles, the ticker's light grey, card image placeholders, and the optional "light grey band" homepage section background.
 
+## Boxed site layout (v1.2.6)
+
+- `site_layout` = `boxed` is CSS only, inside `@media (min-width: 1024px)`: `html` paints the outside (`--anp-outer-bg`, default `#EEF0F3`) and `body` becomes the box (`max-width: var(--anp-box-width, 1220px)`, `margin: var(--anp-box-gap, 24px) auto`, `box-shadow: var(--anp-box-edge, …)`). `body` keeps `--anp-page-bg`, so the Customizer page background still colours the box. No template change: every visible part of the page is inside `body`.
+- `box_width`, `box_gap` (desktop-only sizes), `box_outer_bg` and `box_edge` (`border` = 1px ring in `--anp-border`, `none`) only set variables; they do nothing unless the layout is boxed.
+- In boxed mode `.entry-content .alignfull` (normally `100vw` wide) is held to the box width. The other fixed elements are the menu drawer (fixed, covers the window by design) and the phone bottom bar (below 1024px, unaffected). Sticky elements (primary menu, article sidebar) keep working because `body` gets no `overflow`.
+
 ## Headline and bullet colours, Facebook image surround (v1.2.5)
 
 - `color_heading` colours `.anp-card__title` and `.anp-article__title`, and also emits `.anp-card--bullet .anp-card__title { color: var(--anp-bullet-title, var(--anp-text)) }`, so bullet headlines never take the headline colour. `color_bullet_title` sets `--anp-bullet-title` on `:root` and the same rule, so it works with or without a headline colour and regardless of the order the values are saved in. `color_bullet_marker` colours `.anp-card--bullet::before`.

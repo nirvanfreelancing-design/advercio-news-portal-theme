@@ -164,6 +164,7 @@ function advercio_np_ap_panels() {
 			'title'       => __( 'Global Layout', 'advercio-news-portal-theme' ),
 			'description' => __( 'Widths, padding and gaps for desktop, tablet and mobile.', 'advercio-news-portal-theme' ),
 			'sections'    => array(
+				'layout_site'    => __( 'Site layout (boxed)', 'advercio-news-portal-theme' ),
 				'layout_widths'  => __( 'Widths', 'advercio-news-portal-theme' ),
 				'layout_spacing' => __( 'Spacing', 'advercio-news-portal-theme' ),
 			),
@@ -760,6 +761,41 @@ function advercio_np_ap_schema() {
 	$s['bg_skyline_mobile'] = array( 'section' => 'bg_sections', 'label' => __( 'Skyline decoration on phones', 'advercio-news-portal-theme' ), 'type' => 'select', 'alias' => 'skyline_mobile' );
 
 	/* ---------------------------------------------------------------- Layout */
+	/*
+	 * v1.2.6 boxed layout (computers only): the page outside is a light colour and the whole site
+	 * (header, content, footer) sits in a centred white box. <html> paints the outside, <body> is the box,
+	 * so no template change is needed. Full-width article blocks stay inside the box.
+	 */
+	$s['site_layout'] = $select(
+		'layout_site',
+		__( 'Site layout on computers', 'advercio-news-portal-theme' ),
+		array( 'boxed' => __( 'Boxed: the site in a centred white box', 'advercio-news-portal-theme' ) ),
+		array(
+			'boxed' => array(
+				'@desktop html'                       => 'background-color:var(--anp-outer-bg, #EEF0F3)',
+				'@desktop body'                       => 'max-width:var(--anp-box-width, 1220px);margin:var(--anp-box-gap, 24px) auto;box-shadow:var(--anp-box-edge, 0 1px 3px rgba(20,43,69,.06), 0 6px 24px rgba(20,43,69,.08))',
+				'@desktop .entry-content .alignfull' => 'margin-left:0;margin-right:0;width:100%;max-width:100%',
+			),
+		),
+		array( 'description' => __( 'Theme default: full width. Tablets and phones always use the full screen width.', 'advercio-news-portal-theme' ) )
+	);
+	$s['box_width']    = $size( 'layout_site', __( 'Box width', 'advercio-news-portal-theme' ), 1000, 1600, array( array( ':root', '--anp-box-width' ) ), array( 'responsive' => false, 'device' => 'desktop', 'original' => '1220' ) );
+	$s['box_outer_bg'] = $color( 'layout_site', __( 'Colour outside the box', 'advercio-news-portal-theme' ), array( array( ':root', '--anp-outer-bg' ) ), '#EEF0F3' );
+	$s['box_gap']      = $size( 'layout_site', __( 'Space above and below the box', 'advercio-news-portal-theme' ), 0, 80, array( array( ':root', '--anp-box-gap' ) ), array( 'responsive' => false, 'device' => 'desktop', 'original' => '24' ) );
+	$s['box_edge']     = $select(
+		'layout_site',
+		__( 'Box edge', 'advercio-news-portal-theme' ),
+		array(
+			'border' => __( 'Thin border', 'advercio-news-portal-theme' ),
+			'none'   => __( 'None', 'advercio-news-portal-theme' ),
+		),
+		array(
+			'border' => array( ':root' => '--anp-box-edge:0 0 0 1px var(--anp-border)' ),
+			'none'   => array( ':root' => '--anp-box-edge:none' ),
+		),
+		array( 'description' => __( 'Theme default: a soft shadow.', 'advercio-news-portal-theme' ) )
+	);
+
 	$s['content_width']   = $size( 'layout_widths', __( 'Article text width (without sidebar)', 'advercio-news-portal-theme' ), 560, 1100, array( array( '.anp-article', 'max-width' ) ), array( 'responsive' => false, 'device' => 'desktop', 'original' => '820' ) );
 	$s['container_padding'] = $size( 'layout_widths', __( 'Side padding of the page', 'advercio-news-portal-theme' ), 4, 48, array( array( ':root', '--anp-gutter' ) ), array( 'original' => '16 / 16 / 6', 'warn' => array( 'below' => 6, 'message' => __( 'Less than 6px lets text touch the screen edge on phones.', 'advercio-news-portal-theme' ) ) ) );
 	$s['layout_section_gap'] = array( 'section' => 'layout_spacing', 'label' => __( 'Section gap (homepage rows)', 'advercio-news-portal-theme' ), 'type' => 'size', 'alias' => 'home_section_gap' );

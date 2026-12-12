@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.6 — 2026-12-12 (boxed site layout)
+
+Owner request, with a screenshot of a site sitting in a centred white box on a light grey page. Nothing changes until the new option is chosen; everything else is identical to 1.2.5.
+
+### Added
+- **Customizer → Advercio → Global Layout → Site layout (boxed) → Site layout on computers → Boxed:** on screens 1024px and wider the whole site (header, menu, ticker, content, footer) sits in a centred white box with a soft shadow, on a light grey outside colour (#EEF0F3). Tablets and phones keep the full screen width.
+- Settings in the same section: **Box width** (1000–1600px, default 1220), **Colour outside the box**, **Space above and below the box** (0–80px, default 24) and **Box edge** (soft shadow by default, thin border, or none). They only apply when Boxed is chosen.
+- In boxed mode, full-width blocks inside articles stay inside the box instead of spanning the whole window.
+
+### Tests
+- New `tests/integration/boxed-layout.php` (18 checks) and `tests/e2e/boxed.test.js` (5 tests: full width by default; boxed at 1440 and 1920px with the header and footer inside, centred, outside colour, white box, shadow, no sideways scroll; full width at 820 and 390px; width, outside colour, space and edge settings; article page with the sticky sidebar inside the box).
+
 ## 1.2.5 — 2026-12-12 (bullet headline colour, white space around Facebook images)
 
 Two owner requests from a screenshot of the live homepage. Everything else is identical to 1.2.4.
